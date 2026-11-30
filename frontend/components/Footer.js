@@ -1,0 +1,192 @@
+'use client';
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { useLanguage } from './LanguageContext';
+import { 
+  PhoneIcon, 
+  EmailIcon, 
+  MapPinIcon, 
+  ClockIcon, 
+  FacebookIcon, 
+  InstagramIcon, 
+  YoutubeIcon, 
+  LockIcon,
+  LotusIcon,
+  ChevronRightIcon
+} from './Icons';
+
+export default function Footer({ settings }) {
+  const { lang, t } = useLanguage();
+
+  const phone1 = settings?.phone_1 || '+91 96912 90133';
+  const phone2 = settings?.phone_2 || '+91 99813 96782';
+  const phone3 = '+91 88781 01990';
+  const email = settings?.email_1 || 'jagadgurushriramanandacharya@gmail.com';
+  const addressHi = settings?.address_hi || 'श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.) भारत';
+  const addressEn = settings?.address_en || 'Shri Ramanandacharya Manaspeeth Khajuritaal, Maihar (M.P.) India';
+  const fbUrl = settings?.facebook_url || 'https://www.facebook.com/Khajuritaal?mibextid=ZbWKwL';
+  const instaUrl = settings?.instagram_url || 'https://www.instagram.com/shri_manas_peeth';
+  const ytUrl = settings?.youtube_url || 'https://www.youtube.com/@shrimanaspeeth';
+
+  const quickLinks = [
+    { href: '/', hi: 'मुख्य पृष्ठ', en: 'Home' },
+    { href: '/about', hi: 'हमारे बारे में', en: 'About Us' },
+    { href: '/maharaj', hi: 'पूज्य महाराज श्री', en: 'Our Maharaj' },
+    { href: '/bhagwat-katha', hi: 'श्रीमद्भागवत कथा', en: 'Bhagwat Katha' },
+    { href: '/bhagwat-gita', hi: 'श्रीमद्भगवद्गीता', en: 'Bhagavad Gita' },
+    { href: '/events', hi: 'आगामी कार्यक्रम', en: 'Upcoming Events' },
+    { href: '/notifications', hi: 'सूचना एवं समाचार', en: 'Notifications' },
+    { href: '/gallery', hi: 'फोटो गैलरी', en: 'Photo Gallery' },
+    { href: '/videos', hi: 'सत्संग वीडियो', en: 'Satsang Videos' },
+    { href: '/seva', hi: 'सेवा प्रकल्प', en: 'Seva Initiatives' },
+    { href: '/donate', hi: 'दान एवं सहयोग', en: 'Donation' },
+    { href: '/contact', hi: 'संपर्क करें', en: 'Contact Us' }
+  ];
+
+  return (
+    <footer style={{
+      background: 'linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%)',
+      color: 'var(--cream)',
+      borderTop: '4px solid var(--gold)',
+      paddingTop: '60px',
+      paddingBottom: '24px'
+    }}>
+      <div className="container">
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: '40px',
+          marginBottom: '50px'
+        }}>
+          {/* Column 1: Organization Bio */}
+          <div>
+            <div style={{ display: 'inline-block', marginBottom: '16px' }}>
+              <div style={{ position: 'relative', width: 220, height: 60 }}>
+                <Image src="/images/logo.png" alt="श्री मानस पीठ" fill style={{ objectFit: 'contain' }} priority={false} />
+              </div>
+            </div>
+            <p style={{ fontSize: '0.92rem', lineHeight: '1.7', color: 'rgba(255, 248, 233, 0.85)', marginBottom: '18px' }}>
+              {t(
+                'श्री मानस पीठ सनातन संस्कृति, अध्यात्म, वैदिक गुरुकुल, गौ सेवा एवं पूज्य जगद्गुरु रामलालाचार्य जी महाराज के पावन सानिध्य में श्रीमद्भागवत कथा ज्ञान महायज्ञ का अलौकिक केंद्र है।',
+                'Shri Manas Peeth is a divine center for Sanatan culture, spirituality, Vedic Gurukul, cow protection, and divine Shrimad Bhagwat Katha discourses by Pujya Jagadguru Ramlalacharya Ji Maharaj.'
+              )}
+            </p>
+            <div style={{ display: 'flex', gap: '12px' }}>
+              <a href={fbUrl} target="_blank" rel="noopener noreferrer" title="Facebook" style={{ background: 'rgba(217, 165, 46, 0.2)', padding: '8px', borderRadius: '50%', color: 'var(--gold)', border: '1px solid var(--gold)', display: 'flex' }}>
+                <FacebookIcon size={16} color="var(--gold)" />
+              </a>
+              <a href={instaUrl} target="_blank" rel="noopener noreferrer" title="Instagram" style={{ background: 'rgba(217, 165, 46, 0.2)', padding: '8px', borderRadius: '50%', color: 'var(--gold)', border: '1px solid var(--gold)', display: 'flex' }}>
+                <InstagramIcon size={16} color="var(--gold)" />
+              </a>
+              <a href={ytUrl} target="_blank" rel="noopener noreferrer" title="YouTube" style={{ background: 'rgba(217, 165, 46, 0.2)', padding: '8px', borderRadius: '50%', color: 'var(--gold)', border: '1px solid var(--gold)', display: 'flex' }}>
+                <YoutubeIcon size={16} color="#FF4444" />
+              </a>
+            </div>
+          </div>
+
+          {/* Column 2: Quick Links */}
+          <div>
+            <h4 style={{ color: 'var(--gold)', fontSize: '1.2rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <LotusIcon size={20} color="var(--gold)" />
+              {t('मुख्य कड़ियाँ', 'Quick Links')}
+            </h4>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              {quickLinks.map((link) => (
+                <Link 
+                  key={link.href} 
+                  href={link.href}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    fontSize: '0.9rem',
+                    color: 'rgba(255, 248, 233, 0.85)',
+                    transition: 'color 0.2s ease'
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.color = 'var(--gold)'}
+                  onMouseOut={(e) => e.currentTarget.style.color = 'rgba(255, 248, 233, 0.85)'}
+                >
+                  <ChevronRightIcon size={13} color="var(--gold)" />
+                  {t(link.hi, link.en)}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 3: Darshan & Peeth Timings */}
+          <div>
+            <h4 style={{ color: 'var(--gold)', fontSize: '1.2rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ClockIcon size={20} color="var(--gold)" />
+              {t('दर्शन एवं आश्रम समय', 'Darshan & Ashram Timings')}
+            </h4>
+            <div style={{ fontSize: '0.9rem', color: 'rgba(255, 248, 233, 0.85)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ borderBottom: '1px solid rgba(217, 165, 46, 0.2)', paddingBottom: '8px' }}>
+                <div style={{ fontWeight: 600, color: 'var(--gold-light)' }}>{t('प्रातः कालीन आरती एवं दर्शन:', 'Morning Aarti & Darshan:')}</div>
+                <div>05:30 AM – 12:00 PM</div>
+              </div>
+              <div style={{ borderBottom: '1px solid rgba(217, 165, 46, 0.2)', paddingBottom: '8px' }}>
+                <div style={{ fontWeight: 600, color: 'var(--gold-light)' }}>{t('सायंकालीन आरती एवं सत्संग:', 'Evening Aarti & Satsang:')}</div>
+                <div>04:30 PM – 08:30 PM</div>
+              </div>
+              <div>
+                <div style={{ fontWeight: 600, color: 'var(--gold-light)' }}>{t('नित्य भंडारा (महाप्रसाद):', 'Daily Annakshetra (Mahaprasad):')}</div>
+                <div>12:30 PM – 02:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 4: Contact & Address */}
+          <div>
+            <h4 style={{ color: 'var(--gold)', fontSize: '1.2rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MapPinIcon size={20} color="var(--gold)" />
+              {t('संपर्क सूत्र एवं पता', 'Contact & Location')}
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '0.9rem', color: 'rgba(255, 248, 233, 0.85)' }}>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <MapPinIcon size={18} color="var(--gold)" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <span>{t(addressHi, addressEn)}</span>
+              </div>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <PhoneIcon size={18} color="var(--gold)" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <div>
+                  <a href={`tel:${phone1.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone1}</a>
+                  <a href={`tel:${phone2.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone2}</a>
+                  <a href={`tel:${phone3.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone3}</a>
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <EmailIcon size={18} color="var(--gold)" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <a href={`mailto:${email}`} style={{ color: 'inherit', wordBreak: 'break-all' }}>{email}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer Bottom Bar */}
+        <div style={{
+          borderTop: '1px solid rgba(217, 165, 46, 0.3)',
+          paddingTop: '20px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '12px',
+          fontSize: '0.85rem',
+          color: 'rgba(255, 248, 233, 0.7)'
+        }}>
+          <div>
+            © {new Date().getFullYear()} {t('श्री मानस पीठ (खजुरीताल, मैहर)। सर्वाधिकार सुरक्षित।', 'Shri Manas Peeth (Khajuritaal, Maihar). All Rights Reserved.')}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <Link href="/admin/login" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: 'var(--gold-light)', opacity: 0.8 }}>
+              <LockIcon size={13} color="var(--gold)" />
+              <span>{t('व्यवस्थापक लॉगिन (Admin)', 'Admin Login')}</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

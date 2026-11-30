@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+
+:root {
+  --saffron: #E87516;
+  --saffron-dark: #C25B08;
+  --saffron-light: #FCEBD7;
+  --maroon: #7A1717;
+  --maroon-dark: #580E0E;
+  --maroon-light: #9B2424;
+  --gold: #D9A52E;
+  --gold-dark: #B68618;
+  --gold-light: #F7ECCB;
+  --cream: #FFF8E9;
+  --cream-card: #FFFFFF;
+  --white: #FFFFFF;
+  --brown: #493525;
+  --brown-light: #6E533D;
+  --text-main: #2A1F18;
+  --text-muted: #6B5B50;
+  --border-gold: rgba(217, 165, 46, 0.4);
+  --border-maroon: rgba(122, 23, 23, 0.2);
+  --shadow-sm: 0 2px 6px rgba(73, 53, 37, 0.08);
+  --shadow-md: 0 4px 14px rgba(73, 53, 37, 0.12);
+  --shadow-lg: 0 10px 25px rgba(73, 53, 37, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: 'Mukta', 'Poppins', sans-serif;
+  background-color: var(--cream);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Tiro Devanagari Hindi', 'Mukta', serif;
+  color: var(--maroon);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  outline: none;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Sacred Section Title */
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--saffron);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: var(--maroon);
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.7rem;
+  }
+}
+
+.title-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px auto 0;
+  max-width: 280px;
+}
+
+.title-separator .line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Spiritual Card Component */
+.peeth-card {
+  background: var(--white);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.peeth-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold);
+}
+
+/* Standardized Buttons (Pixel-perfect identical height across Hindi & English) */
+.btn-primary,
+.btn-donate,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  line-height: 1;
+  box-sizing: border-box;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+/* Primary Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--maroon) 100%);
+  color: var(--white);
+  padding: 0 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 25px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(232, 117, 22, 0.3);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--maroon) 0%, var(--saffron) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(122, 23, 23, 0.4);
+  color: var(--white);
+}
+
+/* Donate Button */
+.btn-donate {
+  background: linear-gradient(135deg, var(--gold) 0%, #B8860B 100%);
+  color: var(--maroon-dark);
+  padding: 0 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 25px;
+  border: 1.5px solid #FFF8E9;
+  box-shadow: 0 3px 10px rgba(217, 165, 46, 0.4);
+}
+
+.btn-donate:hover {
+  background: linear-gradient(135deg, #FFF8E9 0%, var(--gold-light) 100%);
+  color: var(--maroon);
+  transform: scale(1.02);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background: var(--white);
+  color: var(--maroon);
+  padding: 0 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 25px;
+  border: 1.5px solid var(--gold);
+}
+
+.btn-secondary:hover {
+  background: var(--gold-light);
+  border-color: var(--saffron);
+}
+
+/* Compact Buttons (cards, table rows, compact widgets) */
+.btn-sm,
+.btn-compact {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 16px !important;
+  font-size: 0.85rem !important;
+  border-radius: 20px !important;
+  line-height: 1 !important;
+}
+
+/* Scrolling Marquee */
+.marquee-container {
+  background: linear-gradient(90deg, #3A0A0A 0%, var(--maroon) 50%, #3A0A0A 100%);
+  color: var(--gold-light);
+  padding: 6px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 50;
+}
+
+.marquee-badge {
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 100%);
+  color: var(--white);
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 12px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  border: 1px solid var(--gold);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+.marquee-track {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  margin-left: 12px;
+}
+
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marqueeAnimation 32s linear infinite;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeAnimation {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-100%, 0); }
+}
+
+/* Golden Border Frame */
+.golden-frame {
+  position: relative;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--white) 100%);
+}
+
+.golden-frame-inner {
+  border: 1px solid var(--gold-dark);
+  border-radius: calc(var(--radius-md) - 2px);
+  overflow: hidden;
+}
+
+/* Badge Tags */
+.peeth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-saffron {
+  background: var(--saffron-light);
+  color: var(--saffron-dark);
+  border: 1px solid rgba(232, 117, 22, 0.3);
+}
+
+.badge-maroon {
+  background: rgba(122, 23, 23, 0.1);
+  color: var(--maroon);
+  border: 1px solid rgba(122, 23, 23, 0.3);
+}
+
+.badge-gold {
+  background: var(--gold-light);
+  color: var(--brown);
+  border: 1px solid var(--gold);
+}
+
+/* Admin Styles */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #F4F6F9;
+  font-family: 'Mukta', 'Poppins', sans-serif;
+}
+
+.admin-sidebar {
+  width: 270px;
+  background: var(--maroon-dark);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 2px solid var(--gold);
+}
+
+.admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-table th {
+  background: #FAF7F2;
+  color: var(--brown);
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-gold);
+}
+
+.admin-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #ECE6DE;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.admin-table tr:hover {
+  background: #FFFDF9;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--saffron);
+}
+
+/* Responsive Text Container & Word Wrapping Protections (prevents layout shift on Hindi <-> English toggle) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, a, div {
+  overflow-wrap: break-word;
+}
+
+/* Responsive Majestic Hero Banner - Full cover on desktop, 100% visible with zero crop on mobile */
+.hero-banner-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(450px, 48vw, 680px);
+  min-height: 400px;
+  overflow: hidden;
+  background-color: #1a0404;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero-banner-wrapper {
+    height: auto !important;
+    min-height: unset !important;
+    aspect-ratio: 16 / 9;
+  }
+  .hero-banner-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  .section-title {
+    font-size: clamp(1.35rem, 5vw, 1.85rem) !important;
+    line-height: 1.35 !important;
+    overflow-wrap: break-word;
+  }
+  .section-subtitle {
+    font-size: 0.82rem !important;
+  }
+  .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .btn-primary,
+  .btn-donate,
+  .btn-secondary {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+    font-size: 0.88rem !important;
+    line-height: 1 !important;
+  }
+  .btn-sm,
+  .btn-compact {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    font-size: 0.8rem !important;
+    line-height: 1 !important;
+  }
+}
+
+

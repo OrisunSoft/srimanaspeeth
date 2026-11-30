@@ -1,0 +1,26 @@
+{
+  "name": "shri-manas-peeth",
+  "version": "1.0.0",
+  "description": "Complete Website and Admin Panel for Shri Manas Peeth",
+  "scripts": {
+    "dev:backend": "cd backend && npm start",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "node start-dev.js",
+    "build:frontend": "cd frontend && npm run build",
+    "build": "cd frontend && npm run build",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "shri-manas-peeth",
+    "hindu-temple",
+    "bhagwat-katha",
+    "nextjs",
+    "express",
+    "mysql"
+  ],
+  "author": "Shri Manas Peeth",
+  "license": "ISC",
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0"
+  }
+}
