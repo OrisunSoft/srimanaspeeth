@@ -448,27 +448,37 @@ export default function HomePage() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-            gap: '16px'
+            gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+            gap: '18px'
           }}>
             {galleryImages.slice(0, 8).map((img) => (
               <div
                 key={img.id}
-                className="peeth-card"
-                style={{ cursor: 'pointer', overflow: 'hidden' }}
+                className="gallery-tile"
+                style={{ height: '210px' }}
                 onClick={() => setLightboxImg(img)}
               >
-                <div style={{ position: 'relative', width: '100%', height: '165px' }}>
+                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
                   <Image
                     src={img.image_url}
                     alt={img.title_hi || 'श्री मानस पीठ'}
                     fill
+                    className="gallery-tile-img"
                     style={{ objectFit: 'cover' }}
                   />
-                </div>
-                <div style={{ padding: '10px 14px', background: 'var(--white)' }}>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--maroon)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {lang === 'en' && img.title_en ? img.title_en : img.title_hi}
+                  <div className="gallery-tile-overlay">
+                    <div style={{
+                      fontSize: '0.92rem',
+                      fontWeight: 600,
+                      color: 'var(--gold-light)',
+                      lineHeight: '1.4',
+                      textShadow: '0 1px 4px rgba(0,0,0,0.85)',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis'
+                    }}>
+                      {lang === 'en' && img.title_en ? img.title_en : img.title_hi}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -554,7 +564,7 @@ export default function HomePage() {
             )}
 
             <Link href="/videos" className="btn-secondary" style={{ height: '44px', minHeight: '44px', lineHeight: 1, padding: '0 22px', fontSize: '0.92rem', boxSizing: 'border-box' }}>
-              <span>{t('सभी 18+ सत्संग वीडियो देखें', 'View All 18+ Videos')}</span>
+              <span>{t('सभी देखें', 'View All')}</span>
               <ChevronRightIcon size={16} color="var(--maroon)" />
             </Link>
           </div>

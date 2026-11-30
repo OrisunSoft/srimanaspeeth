@@ -476,4 +476,87 @@ h1, h2, h3, h4, h5, h6, p, span, a, div {
   }
 }
 
+/* ========================================================
+   MODERN BORDERLESS IMAGE GALLERY (Fluid showcase, No rigid cards)
+======================================================== */
+.gallery-tile {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  border: 1.5px solid rgba(217, 165, 46, 0.25);
+  background-color: #240707;
+}
+
+.gallery-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(122, 23, 23, 0.3);
+  border-color: var(--gold);
+}
+
+.gallery-tile-img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.gallery-tile:hover .gallery-tile-img {
+  transform: scale(1.08);
+}
+
+.gallery-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(35, 6, 6, 0.9) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px 16px;
+  color: #FFFFFF;
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+
+.gallery-tile:hover .gallery-tile-overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0.05) 20%, rgba(35, 6, 6, 0.96) 100%);
+}
+
+/* ========================================================
+   RICH WEBSITE ANIMATIONS & POLISH
+======================================================== */
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.92; transform: scale(1.02); }
+}
+
+.animate-float {
+  animation: softFloat 4s ease-in-out infinite;
+}
+
+/* Smooth golden frame elevation */
+.golden-frame {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.golden-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(122, 23, 23, 0.24) !important;
+}
+
+/* Smooth card micro-animations */
+.peeth-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.peeth-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(73, 16, 16, 0.14);
+}
+
+
 

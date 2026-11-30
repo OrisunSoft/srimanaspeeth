@@ -125,32 +125,45 @@ export default function GalleryPage() {
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '24px'
+            gap: '22px'
           }}>
             {images.map((img) => (
               <div
                 key={img.id}
-                className="peeth-card"
-                style={{ cursor: 'pointer', overflow: 'hidden' }}
+                className="gallery-tile"
+                style={{ height: '260px' }}
                 onClick={() => setLightboxImg(img)}
               >
-                <div style={{ position: 'relative', width: '100%', height: '240px', backgroundColor: '#331010' }}>
+                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
                   <Image
                     src={img.image_url}
                     alt={img.title_hi || 'श्री मानस पीठ'}
                     fill
+                    className="gallery-tile-img"
                     style={{ objectFit: 'cover' }}
                   />
-                </div>
-                <div style={{ padding: '14px 18px', background: 'var(--white)' }}>
-                  <h4 style={{ fontSize: '1rem', color: 'var(--maroon)', marginBottom: '4px' }}>
-                    {lang === 'en' && img.title_en ? img.title_en : img.title_hi}
-                  </h4>
-                  {img.category_name_hi && (
-                    <span style={{ fontSize: '0.8rem', color: 'var(--saffron-dark)', fontWeight: 600 }}>
-                      {lang === 'en' && img.category_name_en ? img.category_name_en : img.category_name_hi}
-                    </span>
-                  )}
+                  <div className="gallery-tile-overlay">
+                    <h4 style={{
+                      fontSize: '1.02rem',
+                      fontWeight: 600,
+                      color: 'var(--gold-light)',
+                      marginBottom: '4px',
+                      textShadow: '0 1px 4px rgba(0,0,0,0.85)',
+                      lineHeight: '1.3'
+                    }}>
+                      {lang === 'en' && img.title_en ? img.title_en : img.title_hi}
+                    </h4>
+                    {img.category_name_hi && (
+                      <span style={{
+                        fontSize: '0.8rem',
+                        color: 'var(--saffron-light)',
+                        fontWeight: 600,
+                        textShadow: '0 1px 3px rgba(0,0,0,0.8)'
+                      }}>
+                        {lang === 'en' && img.category_name_en ? img.category_name_en : img.category_name_hi}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}

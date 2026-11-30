@@ -226,26 +226,26 @@ export default function BhagavadGitaSection({ showFullPageLink = true }) {
             background: 'linear-gradient(135deg, #FFFDF9 0%, #FFF5E5 100%)',
             border: '2px solid var(--gold)',
             borderRadius: 'var(--radius-lg)',
-            padding: '20px',
-            marginBottom: '36px',
-            boxShadow: '0 8px 30px rgba(73, 16, 16, 0.12)',
+            padding: '16px 22px',
+            marginBottom: '28px',
+            boxShadow: '0 6px 24px rgba(73, 16, 16, 0.1)',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '24px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: '20px',
             alignItems: 'center'
           }}
         >
-          {/* Left: Book Cover Image with Divine Frame */}
+          {/* Left: Book Cover Image with Divine Frame (Compact Height) */}
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <div 
               style={{
                 position: 'relative',
-                width: '180px',
-                height: '265px',
+                width: '145px',
+                height: '210px',
                 borderRadius: '8px',
                 overflow: 'hidden',
-                boxShadow: '0 8px 25px rgba(0,0,0,0.25)',
-                border: '2.5px solid var(--gold)',
+                boxShadow: '0 6px 20px rgba(0,0,0,0.22)',
+                border: '2px solid var(--gold)',
                 cursor: 'pointer',
                 transition: 'transform 0.3s ease'
               }}
@@ -268,24 +268,24 @@ export default function BhagavadGitaSection({ showFullPageLink = true }) {
                 background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%)',
                 display: 'flex',
                 alignItems: 'flex-end',
-                padding: '16px',
+                padding: '12px',
                 color: 'var(--white)'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <div style={{
-                    width: '36px',
-                    height: '36px',
+                    width: '30px',
+                    height: '30px',
                     borderRadius: '50%',
                     background: 'var(--gold)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.3)'
+                    boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
                   }}>
-                    <PlayIcon size={18} color="var(--maroon-dark)" />
+                    <PlayIcon size={15} color="var(--maroon-dark)" />
                   </div>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--gold-light)' }}>
-                    {t('क्लिक कर ऑडियो सुनें', 'Click to Listen Audio')}
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--gold-light)' }}>
+                    {t('ऑडियो सुनें', 'Listen Audio')}
                   </span>
                 </div>
               </div>
@@ -294,44 +294,45 @@ export default function BhagavadGitaSection({ showFullPageLink = true }) {
 
           {/* Right: Audiobook Details & Expand CTA */}
           <div>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
-              <span className="peeth-badge badge-maroon" style={{ fontSize: '0.82rem' }}>
-                <LotusIcon size={13} color="var(--gold)" />
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
+              <span className="peeth-badge badge-maroon" style={{ fontSize: '0.78rem' }}>
+                <LotusIcon size={12} color="var(--gold)" />
                 {t('पावन ऑडियोबुक संग्रह', 'Divine Audiobook Collection')}
               </span>
-              <span className="peeth-badge badge-gold" style={{ fontSize: '0.82rem' }}>
-                <HeadphonesIcon size={13} color="var(--maroon)" />
+              <span className="peeth-badge badge-gold" style={{ fontSize: '0.78rem' }}>
+                <HeadphonesIcon size={12} color="var(--maroon)" />
                 {t('२० सम्पूर्ण भाग (१८ अध्याय)', '20 Parts (18 Chapters)')}
               </span>
             </div>
 
-            <h3 style={{ fontSize: '1.9rem', color: 'var(--maroon)', marginBottom: '10px', lineHeight: '1.3' }}>
+            <h3 style={{ fontSize: 'clamp(1.2rem, 2.4vw, 1.55rem)', color: 'var(--maroon)', marginBottom: '8px', lineHeight: '1.3' }}>
               {t('श्रीमद्भगवद्गीता सम्पूर्ण ऑडियोबुक', 'Shrimad Bhagavad Gita Complete Audiobook')}
             </h3>
 
-            <p style={{ fontSize: '0.96rem', color: 'var(--brown)', lineHeight: '1.7', marginBottom: '20px' }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--brown)', lineHeight: '1.6', marginBottom: '12px' }}>
               {t(
                 'भगवान् श्री कृष्ण द्वारा अर्जुन को कुरुक्षेत्र के पावन रणक्षेत्र में दिया गया आत्मज्ञान और निष्काम कर्मयोग का दिव्य सार्वभौमिक अमृत-उपदेश। प्राक्कथन, सम्पूर्ण १८ अध्याय एवं उपसंहार के पावन ऑडियो का लाभ लें।',
                 'The eternal divine teachings of self-realization and Nishkama Karma Yoga by Lord Shri Krishna to Arjuna at Kurukshetra. Listen to all 20 divine audio chapters including Preface, Chapters 1-18, and Epilogue.'
               )}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', marginBottom: '24px' }}>
-              <div style={{ background: 'var(--white)', padding: '10px 14px', borderRadius: '6px', border: '1px solid #ECE3D4', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: 'rgba(217, 165, 46, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <OmIcon size={16} color="var(--maroon)" />
+            {/* Single Compact Feature Pill (Second Card Removed & Height Reduced) */}
+            <div style={{ marginBottom: '16px' }}>
+              <div style={{
+                background: 'var(--white)',
+                padding: '6px 14px',
+                borderRadius: '20px',
+                border: '1px solid #ECE3D4',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                boxShadow: '0 2px 6px rgba(0,0,0,0.04)'
+              }}>
+                <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'rgba(217, 165, 46, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <OmIcon size={13} color="var(--maroon)" />
                 </div>
-                <span style={{ fontSize: '0.86rem', color: 'var(--brown)', fontWeight: 600 }}>
-                  {t('कर्म, भक्ति एवं ज्ञान योग', 'Karma, Bhakti & Jnana Yoga')}
-                </span>
-              </div>
-
-              <div style={{ background: 'var(--white)', padding: '10px 14px', borderRadius: '6px', border: '1px solid #ECE3D4', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: 'rgba(217, 165, 46, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <VolumeIcon size={16} color="var(--maroon)" />
-                </div>
-                <span style={{ fontSize: '0.86rem', color: 'var(--brown)', fontWeight: 600 }}>
-                  {t('स्पष्ट एवं शुद्ध उच्चारण', 'Pristine Pure Audio')}
+                <span style={{ fontSize: '0.82rem', color: 'var(--brown)', fontWeight: 600 }}>
+                  {t('कर्म, भक्ति एवं ज्ञान योग (सम्पूर्ण १८ अध्याय)', 'Karma, Bhakti & Jnana Yoga (All 18 Chapters)')}
                 </span>
               </div>
             </div>

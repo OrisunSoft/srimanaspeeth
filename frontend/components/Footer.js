@@ -163,17 +163,92 @@ export default function Footer({ settings }) {
           </div>
         </div>
 
-        {/* Footer Bottom Bar */}
+        {/* Tribute & Credits Strip */}
         <div style={{
           borderTop: '1px solid rgba(217, 165, 46, 0.3)',
+          marginTop: '36px',
           paddingTop: '20px',
+          paddingBottom: '16px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '16px',
+          fontSize: '0.9rem',
+          color: 'var(--gold-light)'
+        }}>
+          {/* Donated By Dr. Pradeep Tiwari (Without underline) */}
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{ color: 'rgba(255, 248, 233, 0.85)' }}>
+              {t('वेबसाइट सेवा दान:', 'Donated By:')}
+            </span>
+            <a
+              href="https://www.researchgate.net/profile/Pradeep-Tiwari-3"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: 'var(--gold-light)',
+                fontWeight: 700,
+                textDecoration: 'none',
+                transition: 'color 0.2s ease',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px'
+              }}
+              onMouseOver={(e) => e.currentTarget.style.color = 'var(--white)'}
+              onMouseOut={(e) => e.currentTarget.style.color = 'var(--gold-light)'}
+            >
+              <span>{t('डॉ. प्रदीप तिवारी', 'Dr. Pradeep Tiwari')}</span>
+            </a>
+          </div>
+
+          {/* Developed By OrisunSoft with Pure Transparent Logo (No Box/No Border) */}
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+            <span style={{ color: 'rgba(255, 248, 233, 0.85)' }}>
+              {t('तकनीकी विकास:', 'Developed By:')}
+            </span>
+            <a
+              href="https://www.orisunsoft.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="OrisunSoft - IT & Software Solutions"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                transition: 'transform 0.2s ease, opacity 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.transform = 'scale(1.05)';
+                e.currentTarget.style.opacity = '0.9';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.transform = 'scale(1)';
+                e.currentTarget.style.opacity = '1';
+              }}
+            >
+              <div style={{ position: 'relative', width: '120px', height: '34px' }}>
+                <Image
+                  src="/images/orisunsoft-logo.png"
+                  alt="OrisunSoft"
+                  fill
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+            </a>
+          </div>
+        </div>
+
+        {/* Footer Bottom Bar */}
+        <div style={{
+          borderTop: '1px solid rgba(217, 165, 46, 0.18)',
+          paddingTop: '16px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '12px',
-          fontSize: '0.85rem',
-          color: 'rgba(255, 248, 233, 0.7)'
+          fontSize: '0.82rem',
+          color: 'rgba(255, 248, 233, 0.65)'
         }}>
           <div>
             © {new Date().getFullYear()} {t('श्री मानस पीठ (खजुरीताल, मैहर)। सर्वाधिकार सुरक्षित।', 'Shri Manas Peeth (Khajuritaal, Maihar). All Rights Reserved.')}
