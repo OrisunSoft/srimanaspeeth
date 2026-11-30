@@ -25,7 +25,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # Raw uncompressed media source folder (compressed audios are in frontend/public/audio/geeta)
-geeta/
+/geeta/
 
 # OS and Editor files
 .DS_Store
