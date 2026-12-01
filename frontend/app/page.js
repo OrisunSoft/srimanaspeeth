@@ -93,11 +93,8 @@ export default function HomePage() {
   return (
     <div>
       {/* ========================================================
-          1. HERO BANNER SECTION (Using Maharaj Shri Poster)
-      ======================================================== */}
-      {/* ========================================================
-          1. FULL-COVER HERO BANNER SECTION (Using Maharaj Shri Poster)
-          Preserves exact 16:9 aspect ratio on mobile & desktop without cropping sides
+          1. FULL-BLEED PANORAMIC HERO BANNER SECTION
+          Seamless 8:3 panoramic desktop banner & crisp 16:9 mobile poster
       ======================================================== */}
       <section style={{
         position: 'relative',
@@ -106,14 +103,17 @@ export default function HomePage() {
         overflow: 'hidden',
         borderBottom: '4px solid var(--gold)'
       }}>
-        {/* Full-Width Majestic Hero Banner Image Container - Fully covered on desktop, fully visible on mobile */}
+        {/* Full-Width Majestic Hero Banner - 100% full-bleed across all screens */}
         <div className="hero-banner-wrapper">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hero-maharaj-banner.jpg"
-            alt={staticHeroBanner.title_hi}
-            className="hero-banner-img"
-          />
+          <picture className="hero-banner-picture">
+            <source media="(max-width: 768px)" srcSet="/images/hero-maharaj-banner.jpg" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-maharaj-banner-desktop.jpg"
+              alt={staticHeroBanner.title_hi}
+              className="hero-banner-img"
+            />
+          </picture>
         </div>
 
         {/* ========================================================

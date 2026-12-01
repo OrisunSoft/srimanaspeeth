@@ -7,8 +7,8 @@ import { LotusIcon, LockIcon, UserIcon, EyeIcon, EyeOffIcon, ArrowRightIcon } fr
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('admin123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -92,6 +92,7 @@ export default function AdminLoginPage() {
               <input
                 type="text"
                 required
+                placeholder="Username or email"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 style={{
@@ -116,6 +117,7 @@ export default function AdminLoginPage() {
               <input
                 type={showPassword ? 'text' : 'password'}
                 required
+                placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 style={{
@@ -137,10 +139,6 @@ export default function AdminLoginPage() {
                 {showPassword ? <EyeOffIcon size={18} color="var(--text-muted)" /> : <EyeIcon size={18} color="var(--text-muted)" />}
               </button>
             </div>
-          </div>
-
-          <div style={{ background: 'var(--gold-light)', padding: '10px 12px', borderRadius: '6px', fontSize: '0.8rem', color: 'var(--brown)' }}>
-            डिफ़ॉल्ट लॉगिन: <b>admin</b> | पासवर्ड: <b>admin123</b>
           </div>
 
           <button

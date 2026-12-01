@@ -11,7 +11,7 @@ const extraPaths = [
 process.env.NODE_PATH = extraPaths.join(path.delimiter) + (process.env.NODE_PATH ? path.delimiter + process.env.NODE_PATH : '');
 require('module').Module._initPaths();
 
-require('dotenv').config();
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 const express = require('express');
 const next = require('next');
 

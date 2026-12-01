@@ -2,13 +2,30 @@
   "name": "shri-manas-peeth",
   "version": "1.0.0",
   "description": "Complete Website and Admin Panel for Shri Manas Peeth",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.17.0"
+  },
   "scripts": {
     "dev:backend": "cd backend && npm start",
     "dev:frontend": "cd frontend && npm run dev",
     "dev": "node start-dev.js",
-    "build:frontend": "cd frontend && npm run build",
-    "build": "cd frontend && npm run build",
-    "start": "node server.js"
+    "build:frontend": "next build frontend",
+    "build": "next build frontend",
+    "start": "NODE_ENV=production node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.9.8",
+    "next": "14.2.15",
+    "qrcode": "^1.5.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   },
   "keywords": [
     "shri-manas-peeth",
@@ -19,8 +36,5 @@
     "mysql"
   ],
   "author": "Shri Manas Peeth",
-  "license": "ISC",
-  "devDependencies": {
-    "@ffmpeg-installer/ffmpeg": "^1.1.0"
-  }
+  "license": "ISC"
 }
