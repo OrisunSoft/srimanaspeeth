@@ -347,39 +347,87 @@ export default function Header({ settings }) {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Navigation Overlay Drawer (Fixed, never pushes page downward) */}
         {mobileMenuOpen && (
-          <div style={{
-            background: 'var(--cream)',
-            borderTop: '2px solid var(--gold)',
-            padding: '16px 20px',
-            boxShadow: 'var(--shadow-md)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '8px'
-          }}>
-            {allNavLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
+          <>
+            <div
+              onClick={() => setMobileMenuOpen(false)}
+              style={{
+                position: 'fixed',
+                inset: 0,
+                background: 'rgba(20, 5, 5, 0.58)',
+                zIndex: 1199,
+                backdropFilter: 'blur(2px)'
+              }}
+            />
+            <div style={{
+              position: 'fixed',
+              top: 0,
+              right: 0,
+              bottom: 0,
+              width: 'min(310px, 85vw)',
+              background: 'var(--cream)',
+              borderLeft: '2.5px solid var(--gold)',
+              padding: '18px 18px 28px',
+              boxShadow: '-8px 0 32px rgba(0,0,0,0.35)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '6px',
+              zIndex: 1200,
+              overflowY: 'auto'
+            }}>
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingBottom: '12px',
+                marginBottom: '6px',
+                borderBottom: '1.5px solid var(--border-gold)'
+              }}>
+                <span style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--maroon)' }}>
+                  {t('मुख्य मेनू', 'Menu')}
+                </span>
+                <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close menu"
                   style={{
-                    padding: '10px 14px',
+                    background: 'var(--white)',
+                    border: '1px solid var(--border-gold)',
                     borderRadius: '6px',
-                    fontSize: '1rem',
-                    fontWeight: isActive ? 700 : 500,
-                    background: isActive ? 'var(--gold-light)' : 'transparent',
-                    color: isActive ? 'var(--maroon)' : 'var(--brown)',
-                    borderLeft: isActive ? '4px solid var(--saffron)' : 'none'
+                    width: '34px',
+                    height: '34px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
                   }}
                 >
-                  {t(link.hi, link.en)}
-                </Link>
-              );
-            })}
-          </div>
+                  <CloseIcon size={18} color="var(--maroon)" />
+                </button>
+              </div>
+              {allNavLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{
+                      padding: '11px 14px',
+                      borderRadius: '8px',
+                      fontSize: '0.98rem',
+                      fontWeight: isActive ? 700 : 500,
+                      background: isActive ? 'var(--gold-light)' : 'transparent',
+                      color: isActive ? 'var(--maroon)' : 'var(--brown)',
+                      borderLeft: isActive ? '4px solid var(--saffron)' : '4px solid transparent'
+                    }}
+                  >
+                    {t(link.hi, link.en)}
+                  </Link>
+                );
+              })}
+            </div>
+          </>
         )}
       </nav>
 
