@@ -62,22 +62,23 @@ export default function BhagavadGitaSection() {
 
   const handleTogglePlay = (card) => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !card?.audio_url) return;
 
     if (activeCardId === card.id) {
       if (isPlaying) {
         audio.pause();
         setIsPlaying(false);
       } else {
-        audio.play().catch(() => {});
-        setIsPlaying(true);
+        audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
       }
       return;
     }
 
+    // Stop any currently playing audio before starting the new one
     audio.pause();
-    audio.src = card.audioUrl;
     audio.currentTime = 0;
+    audio.src = card.audio_url;
+    audio.load();
     setActiveCardId(card.id);
     setCurrentTime(0);
     setDuration(0);
@@ -106,7 +107,14 @@ export default function BhagavadGitaSection() {
 
   const scrollSlider = (dir) => {
     if (!sliderRef.current) return;
-    sliderRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
+    sliderRef.current.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  };
+
+  const getAdhyayBadge = (card) => {
+    if (card.chapter_no) {
+      return t(`अध्याय ${card.chapter_no}`, `Adhyay ${card.chapter_no}`);
+    }
+    return card.id === 1 ? t('प्रक्कथन', 'Preface') : t('उपशम', 'Epilogue');
   };
 
   const activeCard = gitaAudioCards.find((c) => c.id === activeCardId) || null;
@@ -135,19 +143,20 @@ export default function BhagavadGitaSection() {
             aria-label="Scroll left"
             style={{
               position: 'absolute',
-              left: '-10px',
+              left: '-12px',
               top: '42%',
               transform: 'translateY(-50%)',
               zIndex: 10,
-              width: '38px',
-              height: '38px',
+              width: '40px',
+              height: '40px',
               borderRadius: '50%',
               background: 'var(--white)',
               border: '1.5px solid var(--gold)',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+              boxShadow: '0 4px 14px rgba(0,0,0,0.18)',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              transition: 'transform 0.2s ease'
             }}
           >
             <ChevronLeftIcon size={18} color="var(--maroon)" />
@@ -159,19 +168,20 @@ export default function BhagavadGitaSection() {
             aria-label="Scroll right"
             style={{
               position: 'absolute',
-              right: '-10px',
+              right: '-12px',
               top: '42%',
               transform: 'translateY(-50%)',
               zIndex: 10,
-              width: '38px',
-              height: '38px',
+              width: '40px',
+              height: '40px',
               borderRadius: '50%',
               background: 'var(--white)',
               border: '1.5px solid var(--gold)',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+              boxShadow: '0 4px 14px rgba(0,0,0,0.18)',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              transition: 'transform 0.2s ease'
             }}
           >
             <ChevronRightIcon size={18} color="var(--maroon)" />
@@ -184,87 +194,89 @@ export default function BhagavadGitaSection() {
               gap: '18px',
               overflowX: 'auto',
               scrollSnapType: 'x mandatory',
-              padding: '8px 6px 16px',
+              scrollBehavior: 'smooth',
+              padding: '10px 8px 18px',
               scrollbarWidth: 'thin'
             }}
           >
             {gitaAudioCards.map((card) => {
               const isCurrent = activeCardId === card.id;
               const playingThis = isCurrent && isPlaying;
-              const tagLabel = lang === 'en' ? card.tagEn : card.tagHi;
-              const titleLabel = lang === 'en' ? card.titleEn : card.titleHi;
+              const adhyayLabel = getAdhyayBadge(card);
+              const titleLabel = lang === 'en' ? card.title_en : card.title_hi;
 
               return (
                 <div
                   key={card.id}
                   onClick={() => handleTogglePlay(card)}
+                  className="peeth-card"
                   style={{
-                    flex: '0 0 185px',
+                    flex: '0 0 195px',
                     scrollSnapAlign: 'start',
                     cursor: 'pointer',
                     background: 'var(--white)',
                     borderRadius: '14px',
                     border: isCurrent ? '2px solid var(--saffron)' : '1.5px solid var(--border-gold)',
-                    boxShadow: isCurrent ? '0 10px 24px rgba(232, 117, 22, 0.22)' : '0 4px 14px rgba(73, 53, 37, 0.08)',
+                    boxShadow: isCurrent ? '0 10px 26px rgba(232, 117, 22, 0.24)' : '0 4px 14px rgba(73, 53, 37, 0.08)',
                     overflow: 'hidden',
-                    transition: 'transform 0.25s ease, box-shadow 0.25s ease',
                     display: 'flex',
                     flexDirection: 'column'
                   }}
                 >
-                  {/* Book Cover */}
-                  <div style={{ position: 'relative', width: '100%', height: '215px', backgroundColor: '#2A0707' }}>
+                  {/* Full Book Cover (100% visible, no cropping, no top-left badge) */}
+                  <div style={{ position: 'relative', width: '100%', height: '245px', backgroundColor: '#240707' }}>
                     <Image
                       src="/images/gita-audiobook-cover.jpg"
                       alt={titleLabel}
                       fill
-                      style={{ objectFit: 'cover' }}
+                      style={{ objectFit: 'contain', padding: '6px' }}
                     />
-                    <div style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(30,5,5,0.65) 100%)'
-                    }} />
-
-                    {/* Chapter Tag Badge (e.g. Adhyay 1 / अध्याय 1) */}
-                    <span style={{
-                      position: 'absolute',
-                      top: '10px',
-                      left: '10px',
-                      background: isCurrent ? 'var(--saffron)' : 'rgba(73, 16, 16, 0.92)',
-                      color: 'var(--gold-light)',
-                      border: '1px solid var(--gold)',
-                      padding: '3px 10px',
-                      borderRadius: '14px',
-                      fontSize: '0.75rem',
-                      fontWeight: 700
-                    }}>
-                      {tagLabel}
-                    </span>
 
                     {/* Play / Pause Button on Book */}
-                    <div style={{
-                      position: 'absolute',
-                      bottom: '12px',
-                      right: '12px',
-                      width: '40px',
-                      height: '40px',
-                      borderRadius: '50%',
-                      background: 'linear-gradient(135deg, var(--saffron) 0%, var(--maroon) 100%)',
-                      border: '1.5px solid var(--gold)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.4)'
-                    }}>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleTogglePlay(card);
+                      }}
+                      aria-label={playingThis ? 'Pause' : 'Play'}
+                      style={{
+                        position: 'absolute',
+                        bottom: '10px',
+                        right: '10px',
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '50%',
+                        background: 'linear-gradient(135deg, var(--saffron) 0%, var(--maroon) 100%)',
+                        border: '1.5px solid var(--gold)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.45)'
+                      }}
+                    >
                       {playingThis ? <PauseIcon size={16} color="var(--white)" /> : <PlayIcon size={16} color="var(--white)" />}
-                    </div>
+                    </button>
                   </div>
 
-                  {/* Chapter Title */}
-                  <div style={{ padding: '12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  {/* Adhyay Tag + Chapter Title */}
+                  <div style={{ padding: '12px', flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <span style={{
+                      display: 'inline-block',
+                      alignSelf: 'flex-start',
+                      background: isCurrent ? 'var(--saffron)' : 'var(--saffron-light)',
+                      color: isCurrent ? 'var(--white)' : 'var(--maroon)',
+                      border: '1px solid var(--gold)',
+                      padding: '2px 9px',
+                      borderRadius: '12px',
+                      fontSize: '0.73rem',
+                      fontWeight: 700
+                    }}>
+                      {adhyayLabel}
+                    </span>
+
                     <h4 style={{
-                      fontSize: '0.9rem',
+                      fontSize: '0.88rem',
                       color: 'var(--maroon)',
                       lineHeight: '1.35',
                       margin: 0,
@@ -317,10 +329,10 @@ export default function BhagavadGitaSection() {
 
             <div style={{ flex: '1 1 220px', minWidth: 0 }}>
               <div style={{ fontSize: '0.78rem', color: 'var(--gold-light)', fontWeight: 700 }}>
-                {lang === 'en' ? activeCard.tagEn : activeCard.tagHi}
+                {getAdhyayBadge(activeCard)}
               </div>
               <div style={{ fontSize: '0.96rem', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {lang === 'en' ? activeCard.titleEn : activeCard.titleHi}
+                {lang === 'en' ? activeCard.title_en : activeCard.title_hi}
               </div>
               <div
                 onClick={handleSeek}
