@@ -16,7 +16,7 @@ const express = require('express');
 const next = require('next');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
-const dev = process.env.NODE_ENV !== 'production';
+const dev = process.env.NODE_ENV === 'development';
 
 // Initialize Next.js app targeting frontend directory
 const app = next({
@@ -38,7 +38,7 @@ app.prepare().then(() => {
     return handle(req, res);
   });
 
-  expressApp.listen(PORT, (err) => {
+  expressApp.listen(PORT, '0.0.0.0', (err) => {
     if (err) throw err;
     console.log(`====================================================`);
     console.log(`🌸 श्री मानस पीठ (Shri Manas Peeth) Unified Server`);
