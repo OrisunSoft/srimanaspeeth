@@ -11,9 +11,6 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  experimental: {
-    externalDir: true,
-  },
   images: {
     unoptimized: true,
     remotePatterns: [

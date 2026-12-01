@@ -27,7 +27,7 @@ const handle = app.getRequestHandler();
 
 app.prepare().then(() => {
   // Import the Express app with all API routes, database pool, multer, and sessions
-  const expressApp = require('./backend/server');
+  const expressApp = require('./frontend/api-core/server');
 
   // Serve static audio and documents with full HTTP Range request support
   expressApp.use('/audio', express.static(path.join(__dirname, 'frontend/public/audio')));

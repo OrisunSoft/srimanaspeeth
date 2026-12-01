@@ -1,4 +1,4 @@
-const expressApp = require('../../../backend/server');
+const expressApp = require('../../api-core/server');
 
 export const config = {
   api: {

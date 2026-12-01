@@ -11,7 +11,7 @@ function resolveUploadBasePath() {
   if (fs.existsSync(path.join(process.cwd(), 'frontend', 'public'))) {
     return frontendPublicFromRoot;
   }
-  return path.join(__dirname, '../uploads');
+  return path.join(__dirname, '../public/uploads');
 }
 
 const uploadBasePath = resolveUploadBasePath();
