@@ -211,7 +211,7 @@ export default function BhagavadGitaSection() {
                   onClick={() => handleTogglePlay(card)}
                   className="peeth-card"
                   style={{
-                    flex: '0 0 195px',
+                    flex: '0 0 175px',
                     scrollSnapAlign: 'start',
                     cursor: 'pointer',
                     background: 'var(--white)',
@@ -223,13 +223,13 @@ export default function BhagavadGitaSection() {
                     flexDirection: 'column'
                   }}
                 >
-                  {/* Full Book Cover (100% visible, no cropping, no top-left badge) */}
-                  <div style={{ position: 'relative', width: '100%', height: '245px', backgroundColor: '#240707' }}>
+                  {/* Full Book Cover (exact 562:1000 ratio, edge-to-edge, zero side bars) */}
+                  <div style={{ position: 'relative', width: '100%', aspectRatio: '562 / 1000', backgroundColor: '#240707' }}>
                     <Image
                       src="/images/gita-audiobook-cover.jpg"
                       alt={titleLabel}
                       fill
-                      style={{ objectFit: 'contain', padding: '6px' }}
+                      style={{ objectFit: 'cover' }}
                     />
 
                     {/* Play / Pause Button on Book */}
