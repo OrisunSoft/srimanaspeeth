@@ -11,6 +11,9 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  experimental: {
+    externalDir: true,
+  },
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -22,7 +25,12 @@ const nextConfig = {
   },
   async rewrites() {
     if (process.env.NODE_ENV === 'production') {
-      return [];
+      return [
+        {
+          source: '/uploads/:path*',
+          destination: '/api/serve-upload/:path*',
+        },
+      ];
     }
     return [
       {

@@ -1,17 +1,24 @@
 {
   "name": "shri-manas-peeth-frontend",
   "version": "1.0.0",
-  "description": "Next.js Frontend for Shri Manas Peeth",
+  "description": "Next.js Frontend & Integrated API for Shri Manas Peeth",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
     "build:frontend": "next build",
-    "start": "next start -p 3000"
+    "start": "next start -p ${PORT:-3000}"
   },
   "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
     "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.9.8",
     "next": "14.2.15",
+    "qrcode": "^1.5.4",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   }

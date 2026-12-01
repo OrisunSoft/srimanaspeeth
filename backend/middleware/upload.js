@@ -2,7 +2,19 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-const uploadBasePath = path.join(__dirname, '../uploads');
+function resolveUploadBasePath() {
+  const frontendPublicFromCwd = path.join(process.cwd(), 'public', 'uploads');
+  if (fs.existsSync(path.join(process.cwd(), 'public'))) {
+    return frontendPublicFromCwd;
+  }
+  const frontendPublicFromRoot = path.join(process.cwd(), 'frontend', 'public', 'uploads');
+  if (fs.existsSync(path.join(process.cwd(), 'frontend', 'public'))) {
+    return frontendPublicFromRoot;
+  }
+  return path.join(__dirname, '../uploads');
+}
+
+const uploadBasePath = resolveUploadBasePath();
 const imageDir = path.join(uploadBasePath, 'images');
 const docDir = path.join(uploadBasePath, 'documents');
 

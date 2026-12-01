@@ -1,6 +1,16 @@
 const bcrypt = require('bcryptjs');
 const pool = require('../config/database');
-const { logAdminActivity } = require('../middleware/auth');
+const {
+  TOKEN_COOKIE_NAME,
+  TOKEN_TTL_MS,
+  signAdminToken,
+  getAuthenticatedAdmin,
+  logAdminActivity
+} = require('../middleware/auth');
+
+function isHttpsRequest(req) {
+  return Boolean(req.secure || req.headers?.['x-forwarded-proto'] === 'https');
+}
 
 // Admin Login
 async function login(req, res) {
@@ -36,14 +46,28 @@ async function login(req, res) {
       });
     }
 
-    // Set session
-    req.session.admin = {
+    const adminData = {
       id: admin.id,
       username: admin.username,
       email: admin.email,
       full_name: admin.full_name,
       role: admin.role
     };
+
+    // Set both in-memory session and signed HMAC persistent cookie
+    req.admin = adminData;
+    if (req.session) {
+      req.session.admin = adminData;
+    }
+
+    const token = signAdminToken(adminData);
+    res.cookie(TOKEN_COOKIE_NAME, token, {
+      httpOnly: true,
+      secure: isHttpsRequest(req),
+      sameSite: 'lax',
+      path: '/',
+      maxAge: TOKEN_TTL_MS
+    });
 
     // Update last login
     await pool.query(`UPDATE admins SET last_login = NOW() WHERE id = ?`, [admin.id]);
@@ -53,7 +77,7 @@ async function login(req, res) {
     return res.json({
       success: true,
       message: 'लॉगिन सफल रहा। श्री मानस पीठ एडमिन में आपका स्वागत है।',
-      admin: req.session.admin
+      admin: adminData
     });
   } catch (error) {
     console.error('Login error:', error);
@@ -67,18 +91,25 @@ async function login(req, res) {
 // Admin Logout
 async function logout(req, res) {
   try {
-    if (req.session && req.session.admin) {
-      await logAdminActivity(req, 'LOGOUT', 'admins', req.session.admin.id, 'एडमिन सत्र समाप्त हुआ');
-      req.session.destroy((err) => {
-        if (err) {
-          return res.status(500).json({ success: false, message: 'लॉगआउट विफल रहा।' });
-        }
-        res.clearCookie('connect.sid');
+    const admin = getAuthenticatedAdmin(req);
+    const cookieOpts = {
+      httpOnly: true,
+      secure: isHttpsRequest(req),
+      sameSite: 'lax',
+      path: '/'
+    };
+    res.clearCookie(TOKEN_COOKIE_NAME, cookieOpts);
+    res.clearCookie('shri_manas_session', cookieOpts);
+
+    if (admin) {
+      await logAdminActivity(req, 'LOGOUT', 'admins', admin.id, 'एडमिन सत्र समाप्त हुआ');
+    }
+    if (req.session) {
+      return req.session.destroy(() => {
         return res.json({ success: true, message: 'सफलतापूर्वक लॉगआउट किया गया।' });
       });
-    } else {
-      return res.json({ success: true, message: 'पहले से लॉगआउट है।' });
     }
+    return res.json({ success: true, message: 'सफलतापूर्वक लॉगआउट किया गया।' });
   } catch (error) {
     console.error('Logout error:', error);
     return res.status(500).json({ success: false, message: 'लॉगआउट त्रुटि' });
@@ -87,11 +118,12 @@ async function logout(req, res) {
 
 // Current Session Info
 async function me(req, res) {
-  if (req.session && req.session.admin) {
+  const admin = getAuthenticatedAdmin(req);
+  if (admin && admin.id) {
     return res.json({
       success: true,
       authenticated: true,
-      admin: req.session.admin
+      admin
     });
   }
   return res.json({
@@ -105,7 +137,8 @@ async function me(req, res) {
 async function updatePassword(req, res) {
   try {
     const { currentPassword, newPassword } = req.body;
-    const adminId = req.session.admin.id;
+    const admin = req.admin || getAuthenticatedAdmin(req);
+    const adminId = admin.id;
 
     if (!currentPassword || !newPassword || newPassword.length < 6) {
       return res.status(400).json({

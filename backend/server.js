@@ -44,15 +44,22 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE === 'true',
+    secure: 'auto',
     sameSite: 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
   }
 }));
 
 // Static files for uploaded images & documents
+const publicUploadsDir = path.join(__dirname, '../frontend/public/uploads');
+const cwdPublicUploadsDir = path.join(process.cwd(), 'public/uploads');
 const uploadsDir = path.join(__dirname, 'uploads');
+app.use('/uploads', express.static(cwdPublicUploadsDir));
+app.use('/uploads', express.static(publicUploadsDir));
 app.use('/uploads', express.static(uploadsDir));
+app.use('/api/serve-upload', express.static(cwdPublicUploadsDir));
+app.use('/api/serve-upload', express.static(publicUploadsDir));
+app.use('/api/serve-upload', express.static(uploadsDir));
 
 // Also serve public images if requested
 const publicImagesDir = path.join(__dirname, '../frontend/public/images');
