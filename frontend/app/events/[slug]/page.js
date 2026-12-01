@@ -88,7 +88,7 @@ export default function EventDetailPage() {
     description: event.description_hi,
     performer: {
       '@type': 'Person',
-      name: event.katha_vachak_hi || 'पूज्य जगद्गुरु रामलालाचार्य जी महाराज'
+      name: event.katha_vachak_hi || 'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज'
     },
     organizer: {
       '@type': 'Organization',
@@ -218,7 +218,7 @@ export default function EventDetailPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '0.95rem' }}>
                 <div>
                   <b style={{ color: 'var(--maroon)', display: 'block' }}>{t('कथा व्यास:', 'Katha Vachak:')}</b>
-                  <span>{lang === 'en' && event.katha_vachak_en ? event.katha_vachak_en : event.katha_vachak_hi || 'पूज्य जगद्गुरु रामलालाचार्य जी महाराज'}</span>
+                  <span>{lang === 'en' && event.katha_vachak_en ? event.katha_vachak_en : event.katha_vachak_hi || 'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज'}</span>
                 </div>
 
                 <div>

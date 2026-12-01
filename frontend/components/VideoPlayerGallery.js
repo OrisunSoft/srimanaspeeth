@@ -195,7 +195,7 @@ export default function VideoPlayerGallery({ videos = [], title, subtitle, showA
                     overflow: 'hidden',
                     lineHeight: '1.5'
                   }}>
-                    {video.description_hi || t('पूज्य जगद्गुरु रामलालाचार्य जी महाराज के अमृत प्रवचन', 'Discourse by Pujya Jagadguru Ramlalacharya Ji Maharaj')}
+                    {video.description_hi || t('पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज के अमृत प्रवचन', 'Discourse by Pujya Jagadguru Ramalalacharya Ji Maharaj')}
                   </p>
                 </div>
 

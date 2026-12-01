@@ -187,7 +187,7 @@ export default function BhagwatKathaPage() {
           </h3>
           <p style={{ maxWidth: '650px', margin: '0 auto 24px', color: 'var(--brown)', fontSize: '1rem' }}>
             {t(
-              'पूज्य जगद्गुरु रामलालाचार्य जी महाराज के सानिध्य में भागवत कथा आयोजन हेतु आश्रम कार्यालय में संपर्क करें।',
+              'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज के सानिध्य में भागवत कथा आयोजन हेतु आश्रम कार्यालय में संपर्क करें।',
               'Connect with Shri Manas Peeth Ashram for dates and arrangements to host Bhagwat Katha.'
             )}
           </p>

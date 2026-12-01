@@ -35,7 +35,7 @@ export default function MaharajPage() {
             {t('पूज्य व्यासपीठ परिचय', 'Spiritual Master')}
           </span>
           <h1 style={{ color: 'var(--white)', fontSize: '2.5rem', marginBottom: '10px' }}>
-            {lang === 'en' && pageData?.title_en ? pageData.title_en : pageData?.title_hi || t('पूज्य जगद्गुरु रामलालाचार्य जी महाराज', 'Pujya Jagadguru Ramlalacharya Ji Maharaj')}
+            {lang === 'en' && pageData?.title_en ? pageData.title_en : pageData?.title_hi || t('पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज', 'Pujya Jagadguru Ramalalacharya Ji Maharaj')}
           </h1>
           <p style={{ color: 'var(--gold-light)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto' }}>
             {lang === 'en' && pageData?.subtitle_en ? pageData.subtitle_en : pageData?.subtitle_hi || t('श्रीमद्भागवत के प्रकाण्ड विद्वान एवं करुणामयी संत', 'Eminent Vedic Scholar and Katha Exponent')}
@@ -56,7 +56,7 @@ export default function MaharajPage() {
               <div className="golden-frame-inner" style={{ position: 'relative', width: '100%', height: '460px', backgroundColor: '#331010' }}>
                 <Image
                   src="/images/maharaj-vyaspeeth.png"
-                  alt="पूज्य जगद्गुरु रामलालाचार्य जी महाराज व्यासपीठ पर"
+                  alt="पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज व्यासपीठ पर"
                   fill
                   style={{ objectFit: 'cover' }}
                   priority

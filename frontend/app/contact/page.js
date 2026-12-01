@@ -88,8 +88,8 @@ export default function ContactPage() {
                   </h3>
                   <p style={{ fontSize: '0.95rem', color: 'var(--brown)', lineHeight: '1.6' }}>
                     {t(
-                      'श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.) भारत',
-                      'Shri Ramanandacharya Manaspeeth Khajuritaal, Maihar (M.P.) India'
+                      'श्री मानस पीठ, खजुरीताल, ग्राम एवं पोस्ट: खजुरीताल, तहसील: अमरपाटन, जिला: सतना, मध्य प्रदेश – 485775, भारत',
+                      'Shri Manas Peeth Khajurital, Village & Post: Khajurital, Tehsil: Amarpatan, District: Satna, Madhya Pradesh – 485775, India'
                     )}
                   </p>
                 </div>

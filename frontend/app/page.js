@@ -153,7 +153,7 @@ export default function HomePage() {
                   {t('श्रीमद्भागवत कथा एवं सनातन संस्कृति का पावन तीर्थ', 'Sacred Sanctuary for Shrimad Bhagwat Katha & Sanatan Dharma')}
                 </div>
                 <div style={{ fontSize: '0.84rem', color: 'rgba(255, 248, 233, 0.88)', marginTop: '2px' }}>
-                  {t('पूज्य जगद्गुरु रामलालाचार्य जी महाराज — श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.)', 'Pujya Jagadguru Ramlalacharya Ji Maharaj — Shri Manas Peeth Maihar (M.P.)')}
+                  {t('पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज — श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.)', 'Pujya Jagadguru Ramalalacharya Ji Maharaj — Shri Manas Peeth Maihar (M.P.)')}
                 </div>
               </div>
             </div>
@@ -275,6 +275,30 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
+          2B. STATIC FULL-WIDTH BHAGWAT KATHA SAPTAH POSTER
+      ======================================================== */}
+      <section style={{
+        position: 'relative',
+        width: '100%',
+        backgroundColor: '#580E0E',
+        overflow: 'hidden',
+        borderTop: '3px solid var(--gold)',
+        borderBottom: '3px solid var(--gold)'
+      }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/katha-saptah-poster.jpg"
+          alt={t('श्रीमद् भागवत कथा सप्ताह ज्ञान यज्ञ', 'Shrimad Bhagwat Katha Saptah Gyan Yagya')}
+          style={{
+            width: '100%',
+            height: 'auto',
+            display: 'block',
+            objectFit: 'contain'
+          }}
+        />
+      </section>
+
+      {/* ========================================================
           3. ABOUT SHRI MANAS PEETH SECTION
       ======================================================== */}
       <section style={{ padding: '70px 0', background: 'var(--white)', borderTop: '1px solid var(--border-gold)', borderBottom: '1px solid var(--border-gold)' }}>
@@ -312,8 +336,8 @@ export default function HomePage() {
 
               <p style={{ fontSize: '1rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '18px' }}>
                 {t(
-                  'श्री मानस पीठ सनातन धर्म, वैदिक संस्कृति और श्रीमद्भागवत महापुराण के पावन संदेश को जन-जन तक पहुँचाने हेतु समर्पित एक प्रतिष्ठित आध्यात्मिक संस्थान है। पूज्य जगद्गुरु रामलालाचार्य जी महाराज के पावन सानिध्य में यह पीठ मानव मात्र में धर्म, ज्ञान, वैराग्य और भक्ति का संचार कर रही है।',
-                  'Shri Manas Peeth is a revered spiritual institution dedicated to propagating Sanatan Dharma, Vedic culture, and the sacred nectar of Shrimad Bhagwat Mahapuran. Under the divine guidance of Pujya Jagadguru Ramlalacharya Ji Maharaj, it fosters devotion, righteousness, and spiritual wisdom.'
+                  'श्री मानस पीठ सनातन धर्म, वैदिक संस्कृति और श्रीमद्भागवत महापुराण के पावन संदेश को जन-जन तक पहुँचाने हेतु समर्पित एक प्रतिष्ठित आध्यात्मिक संस्थान है। पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज के पावन सानिध्य में यह पीठ मानव मात्र में धर्म, ज्ञान, वैराग्य और भक्ति का संचार कर रही है।',
+                  'Shri Manas Peeth is a revered spiritual institution dedicated to propagating Sanatan Dharma, Vedic culture, and the sacred nectar of Shrimad Bhagwat Mahapuran. Under the divine guidance of Pujya Jagadguru Ramalalacharya Ji Maharaj, it fosters devotion, righteousness, and spiritual wisdom.'
                 )}
               </p>
 
@@ -360,14 +384,14 @@ export default function HomePage() {
                 {t('पूज्य व्यासपीठ परिचय', 'Spiritual Luminary')}
               </span>
               <h2 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.1rem)', color: 'var(--maroon)', marginBottom: '16px', lineHeight: '1.3' }}>
-                {t('पूज्य जगद्गुरु रामलालाचार्य जी महाराज', 'Pujya Jagadguru Ramlalacharya Ji Maharaj')}
+                {t('पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज', 'Pujya Jagadguru Ramalalacharya Ji Maharaj')}
               </h2>
               <SectionDivider className="!m-0 !mb-6" />
 
               <p style={{ fontSize: '1rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '16px' }}>
                 {t(
-                  'पूज्य जगद्गुरु रामलालाचार्य जी महाराज सनातन परंपरा के परम तेजस्वी संत एवं श्रीमद्भागवत कथा के विख्यात प्रवक्ता हैं। महाराज श्री की अमृतवाणी में जब भागवत कथा का रस बहता है, तो श्रोता भगवद्-प्रेम के अलौकिक आनंद में सराबोर हो जाते हैं।',
-                  'Pujya Jagadguru Ramlalacharya Ji Maharaj is an eminent ascetic of the Vedic tradition and a widely cherished exponent of Shrimad Bhagwat Katha. His nectarine discourses convey profound spiritual truths in heartfelt, practical clarity.'
+                  'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज सनातन परंपरा के परम तेजस्वी संत एवं श्रीमद्भागवत कथा के विख्यात प्रवक्ता हैं। महाराज श्री की अमृतवाणी में जब भागवत कथा का रस बहता है, तो श्रोता भगवद्-प्रेम के अलौकिक आनंद में सराबोर हो जाते हैं।',
+                  'Pujya Jagadguru Ramalalacharya Ji Maharaj is an eminent ascetic of the Vedic tradition and a widely cherished exponent of Shrimad Bhagwat Katha. His nectarine discourses convey profound spiritual truths in heartfelt, practical clarity.'
                 )}
               </p>
 
@@ -400,7 +424,7 @@ export default function HomePage() {
                 <div className="golden-frame-inner" style={{ position: 'relative', width: '100%', height: '300px', backgroundColor: '#331010' }}>
                   <Image
                     src="/images/maharaj-vyaspeeth-new.png"
-                    alt="पूज्य जगद्गुरु रामलालाचार्य जी महाराज व्यासपीठ पर"
+                    alt="पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज व्यासपीठ पर"
                     fill
                     style={{ objectFit: 'cover' }}
                   />

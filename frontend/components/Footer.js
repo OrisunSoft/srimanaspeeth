@@ -23,8 +23,8 @@ export default function Footer({ settings }) {
   const phone2 = settings?.phone_2 || '+91 99813 96782';
   const phone3 = '+91 88781 01990';
   const email = settings?.email_1 || 'jagadgurushriramanandacharya@gmail.com';
-  const addressHi = settings?.address_hi || 'श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.) भारत';
-  const addressEn = settings?.address_en || 'Shri Ramanandacharya Manaspeeth Khajuritaal, Maihar (M.P.) India';
+  const addressHi = settings?.address_hi || 'श्री मानस पीठ, खजुरीताल, ग्राम एवं पोस्ट: खजुरीताल, तहसील: अमरपाटन, जिला: सतना, मध्य प्रदेश – 485775, भारत';
+  const addressEn = settings?.address_en || 'Shri Manas Peeth Khajurital, Village & Post: Khajurital, Tehsil: Amarpatan, District: Satna, Madhya Pradesh – 485775, India';
   const fbUrl = settings?.facebook_url || 'https://www.facebook.com/Khajuritaal?mibextid=ZbWKwL';
   const instaUrl = settings?.instagram_url || 'https://www.instagram.com/shri_manas_peeth';
   const ytUrl = settings?.youtube_url || 'https://www.youtube.com/@shrimanaspeeth';
@@ -68,8 +68,8 @@ export default function Footer({ settings }) {
             </div>
             <p style={{ fontSize: '0.92rem', lineHeight: '1.7', color: 'rgba(255, 248, 233, 0.85)', marginBottom: '18px' }}>
               {t(
-                'श्री मानस पीठ सनातन संस्कृति, अध्यात्म, वैदिक गुरुकुल, गौ सेवा एवं पूज्य जगद्गुरु रामलालाचार्य जी महाराज के पावन सानिध्य में श्रीमद्भागवत कथा ज्ञान महायज्ञ का अलौकिक केंद्र है।',
-                'Shri Manas Peeth is a divine center for Sanatan culture, spirituality, Vedic Gurukul, cow protection, and divine Shrimad Bhagwat Katha discourses by Pujya Jagadguru Ramlalacharya Ji Maharaj.'
+                'श्री मानस पीठ सनातन संस्कृति, अध्यात्म, वैदिक गुरुकुल, गौ सेवा एवं पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज के पावन सानिध्य में श्रीमद्भागवत कथा ज्ञान महायज्ञ का अलौकिक केंद्र है।',
+                'Shri Manas Peeth is a divine center for Sanatan culture, spirituality, Vedic Gurukul, cow protection, and divine Shrimad Bhagwat Katha discourses by Pujya Jagadguru Ramalalacharya Ji Maharaj.'
               )}
             </p>
             <div style={{ display: 'flex', gap: '12px' }}>

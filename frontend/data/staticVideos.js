@@ -4,8 +4,8 @@
 
 export const staticHeroBanner = {
   image_url: '/images/hero-maharaj-banner.jpg',
-  title_hi: 'पूज्य जगद्गुरु रामलालाचार्य जी महाराज — श्रीमद्भागवत कथा ज्ञान महायज्ञ',
-  title_en: 'Pujya Jagadguru Ramlalacharya Ji Maharaj — Shrimad Bhagwat Katha Gyan Mahayagya',
+  title_hi: 'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज — श्रीमद्भागवत कथा ज्ञान महायज्ञ',
+  title_en: 'Pujya Jagadguru Ramalalacharya Ji Maharaj — Shrimad Bhagwat Katha Gyan Mahayagya',
   subtitle_hi: 'श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.)',
   subtitle_en: 'Shri Ramanandacharya Manaspeeth Khajuritaal, Maihar (M.P.)'
 };
@@ -13,8 +13,8 @@ export const staticHeroBanner = {
 export const staticVideos = [
   {
     id: 1,
-    title_hi: 'मंगल कलश यात्रा // जगद्गुरु रामलालाचार्य जी महाराज // कोड़र, जैसो नागौद',
-    title_en: 'Mangal Kalash Yatra // Jagadguru Ramlalacharya Ji Maharaj // Kodar, Jaso Nagod',
+    title_hi: 'मंगल कलश यात्रा // जगद्गुरु श्री रामललाचार्य जी महाराज // कोड़र, जैसो नागौद',
+    title_en: 'Mangal Kalash Yatra // Jagadguru Ramalalacharya Ji Maharaj // Kodar, Jaso Nagod',
     video_id: 'c-JkpXhwFXQ',
     youtube_url: 'https://www.youtube.com/watch?v=c-JkpXhwFXQ',
     thumbnail_url: 'https://i.ytimg.com/vi/c-JkpXhwFXQ/hqdefault.jpg'
@@ -45,7 +45,7 @@ export const staticVideos = [
   },
   {
     id: 5,
-    title_hi: 'भव्य दीपोत्सव महोत्सव श्री मानसपीठ, खजुरीताल | Jagadguru Ramlalacharya Ji Maharaj',
+    title_hi: 'भव्य दीपोत्सव महोत्सव श्री मानसपीठ, खजुरीताल | Jagadguru Ramalalacharya Ji Maharaj',
     title_en: 'Grand Deepotsav Celebration at Shri Manas Peeth, Khajuritaal | Maharaj Ji',
     video_id: 'Xz40ZXqtnUs',
     youtube_url: 'https://www.youtube.com/watch?v=Xz40ZXqtnUs',
@@ -53,7 +53,7 @@ export const staticVideos = [
   },
   {
     id: 6,
-    title_hi: 'भव्य मंगल कलश यात्रा कोड़र, जसो नागौद // Jagadguru Ramlalacharya Ji Maharaj',
+    title_hi: 'भव्य मंगल कलश यात्रा कोड़र, जसो नागौद // Jagadguru Ramalalacharya Ji Maharaj',
     title_en: 'Grand Sacred Kalash Yatra at Kodar, Jaso Nagod // Maharaj Ji',
     video_id: 'zXSsmVjwMkY',
     youtube_url: 'https://www.youtube.com/watch?v=zXSsmVjwMkY',
