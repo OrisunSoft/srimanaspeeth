@@ -11,6 +11,7 @@ export default function AdminGalleryPage() {
   const [loading, setLoading] = useState(true);
   const [uploadModal, setUploadModal] = useState(false);
   const [categoryModal, setCategoryModal] = useState(false);
+  const [editPhoto, setEditPhoto] = useState(null);
   const [msg, setMsg] = useState({ text: '', type: '' });
 
   // Upload Form
@@ -198,16 +199,79 @@ export default function AdminGalleryPage() {
                     {img.category_name_hi || 'अवर्गीकृत'}
                   </div>
                 </div>
-                <button
-                  onClick={() => handleDeleteImage(img.id)}
-                  style={{ background: '#FFEBEE', border: 'none', padding: '6px', borderRadius: '4px', color: '#C62828' }}
-                  title="हटाएं"
-                >
-                  <TrashIcon size={14} color="#C62828" />
-                </button>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <button
+                    onClick={() => setEditPhoto({
+                      id: img.id,
+                      title_hi: img.title_hi || '',
+                      title_en: img.title_en || '',
+                      category_id: img.category_id || ''
+                    })}
+                    style={{ background: '#FFF8E1', border: 'none', padding: '6px', borderRadius: '4px', color: 'var(--maroon)' }}
+                    title="संपादित करें"
+                  >
+                    <EditIcon size={14} color="var(--maroon)" />
+                  </button>
+                  <button
+                    onClick={() => handleDeleteImage(img.id)}
+                    style={{ background: '#FFEBEE', border: 'none', padding: '6px', borderRadius: '4px', color: '#C62828' }}
+                    title="हटाएं"
+                  >
+                    <TrashIcon size={14} color="#C62828" />
+                  </button>
+                </div>
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Edit Photo Modal */}
+      {editPhoto && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+          <div style={{ background: 'var(--white)', borderRadius: 'var(--radius-lg)', width: '100%', maxWidth: '480px', padding: '28px', border: '2px solid var(--gold)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ECE6DE', paddingBottom: '12px', marginBottom: '18px' }}>
+              <h3 style={{ color: 'var(--maroon)', margin: 0 }}>फोटो विवरण संपादित करें (Edit Photo)</h3>
+              <button onClick={() => setEditPhoto(null)} style={{ background: 'transparent' }}><CloseIcon size={20} color="var(--text-muted)" /></button>
+            </div>
+            <form onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const res = await fetch(`/api/gallery/images/${editPhoto.id}`, {
+                  method: 'PUT',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(editPhoto)
+                });
+                const data = await res.json();
+                if (data.success) {
+                  setMsg({ text: 'फोटो शीर्षक सफलतापूर्वक अपडेट किया गया।', type: 'success' });
+                  setEditPhoto(null);
+                  loadData();
+                } else {
+                  setMsg({ text: data.message || 'अपडेट विफल रहा।', type: 'error' });
+                }
+              } catch {
+                setMsg({ text: 'सर्वर त्रुटि।', type: 'error' });
+              }
+            }} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>हिंदी शीर्षक (Title Hindi)</label>
+                <input type="text" value={editPhoto.title_hi} onChange={e => setEditPhoto({ ...editPhoto, title_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>अंग्रेजी शीर्षक (Title English)</label>
+                <input type="text" value={editPhoto.title_en} onChange={e => setEditPhoto({ ...editPhoto, title_en: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>श्रेणी (Category)</label>
+                <select value={editPhoto.category_id} onChange={e => setEditPhoto({ ...editPhoto, category_id: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE', background: '#FFF' }}>
+                  <option value="">अवर्गीकृत</option>
+                  {categories.map(c => <option key={c.id} value={c.id}>{c.name_hi}</option>)}
+                </select>
+              </div>
+              <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '6px' }}>सुरक्षित करें (Save)</button>
+            </form>
+          </div>
         </div>
       )}
 

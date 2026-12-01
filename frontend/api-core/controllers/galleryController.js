@@ -116,8 +116,8 @@ async function uploadImages(req, res) {
     for (let i = 0; i < req.files.length; i++) {
       const file = req.files[i];
       const imageUrl = `/uploads/images/${file.filename}`;
-      const defaultTitleHi = title_hi || `छायाचित्र ${Date.now()}`;
-      const defaultTitleEn = title_en || `Photograph ${Date.now()}`;
+      const defaultTitleHi = (title_hi || '').trim();
+      const defaultTitleEn = (title_en || title_hi || '').trim();
 
       const [result] = await pool.query(
         `INSERT INTO gallery_images (
