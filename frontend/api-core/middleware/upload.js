@@ -118,9 +118,31 @@ function wrapMulter(mw) {
   };
 }
 
+async function deleteUploadedFile(fileUrl) {
+  if (!fileUrl || !fileUrl.startsWith('/uploads/')) return;
+  const filename = path.basename(fileUrl);
+  const folder = fileUrl.includes('/documents/') ? 'documents' : 'images';
+  const candidateDirs = [
+    path.join(process.cwd(), 'public', 'uploads', folder),
+    path.join(process.cwd(), 'frontend', 'public', 'uploads', folder),
+    path.join(__dirname, '../public/uploads', folder),
+    path.join(__dirname, '../../backend/uploads', folder)
+  ];
+  for (const dir of candidateDirs) {
+    const target = path.join(dir, filename);
+    if (fs.existsSync(target)) {
+      try { fs.unlinkSync(target); } catch (_) {}
+    }
+  }
+  try {
+    await pool.query('DELETE FROM uploaded_files WHERE filename = ?', [filename]);
+  } catch (_) {}
+}
+
 module.exports = {
   single: (field) => wrapMulter(rawUpload.single(field)),
   array: (field, maxCount) => wrapMulter(rawUpload.array(field, maxCount)),
   fields: (fields) => wrapMulter(rawUpload.fields(fields)),
-  any: () => wrapMulter(rawUpload.any())
+  any: () => wrapMulter(rawUpload.any()),
+  deleteUploadedFile
 };

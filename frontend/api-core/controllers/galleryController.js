@@ -186,7 +186,12 @@ async function updateImage(req, res) {
 async function deleteImage(req, res) {
   try {
     const { id } = req.params;
+    const [rows] = await pool.query(`SELECT image_url FROM gallery_images WHERE id = ? LIMIT 1`, [id]);
     await pool.query(`DELETE FROM gallery_images WHERE id = ?`, [id]);
+    if (rows.length > 0 && rows[0].image_url) {
+      const { deleteUploadedFile } = require('../middleware/upload');
+      await deleteUploadedFile(rows[0].image_url);
+    }
     await logAdminActivity(req, 'DELETE_GALLERY_IMAGE', 'gallery_images', id, `फोटो हटाई गई (ID: ${id})`);
     return res.json({ success: true, message: 'फोटो हटा दी गई।' });
   } catch (error) {
