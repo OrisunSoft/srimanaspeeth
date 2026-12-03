@@ -12,6 +12,7 @@ for (const envPath of [
   }
 }
 
+const express = require('express');
 const next = require('next');
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const dev = process.env.NODE_ENV === 'development';
