@@ -2,12 +2,13 @@
   "name": "shri-manas-peeth-frontend",
   "version": "1.0.0",
   "description": "Next.js Frontend & Integrated API for Shri Manas Peeth",
+  "main": "server.js",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
     "build:frontend": "next build",
-    "start": "next start -p ${PORT:-3000}"
+    "start": "NODE_ENV=production node server.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
