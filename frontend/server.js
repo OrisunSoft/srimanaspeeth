@@ -33,7 +33,7 @@ app.prepare().then(() => {
     return handle(req, res);
   });
 
-  expressApp.listen(PORT, '0.0.0.0', (err) => {
+  expressApp.listen(PORT, (err) => {
     if (err) throw err;
     console.log(`🌸 Shri Manas Peeth Frontend Server ready on port ${PORT}`);
   });
