@@ -74,6 +74,26 @@ for (const dir of uploadSearchDirs) {
   app.use('/api/serve-upload', express.static(dir));
 }
 
+// Fallback: serve uploaded files from MySQL if disk was wiped on container restart/redeploy
+async function serveUploadFromDb(req, res, next) {
+  try {
+    const filename = path.basename(req.params.filename || '');
+    if (!filename) return next();
+    const [rows] = await pool.query(
+      'SELECT mime_type, data FROM uploaded_files WHERE filename = ? LIMIT 1',
+      [filename]
+    );
+    if (rows.length === 0) return next();
+    res.setHeader('Content-Type', rows[0].mime_type || 'application/octet-stream');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    return res.send(rows[0].data);
+  } catch (_) {
+    return next();
+  }
+}
+app.get('/uploads/:folder/:filename', serveUploadFromDb);
+app.get('/api/serve-upload/:folder/:filename', serveUploadFromDb);
+
 // Also serve public images if requested
 const publicImagesDir = fs.existsSync(path.join(process.cwd(), 'public/images'))
   ? path.join(process.cwd(), 'public/images')

@@ -54,7 +54,9 @@ const fileFilter = function (req, file, cb) {
   }
 };
 
-const upload = multer({
+const pool = require('../config/database');
+
+const rawUpload = multer({
   storage: storage,
   fileFilter: fileFilter,
   limits: {
@@ -62,4 +64,63 @@ const upload = multer({
   }
 });
 
-module.exports = upload;
+let tableEnsured = false;
+async function ensureUploadedFilesTable() {
+  if (tableEnsured) return;
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS uploaded_files (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      filename VARCHAR(255) NOT NULL UNIQUE,
+      folder VARCHAR(50) NOT NULL DEFAULT 'images',
+      mime_type VARCHAR(100) NOT NULL,
+      data LONGBLOB NOT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+  tableEnsured = true;
+}
+
+async function persistUploadedFiles(req) {
+  const files = [];
+  if (req.file) files.push(req.file);
+  if (Array.isArray(req.files)) files.push(...req.files);
+  else if (req.files && typeof req.files === 'object') {
+    for (const arr of Object.values(req.files)) {
+      if (Array.isArray(arr)) files.push(...arr);
+    }
+  }
+  if (files.length === 0) return;
+  try {
+    await ensureUploadedFilesTable();
+    for (const f of files) {
+      if (!f.path || !fs.existsSync(f.path)) continue;
+      const folder = f.mimetype === 'application/pdf' ? 'documents' : 'images';
+      const buf = fs.readFileSync(f.path);
+      await pool.query(
+        `INSERT INTO uploaded_files (filename, folder, mime_type, data)
+         VALUES (?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE mime_type = VALUES(mime_type), data = VALUES(data)`,
+        [f.filename, folder, f.mimetype, buf]
+      );
+    }
+  } catch (err) {
+    console.error('Persist upload to DB warning:', err.message);
+  }
+}
+
+function wrapMulter(mw) {
+  return (req, res, next) => {
+    mw(req, res, async (err) => {
+      if (err) return next(err);
+      await persistUploadedFiles(req);
+      next();
+    });
+  };
+}
+
+module.exports = {
+  single: (field) => wrapMulter(rawUpload.single(field)),
+  array: (field, maxCount) => wrapMulter(rawUpload.array(field, maxCount)),
+  fields: (fields) => wrapMulter(rawUpload.fields(fields)),
+  any: () => wrapMulter(rawUpload.any())
+};
