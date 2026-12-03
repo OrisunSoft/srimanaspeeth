@@ -145,7 +145,7 @@ CREATE TABLE `donation_settings` (
 
 LOCK TABLES `donation_settings` WRITE;
 /*!40000 ALTER TABLE `donation_settings` DISABLE KEYS */;
-INSERT INTO `donation_settings` VALUES (1,'श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट','State Bank of India (SBI)','394857201948','SBIN0001234','खजुरीताल, जिला मैहर (म.प्र.)','9584303150@ybl','/uploads/images/donation-phonepe-qr.png','PhonePe / Google Pay / Paytm / BHIM से ऊपर दिए गए QR कोड को स्कैन करें या PhonePe/UPI नंबर 9584303150 पर सहयोग राशि प्रेषित करें। गौशाला सेवा (गुड़/दलिया: 5kg ₹501, 10kg ₹1100, 20kg ₹2100) व रसीद हेतु संपर्क करें: 9691290133, 9981396782, 9617537440, 8878101990।','Scan the PhonePe / UPI QR code or send contributions to UPI Mobile 9584303150 (Shri Manas Peeth Manav Seva Charitable Trust). For Gaushala Seva or receipt, contact: +91 96912 90133, +91 99813 96782, +91 96175 37440, +91 88781 01990.',0,0,0,'2026-11-30 11:31:51','2026-12-03 12:27:59');
+INSERT INTO `donation_settings` VALUES (1,'श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट','State Bank of India (SBI)','394857201948','SBIN0001234','खजुरीताल, जिला मैहर (म.प्र.)','9584303150','/uploads/images/donation-phonepe-qr.png','PhonePe / Google Pay / Paytm / BHIM से ऊपर दिए गए QR कोड को स्कैन करें या PhonePe/UPI नंबर 9584303150 पर सहयोग राशि प्रेषित करें। गौशाला सेवा (गुड़/दलिया: 5kg ₹501, 10kg ₹1100, 20kg ₹2100) व रसीद हेतु संपर्क करें: 9691290133, 9981396782, 9617537440, 8878101990।','Scan the PhonePe / UPI QR code or send contributions to UPI Mobile 9584303150 (Shri Manas Peeth Manav Seva Charitable Trust). For Gaushala Seva or receipt, contact: +91 96912 90133, +91 99813 96782, +91 96175 37440, +91 88781 01990.',0,1,1,'2026-11-30 11:31:51','2026-12-03 12:37:35');
 /*!40000 ALTER TABLE `donation_settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -438,6 +438,30 @@ INSERT INTO `pages` VALUES (1,'about','हमारे बारे में','
 UNLOCK TABLES;
 
 --
+-- Table structure for table `schema_migrations`
+--
+
+DROP TABLE IF EXISTS `schema_migrations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `schema_migrations` (
+  `migration_key` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `applied_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`migration_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `schema_migrations`
+--
+
+LOCK TABLES `schema_migrations` WRITE;
+/*!40000 ALTER TABLE `schema_migrations` DISABLE KEYS */;
+INSERT INTO `schema_migrations` VALUES ('2026_12_03_naimisharanya_seva_qr_branding_sync','2026-12-03 12:37:35');
+/*!40000 ALTER TABLE `schema_migrations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `seva_requirements`
 --
 
@@ -516,7 +540,7 @@ CREATE TABLE `site_settings` (
 
 LOCK TABLES `site_settings` WRITE;
 /*!40000 ALTER TABLE `site_settings` DISABLE KEYS */;
-INSERT INTO `site_settings` VALUES (1,'श्री मानस पीठ','Shri Manas Peeth','सनातन धर्म, अध्यात्म एवं दिव्य कथाओं का पावन केंद्र','Sacred Center of Sanatan Dharma, Spirituality & Divine Kathas','/images/logo.png','+91 96912 90133','+91 99813 96782','jagadgurushriramanandacharya@gmail.com','jagadgurushriramanandacharya@gmail.com','श्री मानस पीठ, खजुरीताल, जिला मैहर (मध्य प्रदेश) – 485775, भारत','Shri Manas Peeth Khajurital, District Maihar, Madhya Pradesh – 485775, India','|| जय श्री सीताराम || देवभूमि नैमिषारण्य में श्रीमद्भागवत कथा (17 से 23 दिसम्बर 2026) — परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज','|| Jai Shri Sitaram || Shrimad Bhagwat Katha at Devbhoomi Naimisharanya (17–23 Dec 2026) by Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj','https://www.facebook.com/Khajuritaal?mibextid=ZbWKwL','https://www.youtube.com/@shrimanaspeeth','https://www.instagram.com/shri_manas_peeth','https://twitter.com','+919691290133','श्री मानस पीठ | परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज','Shri Manas Peeth | Pujya Maharaj Shri & Shrimad Bhagwat Katha','श्री मानस पीठ सनातन धर्म, वैदिक संस्कृति, पूज्य महाराज श्री के प्रवचन, श्रीमद्भागवत कथा एवं जन-कल्याणकारी सेवा प्रकल्पों का पावन आध्यात्मिक संस्थान है।','Shri Manas Peeth is a revered spiritual institution dedicated to Sanatan Dharma, Vedic culture, Bhagwat Katha discourses by Pujya Maharaj Shri, and philanthropic services.','2026-12-03 12:29:16');
+INSERT INTO `site_settings` VALUES (1,'श्री मानस पीठ','Shri Manas Peeth','सनातन धर्म, अध्यात्म एवं दिव्य कथाओं का पावन केंद्र','Sacred Center of Sanatan Dharma, Spirituality & Divine Kathas','/images/logo.png','+91 96912 90133','+91 99813 96782','jagadgurushriramanandacharya@gmail.com','jagadgurushriramanandacharya@gmail.com','श्री मानस पीठ, खजुरीताल, जिला मैहर (मध्य प्रदेश) – 485775, भारत','Shri Manas Peeth Khajurital, District Maihar, Madhya Pradesh – 485775, India','|| जय श्री सीताराम || देवभूमि नैमिषारण्य में श्रीमद्भागवत कथा (17 से 23 दिसम्बर 2026) — परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज','|| Jai Shri Sitaram || Shrimad Bhagwat Katha at Devbhoomi Naimisharanya (17–23 Dec 2026) — Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj','https://www.facebook.com/Khajuritaal?mibextid=ZbWKwL','https://www.youtube.com/@shrimanaspeeth','https://www.instagram.com/shri_manas_peeth','https://twitter.com','+919691290133','श्री मानस पीठ | परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज','Shri Manas Peeth | Pujya Maharaj Shri & Shrimad Bhagwat Katha','श्री मानस पीठ सनातन धर्म, वैदिक संस्कृति, पूज्य महाराज श्री के प्रवचन, श्रीमद्भागवत कथा एवं जन-कल्याणकारी सेवा प्रकल्पों का पावन आध्यात्मिक संस्थान है।','Shri Manas Peeth is a revered spiritual institution dedicated to Sanatan Dharma, Vedic culture, Bhagwat Katha discourses by Pujya Maharaj Shri, and philanthropic services.','2026-12-03 12:37:35');
 /*!40000 ALTER TABLE `site_settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -536,7 +560,7 @@ CREATE TABLE `uploaded_files` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `filename` (`filename`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -626,4 +650,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-03 17:59:31
+-- Dump completed on 2026-12-03 18:07:36

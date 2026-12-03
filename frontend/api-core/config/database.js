@@ -2,6 +2,7 @@ const mysql = require('mysql2/promise');
 const path = require('path');
 const fs = require('fs');
 const dotenv = require('dotenv');
+const { runAutoMigrations } = require('./autoMigrate');
 
 for (const envPath of [
   path.resolve(process.cwd(), '.env'),
@@ -33,13 +34,14 @@ const pool = mysql.createPool({
   timezone: '+05:30' // Indian Standard Time
 });
 
-// Test connection at runtime (skip during Next.js static build phase)
+// Test connection and apply idempotent runtime migrations (skip during Next.js static build phase)
 if (process.env.NEXT_PHASE !== 'phase-production-build') {
   (async () => {
     try {
       const connection = await pool.getConnection();
       console.log('✅ Connected to MySQL database:', process.env.DB_NAME || 'shri_manas_peeth');
       connection.release();
+      await runAutoMigrations(pool);
     } catch (error) {
       console.error('❌ MySQL Connection Error:', error.message);
     }
