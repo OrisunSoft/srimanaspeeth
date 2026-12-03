@@ -1,4 +1,5 @@
 // Shri Manas Peeth - Frontend Root Entry Server for Hostinger (Entry file: server.js)
+const http = require('http');
 const path = require('path');
 const fs = require('fs');
 const dotenv = require('dotenv');
@@ -23,21 +24,23 @@ const app = next({
 });
 const handle = app.getRequestHandler();
 
-app.prepare().then(() => {
-  const expressApp = require('./api-core/server');
-
+let expressApp = null;
+const readyPromise = app.prepare().then(() => {
+  expressApp = require('./api-core/server');
   expressApp.use('/audio', express.static(path.join(__dirname, 'public/audio')));
   expressApp.use('/documents', express.static(path.join(__dirname, 'public/documents')));
-
-  expressApp.all('*', (req, res) => {
-    return handle(req, res);
-  });
-
-  expressApp.listen(PORT, (err) => {
-    if (err) throw err;
-    console.log(`🌸 Shri Manas Peeth Frontend Server ready on port ${PORT}`);
-  });
+  expressApp.all('*', (req, res) => handle(req, res));
 }).catch((err) => {
   console.error('Frontend Server Initialization Error:', err);
   process.exit(1);
+});
+
+// Bind port synchronously for Hostinger Phusion Passenger compatibility
+const server = http.createServer(async (req, res) => {
+  await readyPromise;
+  return expressApp(req, res);
+});
+
+server.listen(PORT, () => {
+  console.log(`🌸 Shri Manas Peeth Frontend Server ready on port ${PORT}`);
 });
