@@ -446,39 +446,26 @@ export default function HomePage() {
             <SectionDivider />
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
-            gap: '18px'
-          }}>
-            {galleryImages.slice(0, 8).map((img) => (
+          <div className="gallery-masonry">
+            {galleryImages.slice(0, 9).map((img) => (
               <div
                 key={img.id}
-                className="gallery-tile"
-                style={{ height: '210px' }}
+                className="gallery-masonry-card"
                 onClick={() => setLightboxImg(img)}
               >
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                  <Image
-                    src={img.image_url}
-                    alt={img.title_hi || 'श्री मानस पीठ'}
-                    fill
-                    className="gallery-tile-img"
-                    style={{ objectFit: 'cover' }}
-                  />
-                  <div className="gallery-tile-overlay">
-                    <div style={{
-                      fontSize: '0.92rem',
-                      fontWeight: 600,
-                      color: 'var(--gold-light)',
-                      lineHeight: '1.4',
-                      textShadow: '0 1px 4px rgba(0,0,0,0.85)',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis'
-                    }}>
-                      {lang === 'en' && img.title_en ? img.title_en : img.title_hi}
-                    </div>
+                <img
+                  src={img.image_url}
+                  alt={img.title_hi || 'श्री मानस पीठ'}
+                  loading="lazy"
+                />
+                <div className="gallery-masonry-caption">
+                  <div style={{
+                    fontSize: '0.92rem',
+                    fontWeight: 700,
+                    color: 'var(--maroon)',
+                    lineHeight: '1.4'
+                  }}>
+                    {lang === 'en' && img.title_en ? img.title_en : img.title_hi}
                   </div>
                 </div>
               </div>

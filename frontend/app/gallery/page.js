@@ -122,48 +122,43 @@ export default function GalleryPage() {
             {t('इस श्रेणी में कोई छायाचित्र उपलब्ध नहीं है।', 'No images found in this category.')}
           </div>
         ) : (
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '22px'
-          }}>
+          <div className="gallery-masonry">
             {images.map((img) => (
               <div
                 key={img.id}
-                className="gallery-tile"
-                style={{ height: '260px' }}
+                className="gallery-masonry-card"
                 onClick={() => setLightboxImg(img)}
               >
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                  <Image
-                    src={img.image_url}
-                    alt={img.title_hi || 'श्री मानस पीठ'}
-                    fill
-                    className="gallery-tile-img"
-                    style={{ objectFit: 'cover' }}
-                  />
-                  <div className="gallery-tile-overlay">
-                    <h4 style={{
-                      fontSize: '1.02rem',
-                      fontWeight: 600,
-                      color: 'var(--gold-light)',
-                      marginBottom: '4px',
-                      textShadow: '0 1px 4px rgba(0,0,0,0.85)',
-                      lineHeight: '1.3'
+                <img
+                  src={img.image_url}
+                  alt={img.title_hi || 'श्री मानस पीठ'}
+                  loading="lazy"
+                />
+                <div className="gallery-masonry-caption">
+                  <h4 style={{
+                    fontSize: '0.98rem',
+                    fontWeight: 700,
+                    color: 'var(--maroon)',
+                    margin: '0 0 4px 0',
+                    lineHeight: '1.35'
+                  }}>
+                    {lang === 'en' && img.title_en ? img.title_en : img.title_hi}
+                  </h4>
+                  {(img.caption_hi || img.caption_en) && (
+                    <p style={{
+                      fontSize: '0.82rem',
+                      color: 'var(--brown)',
+                      margin: '0 0 6px 0',
+                      lineHeight: '1.45'
                     }}>
-                      {lang === 'en' && img.title_en ? img.title_en : img.title_hi}
-                    </h4>
-                    {img.category_name_hi && (
-                      <span style={{
-                        fontSize: '0.8rem',
-                        color: 'var(--saffron-light)',
-                        fontWeight: 600,
-                        textShadow: '0 1px 3px rgba(0,0,0,0.8)'
-                      }}>
-                        {lang === 'en' && img.category_name_en ? img.category_name_en : img.category_name_hi}
-                      </span>
-                    )}
-                  </div>
+                      {lang === 'en' && img.caption_en ? img.caption_en : img.caption_hi}
+                    </p>
+                  )}
+                  {img.category_name_hi && (
+                    <span className="peeth-badge badge-saffron" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>
+                      {lang === 'en' && img.category_name_en ? img.category_name_en : img.category_name_hi}
+                    </span>
+                  )}
                 </div>
               </div>
             ))}

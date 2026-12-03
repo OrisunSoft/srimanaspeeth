@@ -334,12 +334,12 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="golden-frame" style={{ maxWidth: '340px', width: '100%', margin: '0 auto' }}>
-            <div className="golden-frame-inner" style={{ position: 'relative', width: '100%', aspectRatio: '1 / 2', background: '#FFFDF7' }}>
+          <div className="golden-frame" style={{ maxWidth: '360px', width: '100%', margin: '0 auto' }}>
+            <div className="golden-frame-inner" style={{ background: '#FFFDF7' }}>
               <img
                 src="/uploads/images/manaspeeth-contact-directory.jpg"
                 alt="श्री मानसपीठ कार्यालय के आवश्यक सम्पर्क सूत्र — विशेष सूचना"
-                style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+                style={{ width: '100%', height: 'auto', display: 'block' }}
               />
             </div>
           </div>

@@ -378,7 +378,7 @@ async function runAutoMigrations(pool) {
         `UPDATE pages
          SET content_hi = ?,
              content_en = ?,
-             featured_image = '/uploads/images/manaspeeth-khajurital-parichay.jpg'
+             featured_image = '/images/krishna-conch.png'
          WHERE slug = 'about'`,
         [
           `<h2>श्री मानसपीठ, खजुरीताल का पावन इतिहास एवं परिचय</h2><p>सगुण एवं निर्गुण भक्ति का पावन केन्द्र <b>श्री रामानन्दाचार्य मानसपीठ, खजुरीताल</b> (जिला मैहर, म.प्र.) श्रीमद् वाल्मीकीय रामायण में वर्णित महामुनि सुदर्शन जी की तपोस्थली है, जहाँ वनवास काल में भगवान श्रीराम ने एक रात्रि विश्राम किया।</p><h3>पावन गुरु परम्परा (सन् 1918 से निरंतर)</h3><ul><li><b>सन् 1918 — स्वामी 1008 श्री पुरुषोत्तम दास जी महाराज:</b> श्री जानकी घाट अयोध्या के अधिकारी एवं स्वामी 1008 श्री रामवल्लभा शरण जी महाराज के प्रधान शिष्य श्री हनुमान जी की आज्ञा से खजुरीताल पधारे और खजुरिया तालाब में प्रत्यक्ष दर्शन पाकर यहीं आश्रम की स्थापना की।</li><li><b>सन् 1935 — स्वामी श्री रामभूषण दास जी महाराज:</b> आधुनिक तुलसी मानस मर्मज्ञ पूज्य गुरुदेव ने शिक्षण, औषधालय व डाकघर के माध्यम से समाज सेवा की, भगवान श्री सीताराम जी, राधा-कृष्ण एवं श्री खजुरीनाथ हनुमान जी के भव्य मंदिर की स्थापना की और देशभर में कथा व रामलीला का प्रचार किया।</li><li><b>सन् 1953 एवं 1970 राष्ट्रपति पुरस्कार:</b> खजुरीताल की 71 वर्ष पुरानी आदर्श रामलीला मंडली को सन् 1970 में पूर्व प्रधानमंत्री श्रीमती इंदिरा गांधी द्वारा राष्ट्रपति पुरस्कार से सम्मानित किया गया।</li><li><b>संत परम्परा:</b> स्वामी श्री रामप्रिय दास जी महाराज, स्वामी श्री रामरतन दास जी, स्वामी श्री जगन्नाथ दास जी, स्वामी श्री रामविलास वेदान्ती जी, स्वामी श्री रामलखन दास जी, स्वामी श्री मिथिला बिहारी दास जी एवं स्वामी श्री कौशल किशोर दास जी।</li></ul><p>वर्तमान में श्री मानस पीठाधीश्वर <b>परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज</b> "सर्वे प्रपत्तेरधिकारिणोंमताः" एवं रामभक्ति के दिव्य आदर्शों का प्रचार-प्रसार कर रहे हैं।</p>`,
@@ -490,6 +490,18 @@ async function runAutoMigrations(pool) {
       [HERITAGE_CONTENT_MIGRATION_KEY]
     );
     console.log(`✅ Auto-migration applied: ${HERITAGE_CONTENT_MIGRATION_KEY}`);
+  }
+
+  const ABOUT_IMG_RESTORE_KEY = '2026_12_03_restore_about_featured_img';
+  const [aboutRestoreApplied] = await pool.query(
+    'SELECT migration_key FROM schema_migrations WHERE migration_key = ? LIMIT 1',
+    [ABOUT_IMG_RESTORE_KEY]
+  );
+  if (aboutRestoreApplied.length === 0) {
+    if (await tableExists(pool, 'pages')) {
+      await pool.query("UPDATE pages SET featured_image = '/images/krishna-conch.png' WHERE slug = 'about'");
+    }
+    await pool.query('INSERT IGNORE INTO schema_migrations (migration_key) VALUES (?)', [ABOUT_IMG_RESTORE_KEY]);
   }
 }
 

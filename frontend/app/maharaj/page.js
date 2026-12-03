@@ -153,12 +153,11 @@ export default function MaharajPage() {
               <h3 style={{ color: 'var(--maroon)', fontSize: '1.35rem', textAlign: 'center', margin: 0, borderBottom: '1px solid #ECE6DE', paddingBottom: '10px' }}>
                 {t('श्री हरि मंगल गान', 'Shri Hari Mangal Gaan')}
               </h3>
-              <div style={{ position: 'relative', width: '100%', aspectRatio: '3 / 4', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FFF9ED' }}>
-                <Image
+              <div style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FFF9ED' }}>
+                <img
                   src="/uploads/images/shri-hari-mangal-gaan.jpg"
                   alt="श्री हरि मंगल गान — श्री मानस पीठ"
-                  fill
-                  style={{ objectFit: 'contain' }}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
                 />
               </div>
               <pre style={{
@@ -209,12 +208,11 @@ export default function MaharajPage() {
               <h3 style={{ color: 'var(--maroon)', fontSize: '1.35rem', textAlign: 'center', margin: 0, borderBottom: '1px solid #ECE6DE', paddingBottom: '10px' }}>
                 {t('श्री सद्गुरुदेव भगवान की आरती', 'Shri Sadgurudev Bhagwan Ki Aarti')}
               </h3>
-              <div style={{ position: 'relative', width: '100%', aspectRatio: '3 / 4', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FFFFFF' }}>
-                <Image
+              <div style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FFFFFF' }}>
+                <img
                   src="/uploads/images/sadgurudev-bhagwan-aarti.jpg"
                   alt="श्री सद्गुरुदेव भगवान की आरती — रामानन्द जगद्गुरु स्वामी सुखकंदा"
-                  fill
-                  style={{ objectFit: 'contain' }}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
                 />
               </div>
               <pre style={{
@@ -261,12 +259,11 @@ export default function MaharajPage() {
               <h4 style={{ color: 'var(--maroon)', fontSize: '1.15rem', marginBottom: '10px' }}>
                 {t('आदर्श रामलीला — 1970 राष्ट्रपति पुरस्कार सम्मान', 'Adarsh Ramleela — 1970 President’s Award')}
               </h4>
-              <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 10', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#F4EFE4', marginBottom: '10px' }}>
-                <Image
+              <div style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#F4EFE4', marginBottom: '10px' }}>
+                <img
                   src="/uploads/images/adarsh-ramleela-rashtrapati-puraskar.jpg"
                   alt="आदर्श रामलीला खजुरीताल राष्ट्रपति पुरस्कार"
-                  fill
-                  style={{ objectFit: 'contain' }}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
                 />
               </div>
               <p style={{ fontSize: '0.9rem', color: 'var(--brown)', margin: 0, lineHeight: '1.65' }}>
@@ -279,14 +276,13 @@ export default function MaharajPage() {
 
             <div>
               <h4 style={{ color: 'var(--maroon)', fontSize: '1.15rem', marginBottom: '10px' }}>
-                {t('श्री मानसपीठ, खजुरीताल — गुरु परम्परा परिचय', 'Shri Manas Peeth, Khajurital — Guru Lineage')}
+                {t('श्री मानसपीठ, खजुरीताल — संक्षिप्त परिचय एवं गुरु परम्परा', 'Shri Manas Peeth, Khajurital — Guru Lineage')}
               </h4>
-              <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', maxHeight: '340px', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FDF7EA', marginBottom: '10px' }}>
-                <Image
+              <div style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FDF7EA', marginBottom: '10px', maxWidth: '420px' }}>
+                <img
                   src="/uploads/images/manaspeeth-khajurital-parichay.jpg"
                   alt="श्री मानसपीठ खजुरीताल संक्षिप्त परिचय"
-                  fill
-                  style={{ objectFit: 'contain' }}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
                 />
               </div>
               <p style={{ fontSize: '0.9rem', color: 'var(--brown)', margin: 0, lineHeight: '1.65' }}>
