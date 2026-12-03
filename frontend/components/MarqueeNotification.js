@@ -1,14 +1,17 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from './LanguageContext';
 import { BellIcon, LotusIcon, OmIcon } from './Icons';
 
 export default function MarqueeNotification({ initialNotifications }) {
+  const pathname = usePathname();
   const { lang, t } = useLanguage();
   const [notifications, setNotifications] = useState(initialNotifications || []);
 
   useEffect(() => {
+    if (pathname?.startsWith('/admin')) return;
     if (!initialNotifications || initialNotifications.length === 0) {
       fetch('/api/notifications?marquee=1')
         .then(res => res.json())
@@ -19,9 +22,9 @@ export default function MarqueeNotification({ initialNotifications }) {
         })
         .catch(err => console.error('Failed to load marquee notifications:', err));
     }
-  }, [initialNotifications]);
+  }, [initialNotifications, pathname]);
 
-  if (!notifications || notifications.length === 0) {
+  if (pathname?.startsWith('/admin') || !notifications || notifications.length === 0) {
     return null;
   }
 

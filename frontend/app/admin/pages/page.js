@@ -3,6 +3,9 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import AdminLayout from '../../../components/AdminLayout';
 import { EditIcon, DocumentIcon, CloseIcon } from '../../../components/Icons';
+import BilingualInput from '../../../components/BilingualInput';
+import TranslatableInput from '../../../components/TranslatableInput';
+import ImageCropperModal from '../../../components/ImageCropperModal';
 
 export default function AdminPagesPage() {
   const [pages, setPages] = useState([]);
@@ -11,6 +14,7 @@ export default function AdminPagesPage() {
   const [editForm, setEditForm] = useState(null);
   const [featuredFile, setFeaturedFile] = useState(null);
   const [featuredPreview, setFeaturedPreview] = useState(null);
+  const [rawCropFile, setRawCropFile] = useState(null);
   const [msg, setMsg] = useState({ text: '', type: '' });
 
   const fetchPages = () => {
@@ -148,43 +152,46 @@ export default function AdminPagesPage() {
             </div>
 
             <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>पृष्ठ शीर्षक (हिन्दी) *</label>
-                  <input type="text" required value={editForm.title_hi} onChange={e => setEditForm({ ...editForm, title_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-                </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>Page Title (English) *</label>
-                  <input type="text" required value={editForm.title_en} onChange={e => setEditForm({ ...editForm, title_en: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-                </div>
-              </div>
+              <BilingualInput
+                labelHi="पृष्ठ शीर्षक (हिन्दी)"
+                labelEn="Page Title (English)"
+                valueHi={editForm.title_hi || ''}
+                valueEn={editForm.title_en || ''}
+                onChangeHi={val => setEditForm(prev => ({ ...prev, title_hi: val }))}
+                onChangeEn={val => setEditForm(prev => ({ ...prev, title_en: val }))}
+                required
+              />
+
+              <TranslatableInput
+                label="उपशीर्षक (Subtitle)"
+                value={editForm.subtitle_hi || ''}
+                onChange={val => setEditForm(prev => ({ ...prev, subtitle_hi: val }))}
+                placeholder="पृष्ठ का उपशीर्षक..."
+              />
+
+              <BilingualInput
+                labelHi="पृष्ठ की मुख्य सामग्री (हिन्दी - HTML समर्थित)"
+                labelEn="Main Content (English - HTML supported)"
+                type="textarea"
+                rows={7}
+                valueHi={editForm.content_hi || ''}
+                valueEn={editForm.content_en || ''}
+                onChangeHi={val => setEditForm(prev => ({ ...prev, content_hi: val }))}
+                onChangeEn={val => setEditForm(prev => ({ ...prev, content_en: val }))}
+                required
+              />
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>उपशीर्षक (हिन्दी)</label>
-                <input type="text" value={editForm.subtitle_hi || ''} onChange={e => setEditForm({ ...editForm, subtitle_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
-
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>पृष्ठ की मुख्य सामग्री (हिन्दी - HTML समर्थित) *</label>
-                <textarea rows={8} required value={editForm.content_hi} onChange={e => setEditForm({ ...editForm, content_hi: e.target.value })} style={{ width: '100%', padding: '12px', borderRadius: '6px', border: '1px solid #D6CEBE', fontFamily: 'monospace', fontSize: '0.9rem' }} />
-              </div>
-
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>Main Content (English - HTML supported) *</label>
-                <textarea rows={6} required value={editForm.content_en} onChange={e => setEditForm({ ...editForm, content_en: e.target.value })} style={{ width: '100%', padding: '12px', borderRadius: '6px', border: '1px solid #D6CEBE', fontFamily: 'monospace', fontSize: '0.9rem' }} />
-              </div>
-
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>पृष्ठ मुख्य चित्र (Featured Image)</label>
+                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '6px' }}>पृष्ठ मुख्य चित्र (Featured Image — चुनने पर फ्रेम/क्रॉप टूल खुलेगा)</label>
                 <input type="file" accept="image/*" onChange={e => {
-                  const file = e.target.files[0];
+                  const file = e.target.files?.[0];
                   if (file) {
-                    setFeaturedFile(file);
-                    setFeaturedPreview(URL.createObjectURL(file));
+                    setRawCropFile(file);
+                    e.target.value = '';
                   }
                 }} />
                 {featuredPreview && (
-                  <div style={{ position: 'relative', width: 140, height: 85, marginTop: '8px', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--gold)' }}>
+                  <div style={{ position: 'relative', width: 160, height: 100, marginTop: '8px', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--gold)' }}>
                     <Image src={featuredPreview} alt="Preview" fill style={{ objectFit: 'cover' }} />
                   </div>
                 )}
@@ -197,6 +204,20 @@ export default function AdminPagesPage() {
             </form>
           </div>
         </div>
+      )}
+
+      {rawCropFile && (
+        <ImageCropperModal
+          file={rawCropFile}
+          defaultPreset="photo4_3"
+          title="पृष्ठ चित्र फ्रेम एवं क्रॉप (Page Image Crop)"
+          onCancel={() => setRawCropFile(null)}
+          onConfirm={(croppedFile, previewUrl) => {
+            setFeaturedFile(croppedFile);
+            setFeaturedPreview(previewUrl);
+            setRawCropFile(null);
+          }}
+        />
       )}
     </AdminLayout>
   );

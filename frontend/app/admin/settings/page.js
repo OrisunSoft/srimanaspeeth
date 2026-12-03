@@ -3,12 +3,15 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import AdminLayout from '../../../components/AdminLayout';
 import { SettingsIcon, LotusIcon } from '../../../components/Icons';
+import BilingualInput from '../../../components/BilingualInput';
+import ImageCropperModal from '../../../components/ImageCropperModal';
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState(null);
   const [loading, setLoading] = useState(true);
   const [logoFile, setLogoFile] = useState(null);
   const [logoPreview, setLogoPreview] = useState(null);
+  const [rawCropFile, setRawCropFile] = useState(null);
   const [msg, setMsg] = useState({ text: '', type: '' });
 
   const fetchSettings = () => {
@@ -94,38 +97,35 @@ export default function AdminSettingsPage() {
                 </div>
               )}
               <input type="file" accept="image/*" onChange={e => {
-                const f = e.target.files[0];
+                const f = e.target.files?.[0];
                 if (f) {
-                  setLogoFile(f);
-                  setLogoPreview(URL.createObjectURL(f));
+                  setRawCropFile(f);
+                  e.target.value = '';
                 }
               }} />
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>संस्थान नाम (हिन्दी) *</label>
-              <input type="text" required value={settings.org_name_hi} onChange={e => setSettings({ ...settings, org_name_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>Organization Name (English) *</label>
-              <input type="text" required value={settings.org_name_en} onChange={e => setSettings({ ...settings, org_name_en: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-            </div>
-          </div>
+          <BilingualInput
+            labelHi="संस्थान नाम (हिन्दी)"
+            labelEn="Organization Name (English)"
+            valueHi={settings.org_name_hi || ''}
+            valueEn={settings.org_name_en || ''}
+            onChangeHi={val => setSettings(prev => ({ ...prev, org_name_hi: val }))}
+            onChangeEn={val => setSettings(prev => ({ ...prev, org_name_en: val }))}
+            required
+          />
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>टैगलाइन (हिन्दी)</label>
-              <input type="text" value={settings.tagline_hi} onChange={e => setSettings({ ...settings, tagline_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>Tagline (English)</label>
-              <input type="text" value={settings.tagline_en} onChange={e => setSettings({ ...settings, tagline_en: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-            </div>
-          </div>
+          <BilingualInput
+            labelHi="टैगलाइन (हिन्दी)"
+            labelEn="Tagline (English)"
+            valueHi={settings.tagline_hi || ''}
+            valueEn={settings.tagline_en || ''}
+            onChangeHi={val => setSettings(prev => ({ ...prev, tagline_hi: val }))}
+            onChangeEn={val => setSettings(prev => ({ ...prev, tagline_en: val }))}
+          />
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>दूरभाष 1 (Primary Phone) *</label>
               <input type="text" required value={settings.phone_1} onChange={e => setSettings({ ...settings, phone_1: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
@@ -136,7 +136,7 @@ export default function AdminSettingsPage() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>ईमेल (Primary Email) *</label>
               <input type="email" required value={settings.email_1} onChange={e => setSettings({ ...settings, email_1: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
@@ -147,21 +147,21 @@ export default function AdminSettingsPage() {
             </div>
           </div>
 
-          <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>आश्रम का पता (हिन्दी) *</label>
-            <input type="text" required value={settings.address_hi} onChange={e => setSettings({ ...settings, address_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-          </div>
-
-          <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>Address (English)</label>
-            <input type="text" value={settings.address_en} onChange={e => setSettings({ ...settings, address_en: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-          </div>
+          <BilingualInput
+            labelHi="आश्रम का पता (हिन्दी)"
+            labelEn="Address (English)"
+            valueHi={settings.address_hi || ''}
+            valueEn={settings.address_en || ''}
+            onChangeHi={val => setSettings(prev => ({ ...prev, address_hi: val }))}
+            onChangeEn={val => setSettings(prev => ({ ...prev, address_en: val }))}
+            required
+          />
 
           <div>
             <h4 style={{ color: 'var(--maroon)', margin: '14px 0 10px 0', borderBottom: '1px solid #ECE6DE', paddingBottom: '6px' }}>
               सोशल मीडिया कड़ियाँ (Social Media Links)
             </h4>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '14px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--brown)', marginBottom: '4px' }}>Facebook URL</label>
                 <input type="text" value={settings.facebook_url} onChange={e => setSettings({ ...settings, facebook_url: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
@@ -186,6 +186,20 @@ export default function AdminSettingsPage() {
           </button>
         </form>
       </div>
+
+      {rawCropFile && (
+        <ImageCropperModal
+          file={rawCropFile}
+          defaultPreset="logo"
+          title="वेबसाइट लोगो फ्रेम एवं क्रॉप (Logo Crop)"
+          onCancel={() => setRawCropFile(null)}
+          onConfirm={(croppedFile, previewUrl) => {
+            setLogoFile(croppedFile);
+            setLogoPreview(previewUrl);
+            setRawCropFile(null);
+          }}
+        />
+      )}
     </AdminLayout>
   );
 }

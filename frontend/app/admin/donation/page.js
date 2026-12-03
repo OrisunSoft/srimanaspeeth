@@ -4,6 +4,8 @@ import Image from 'next/image';
 import AdminLayout from '../../../components/AdminLayout';
 import { BankIcon, QrCodeIcon, CheckIcon, LotusIcon } from '../../../components/Icons';
 import { formatAdminDateTime } from '../../../lib/formatters';
+import TranslatableInput from '../../../components/TranslatableInput';
+import ImageCropperModal from '../../../components/ImageCropperModal';
 
 export default function AdminDonationPage() {
   const [data, setData] = useState(null);
@@ -28,6 +30,7 @@ export default function AdminDonationPage() {
 
   const [qrFile, setQrFile] = useState(null);
   const [qrPreview, setQrPreview] = useState(null);
+  const [rawCropFile, setRawCropFile] = useState(null);
 
   const fetchDetails = () => {
     setLoading(true);
@@ -110,8 +113,8 @@ export default function AdminDonationPage() {
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-        gap: '30px',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+        gap: '24px',
         alignItems: 'flex-start',
         marginBottom: '40px'
       }}>
@@ -123,15 +126,22 @@ export default function AdminDonationPage() {
           </h3>
 
           <form onSubmit={handlePromptSave} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>खाता धारक का नाम (Account Name) *</label>
-              <input type="text" required value={form.account_name} onChange={e => setForm({ ...form, account_name: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-            </div>
+            <TranslatableInput
+              label="खाता धारक का नाम (Account Name)"
+              value={form.account_name}
+              onChange={val => setForm(prev => ({ ...prev, account_name: val }))}
+              required
+            />
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '12px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>बैंक का नाम *</label>
-                <input type="text" required value={form.bank_name} onChange={e => setForm({ ...form, bank_name: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
+                <TranslatableInput
+                  label="बैंक का नाम (Bank Name)"
+                  value={form.bank_name}
+                  onChange={val => setForm(prev => ({ ...prev, bank_name: val }))}
+                  required
+                  compact
+                />
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>IFSC कोड *</label>
@@ -139,14 +149,18 @@ export default function AdminDonationPage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '12px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>खाता संख्या (A/C No) *</label>
                 <input type="text" required value={form.account_number} onChange={e => setForm({ ...form, account_number: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>शाखा (Branch)</label>
-                <input type="text" value={form.branch_name} onChange={e => setForm({ ...form, branch_name: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
+                <TranslatableInput
+                  label="शाखा (Branch)"
+                  value={form.branch_name}
+                  onChange={val => setForm(prev => ({ ...prev, branch_name: val }))}
+                  compact
+                />
               </div>
             </div>
 
@@ -156,25 +170,42 @@ export default function AdminDonationPage() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>नया UPI QR कोड अपलोड करें</label>
+              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '6px' }}>नया UPI QR कोड अपलोड करें (चुनने पर क्रॉप टूल खुलेगा)</label>
               <input type="file" accept="image/*" onChange={e => {
-                const file = e.target.files[0];
+                const file = e.target.files?.[0];
                 if (file) {
-                  setQrFile(file);
-                  setQrPreview(URL.createObjectURL(file));
+                  setRawCropFile(file);
+                  e.target.value = '';
                 }
               }} />
               {qrPreview && (
-                <div style={{ position: 'relative', width: 120, height: 120, marginTop: '8px', padding: '6px', border: '1px solid var(--gold)', borderRadius: '8px' }}>
+                <div style={{ position: 'relative', width: 120, height: 120, marginTop: '8px', padding: '6px', border: '1px solid var(--gold)', borderRadius: '8px', background: '#fff' }}>
                   <Image src={qrPreview} alt="QR Preview" fill style={{ objectFit: 'contain' }} />
                 </div>
               )}
             </div>
 
-            <div>
-              <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>दान निर्देश (हिन्दी)</label>
-              <textarea rows={3} value={form.instructions_hi} onChange={e => setForm({ ...form, instructions_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-            </div>
+            <TranslatableInput
+              label="दान निर्देश (हिन्दी)"
+              type="textarea"
+              rows={3}
+              value={form.instructions_hi}
+              onChange={val => setForm(prev => ({ ...prev, instructions_hi: val }))}
+            />
+
+            {rawCropFile && (
+              <ImageCropperModal
+                file={rawCropFile}
+                defaultPreset="square"
+                title="UPI QR कोड फ्रेम एवं क्रॉप (1:1 Square)"
+                onCancel={() => setRawCropFile(null)}
+                onConfirm={(croppedFile, previewUrl) => {
+                  setQrFile(croppedFile);
+                  setQrPreview(previewUrl);
+                  setRawCropFile(null);
+                }}
+              />
+            )}
 
             <div style={{ display: 'flex', gap: '20px', margin: '4px 0' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>

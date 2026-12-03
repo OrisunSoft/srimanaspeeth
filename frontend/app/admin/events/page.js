@@ -14,6 +14,8 @@ import {
 } from '../../../components/Icons';
 import { formatAdminDate } from '../../../lib/formatters';
 import BilingualInput from '../../../components/BilingualInput';
+import TranslatableInput from '../../../components/TranslatableInput';
+import ImageCropperModal from '../../../components/ImageCropperModal';
 
 export default function AdminEventsPage() {
   const [events, setEvents] = useState([]);
@@ -31,8 +33,8 @@ export default function AdminEventsPage() {
     slug: '',
     description_hi: '',
     description_en: '',
-    katha_vachak_hi: 'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज',
-    katha_vachak_en: 'Pujya Jagadguru Ramalalacharya Ji Maharaj',
+    katha_vachak_hi: 'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज',
+    katha_vachak_en: 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj',
     start_date: '',
     end_date: '',
     daily_timing_hi: 'दोपहर 2:00 बजे से सायं 6:00 बजे तक',
@@ -55,6 +57,7 @@ export default function AdminEventsPage() {
   const [form, setForm] = useState(initialForm);
   const [posterFile, setPosterFile] = useState(null);
   const [posterPreview, setPosterPreview] = useState(null);
+  const [cropFile, setCropFile] = useState(null);
 
   const fetchEvents = () => {
     setLoading(true);
@@ -94,8 +97,8 @@ export default function AdminEventsPage() {
       slug: evt.slug || '',
       description_hi: evt.description_hi || '',
       description_en: evt.description_en || '',
-      katha_vachak_hi: evt.katha_vachak_hi || 'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज',
-      katha_vachak_en: evt.katha_vachak_en || 'Pujya Jagadguru Ramalalacharya Ji Maharaj',
+      katha_vachak_hi: evt.katha_vachak_hi || 'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज',
+      katha_vachak_en: evt.katha_vachak_en || 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj',
       start_date: evt.start_date ? evt.start_date.split('T')[0] : '',
       end_date: evt.end_date ? evt.end_date.split('T')[0] : '',
       daily_timing_hi: evt.daily_timing_hi || '',
@@ -122,8 +125,8 @@ export default function AdminEventsPage() {
   const handlePosterChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      setPosterFile(file);
-      setPosterPreview(URL.createObjectURL(file));
+      setCropFile(file);
+      e.target.value = '';
     }
   };
 
@@ -411,70 +414,40 @@ export default function AdminEventsPage() {
                   />
                 </div>
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>
-                    दैनिक समय (Timing)
-                  </label>
-                  <input
-                    type="text"
-                    value={form.daily_timing_hi}
-                    onChange={e => setForm({ ...form, daily_timing_hi: e.target.value })}
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }}
-                  />
-                </div>
+                <TranslatableInput
+                  label="दैनिक समय (Timing)"
+                  value={form.daily_timing_hi}
+                  onChange={val => setForm({ ...form, daily_timing_hi: val })}
+                />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>
-                    आयोजन स्थल (Venue Name) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={form.venue_hi}
-                    onChange={e => setForm({ ...form, venue_hi: e.target.value })}
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }}
-                  />
-                </div>
+                <TranslatableInput
+                  label="आयोजन स्थल (Venue Name)"
+                  required
+                  value={form.venue_hi}
+                  onChange={val => setForm({ ...form, venue_hi: val })}
+                />
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>
-                    नगर / शहर (City) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={form.city_hi}
-                    onChange={e => setForm({ ...form, city_hi: e.target.value })}
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }}
-                  />
-                </div>
+                <TranslatableInput
+                  label="नगर / शहर (City)"
+                  required
+                  value={form.city_hi}
+                  onChange={val => setForm({ ...form, city_hi: val })}
+                />
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>
-                    राज्य (State)
-                  </label>
-                  <input
-                    type="text"
-                    value={form.state_hi}
-                    onChange={e => setForm({ ...form, state_hi: e.target.value })}
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>
-                  पूर्ण पता (Full Address)
-                </label>
-                <input
-                  type="text"
-                  value={form.address_hi}
-                  onChange={e => setForm({ ...form, address_hi: e.target.value })}
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }}
+                <TranslatableInput
+                  label="राज्य (State)"
+                  value={form.state_hi}
+                  onChange={val => setForm({ ...form, state_hi: val })}
                 />
               </div>
+
+              <TranslatableInput
+                label="पूर्ण पता (Full Address)"
+                value={form.address_hi}
+                onChange={val => setForm({ ...form, address_hi: val })}
+              />
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
                 <div>
@@ -489,17 +462,11 @@ export default function AdminEventsPage() {
                   />
                 </div>
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>
-                    संपर्क व्यक्ति व नंबर (Contact Phone)
-                  </label>
-                  <input
-                    type="text"
-                    value={form.contact_phone}
-                    onChange={e => setForm({ ...form, contact_phone: e.target.value })}
-                    style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }}
-                  />
-                </div>
+                <TranslatableInput
+                  label="संपर्क व्यक्ति व नंबर (Contact Phone)"
+                  value={form.contact_phone}
+                  onChange={val => setForm({ ...form, contact_phone: val })}
+                />
               </div>
 
               <BilingualInput
@@ -527,11 +494,25 @@ export default function AdminEventsPage() {
                   style={{ marginBottom: '8px' }}
                 />
                 {posterPreview && (
-                  <div style={{ position: 'relative', width: 140, height: 90, borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--gold)' }}>
-                    <Image src={posterPreview} alt="Preview" fill style={{ objectFit: 'cover' }} />
+                  <div style={{ position: 'relative', width: 140, height: 180, borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#2B0808' }}>
+                    <Image src={posterPreview} alt="Preview" fill style={{ objectFit: 'contain' }} />
                   </div>
                 )}
               </div>
+
+              {cropFile && (
+                <ImageCropperModal
+                  file={cropFile}
+                  defaultPreset="poster"
+                  title="कथा पोस्टर फ्रेम चुनें (Event Poster Crop)"
+                  onCancel={() => setCropFile(null)}
+                  onConfirm={(croppedFile, previewUrl) => {
+                    setPosterFile(croppedFile);
+                    setPosterPreview(previewUrl);
+                    setCropFile(null);
+                  }}
+                />
+              )}
 
               {/* Switches */}
               <div style={{ display: 'flex', gap: '24px' }}>

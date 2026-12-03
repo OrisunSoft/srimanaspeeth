@@ -18,30 +18,26 @@ const uploadBasePath = resolveUploadBasePath();
 const imageDir = path.join(uploadBasePath, 'images');
 const docDir = path.join(uploadBasePath, 'documents');
 
-// Ensure upload directories exist
+// Ensure upload directories exist (non-fatal on read-only host filesystems)
 [imageDir, docDir].forEach(dir => {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  try {
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+  } catch (err) {
+    console.warn('Upload directory init warning:', err.message);
   }
 });
 
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    if (file.mimetype === 'application/pdf') {
-      cb(null, docDir);
-    } else {
-      cb(null, imageDir);
-    }
-  },
-  filename: function (req, file, cb) {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const cleanName = path.basename(file.originalname, ext)
-      .replace(/[^a-zA-Z0-9_-]/g, '_')
-      .slice(0, 40);
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E6);
-    cb(null, `${cleanName}-${uniqueSuffix}${ext}`);
-  }
-});
+function buildSafeFilename(originalName) {
+  const ext = path.extname(originalName || '').toLowerCase();
+  const cleanName = path.basename(originalName || 'upload', ext)
+    .replace(/[^a-zA-Z0-9_-]/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 40) || 'upload';
+  const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E6);
+  return `${cleanName}-${uniqueSuffix}${ext}`;
+}
 
 const fileFilter = function (req, file, cb) {
   const allowedImageMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
@@ -57,7 +53,7 @@ const fileFilter = function (req, file, cb) {
 const pool = require('../config/database');
 
 const rawUpload = multer({
-  storage: storage,
+  storage: multer.memoryStorage(),
   fileFilter: fileFilter,
   limits: {
     fileSize: 15 * 1024 * 1024 // 15MB limit
@@ -90,21 +86,33 @@ async function persistUploadedFiles(req) {
     }
   }
   if (files.length === 0) return;
-  try {
-    await ensureUploadedFilesTable();
-    for (const f of files) {
-      if (!f.path || !fs.existsSync(f.path)) continue;
-      const folder = f.mimetype === 'application/pdf' ? 'documents' : 'images';
-      const buf = fs.readFileSync(f.path);
-      await pool.query(
-        `INSERT INTO uploaded_files (filename, folder, mime_type, data)
-         VALUES (?, ?, ?, ?)
-         ON DUPLICATE KEY UPDATE mime_type = VALUES(mime_type), data = VALUES(data)`,
-        [f.filename, folder, f.mimetype, buf]
-      );
+
+  await ensureUploadedFilesTable();
+
+  for (const f of files) {
+    if (!f.buffer) continue;
+    const folder = f.mimetype === 'application/pdf' ? 'documents' : 'images';
+    const targetDir = folder === 'documents' ? docDir : imageDir;
+    f.filename = f.filename || buildSafeFilename(f.originalname);
+    f.destination = targetDir;
+    f.path = path.join(targetDir, f.filename);
+
+    await pool.query(
+      `INSERT INTO uploaded_files (filename, folder, mime_type, data)
+       VALUES (?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE mime_type = VALUES(mime_type), data = VALUES(data)`,
+      [f.filename, folder, f.mimetype, f.buffer]
+    );
+
+    // Best-effort local disk cache write (non-fatal if container filesystem is read-only)
+    try {
+      if (!fs.existsSync(targetDir)) {
+        fs.mkdirSync(targetDir, { recursive: true });
+      }
+      fs.writeFileSync(f.path, f.buffer);
+    } catch (diskErr) {
+      console.warn('Disk cache write warning:', diskErr.message);
     }
-  } catch (err) {
-    console.error('Persist upload to DB warning:', err.message);
   }
 }
 
@@ -112,8 +120,12 @@ function wrapMulter(mw) {
   return (req, res, next) => {
     mw(req, res, async (err) => {
       if (err) return next(err);
-      await persistUploadedFiles(req);
-      next();
+      try {
+        await persistUploadedFiles(req);
+        next();
+      } catch (persistErr) {
+        next(persistErr);
+      }
     });
   };
 }

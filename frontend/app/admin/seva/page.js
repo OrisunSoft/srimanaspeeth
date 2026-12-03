@@ -4,6 +4,7 @@ import Image from 'next/image';
 import AdminLayout from '../../../components/AdminLayout';
 import { PlusIcon, EditIcon, TrashIcon, CloseIcon, HeartHandshakeIcon, UserIcon } from '../../../components/Icons';
 import BilingualInput from '../../../components/BilingualInput';
+import ImageCropperModal from '../../../components/ImageCropperModal';
 
 export default function AdminSevaPage() {
   const [activeTab, setActiveTab] = useState('requirements'); // 'requirements' | 'volunteers'
@@ -31,6 +32,7 @@ export default function AdminSevaPage() {
   const [form, setForm] = useState(initialForm);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
+  const [cropFile, setCropFile] = useState(null);
 
   const fetchRequirements = () => {
     setLoading(true);
@@ -311,7 +313,7 @@ export default function AdminSevaPage() {
             </div>
 
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>श्रेणी (Category) *</label>
                   <select
@@ -356,7 +358,7 @@ export default function AdminSevaPage() {
                 placeholderEn="e.g.: Daily Gau Seva and Fodder Support"
               />
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>लक्ष्य राशि ₹ (Target Amount)</label>
                   <input type="number" value={form.target_amount} onChange={e => setForm({ ...form, target_amount: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
@@ -381,20 +383,34 @@ export default function AdminSevaPage() {
               />
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>फोटो (Image)</label>
+                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>फोटो (Image — फ्रेम एवं क्रॉप विकल्प सहित)</label>
                 <input type="file" accept="image/*" onChange={e => {
                   const file = e.target.files[0];
                   if (file) {
-                    setImageFile(file);
-                    setImagePreview(URL.createObjectURL(file));
+                    setCropFile(file);
+                    e.target.value = '';
                   }
                 }} />
                 {imagePreview && (
-                  <div style={{ position: 'relative', width: 140, height: 80, marginTop: '8px', borderRadius: '4px', overflow: 'hidden' }}>
-                    <Image src={imagePreview} alt="Preview" fill style={{ objectFit: 'cover' }} />
+                  <div style={{ position: 'relative', width: 140, height: 140, marginTop: '8px', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#2B0808' }}>
+                    <Image src={imagePreview} alt="Preview" fill style={{ objectFit: 'contain' }} />
                   </div>
                 )}
               </div>
+
+              {cropFile && (
+                <ImageCropperModal
+                  file={cropFile}
+                  defaultPreset="square"
+                  title="सेवा तस्वीर फ्रेम एवं क्रॉप (Seva Image Crop)"
+                  onCancel={() => setCropFile(null)}
+                  onConfirm={(croppedFile, previewUrl) => {
+                    setImageFile(croppedFile);
+                    setImagePreview(previewUrl);
+                    setCropFile(null);
+                  }}
+                />
+              )}
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '10px' }}>
                 <button type="button" onClick={() => setModalOpen(false)} style={{ padding: '8px 18px', borderRadius: '6px', border: '1px solid #D6CEBE', background: 'var(--white)' }}>रद्द करें</button>

@@ -68,7 +68,8 @@ export default function BilingualInput({
   };
 
   const handleTransliterateToHindi = async () => {
-    const text = valueEn || valueHi;
+    const hasLatinInHi = valueHi && /[a-zA-Z]/.test(valueHi);
+    const text = hasLatinInHi ? valueHi : (valueEn || valueHi);
     if (!text || !text.trim()) return;
     setTransliterating(true);
     try {

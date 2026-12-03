@@ -4,6 +4,7 @@ import AdminLayout from '../../../components/AdminLayout';
 import { PlusIcon, EditIcon, TrashIcon, BellIcon, CloseIcon, DocumentIcon } from '../../../components/Icons';
 import { formatAdminDate } from '../../../lib/formatters';
 import BilingualInput from '../../../components/BilingualInput';
+import TranslatableInput from '../../../components/TranslatableInput';
 
 export default function AdminNotificationsPage() {
   const [notifications, setNotifications] = useState([]);
@@ -225,12 +226,15 @@ export default function AdminNotificationsPage() {
                 placeholderEn="e.g.: Notice regarding upcoming Bhagwat Katha..."
               />
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>विस्तृत विवरण</label>
-                <textarea rows={3} value={form.description_hi} onChange={e => setForm({ ...form, description_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <TranslatableInput
+                label="विस्तृत विवरण (Description)"
+                type="textarea"
+                rows={3}
+                value={form.description_hi}
+                onChange={val => setForm({ ...form, description_hi: val })}
+              />
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '14px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>प्राथमिकता (Priority)</label>
                   <input type="number" min="1" value={form.priority} onChange={e => setForm({ ...form, priority: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />

@@ -1,5 +1,5 @@
 export default function robots() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://shrimanaspeeth.org';
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://srimanaspeeth.org').replace(/\/+$/, '');
 
   return {
     rules: [
@@ -10,5 +10,6 @@ export default function robots() {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

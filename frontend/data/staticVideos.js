@@ -4,8 +4,8 @@
 
 export const staticHeroBanner = {
   image_url: '/images/hero-maharaj-banner.jpg',
-  title_hi: 'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज — श्रीमद्भागवत कथा ज्ञान महायज्ञ',
-  title_en: 'Pujya Jagadguru Ramalalacharya Ji Maharaj — Shrimad Bhagwat Katha Gyan Mahayagya',
+  title_hi: 'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज — श्रीमद्भागवत कथा ज्ञान महायज्ञ',
+  title_en: 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj — Shrimad Bhagwat Katha Gyan Mahayagya',
   subtitle_hi: 'श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.)',
   subtitle_en: 'Shri Ramanandacharya Manaspeeth Khajuritaal, Maihar (M.P.)'
 };

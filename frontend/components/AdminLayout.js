@@ -213,76 +213,45 @@ export default function AdminLayout({ children, title, subtitle }) {
 
       {/* Main Admin Content */}
       <div className="admin-content">
-        {/* Top Header */}
-        <header style={{
-          background: 'var(--white)',
-          padding: '14px 20px',
-          borderBottom: '1px solid #ECE6DE',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.03)'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        {/* Top Header — Single clean admin header on both mobile & desktop */}
+        <header className="admin-topbar">
+          <div className="admin-topbar-left">
             <button
+              type="button"
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="hide-on-desktop"
-              aria-label="Toggle admin menu"
-              style={{
-                display: 'none',
-                background: 'var(--maroon)',
-                color: 'var(--white)',
-                border: '1.5px solid var(--gold)',
-                padding: '8px',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 2px 6px rgba(0,0,0,0.2)'
-              }}
+              className="hide-on-desktop admin-hamburger-btn"
+              aria-label="Open admin navigation menu"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
                 <line x1="3" y1="12" x2="21" y2="12" />
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <line x1="3" y1="18" x2="21" y2="18" />
               </svg>
             </button>
-            <div>
-              <h1 style={{ fontSize: '1.3rem', color: 'var(--maroon)', margin: 0 }}>{title || 'एडमिन डैशबोर्ड'}</h1>
-              {subtitle && <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>{subtitle}</p>}
+            <div style={{ minWidth: 0 }}>
+              <h1 className="admin-topbar-title">{title || 'एडमिन डैशबोर्ड'}</h1>
+              {subtitle && <p className="admin-topbar-subtitle">{subtitle}</p>}
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="admin-topbar-actions">
             <button
               type="button"
               onClick={toggleAdminLang}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                background: 'var(--cream)',
-                color: 'var(--maroon)',
-                border: '1px solid var(--gold)',
-                padding: '6px 12px',
-                borderRadius: '6px',
-                fontSize: '0.85rem',
-                fontWeight: 600,
-                cursor: 'pointer'
-              }}
+              className="admin-lang-btn"
               title="एडमिन मेनू की भाषा बदलें (Toggle Admin Language)"
             >
               <GlobeIcon size={14} color="var(--maroon)" />
               <span>{adminLang === 'hi' ? 'English' : 'हिन्दी'}</span>
             </button>
-            <Link href="/" target="_blank" className="btn-secondary" style={{ padding: '6px 14px', fontSize: '0.85rem' }}>
-              {adminLang === 'en' ? 'View Live Site' : 'वेबसाइट देखें'}
+            <Link href="/" target="_blank" className="btn-secondary btn-compact admin-view-site-btn">
+              {adminLang === 'en' ? 'Live Site' : 'वेबसाइट'}
             </Link>
           </div>
         </header>
 
         {/* Body Container */}
-        <div style={{ padding: '24px 20px', flex: 1, maxWidth: '100%', overflowX: 'auto' }}>
+        <div className="admin-body-wrap">
           {children}
         </div>
       </div>

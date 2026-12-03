@@ -29,7 +29,7 @@ export default function Header({ settings }) {
   const [siteData, setSiteData] = useState(settings || null);
 
   useEffect(() => {
-    if (!siteData) {
+    if (!siteData && !pathname?.startsWith('/admin')) {
       fetch('/api/settings')
         .then(res => res.json())
         .then(data => {
@@ -37,7 +37,11 @@ export default function Header({ settings }) {
         })
         .catch(err => console.error('Failed to load settings:', err));
     }
-  }, [siteData]);
+  }, [siteData, pathname]);
+
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
 
   const primaryLinks = [
     { href: '/', hi: 'मुख्य पृष्ठ', en: 'Home' },
@@ -82,15 +86,15 @@ export default function Header({ settings }) {
         padding: '5px 0',
         borderBottom: '1px solid rgba(217, 165, 46, 0.3)'
       }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+        <div className="container top-bar-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'nowrap', minWidth: 0 }}>
             <span className="hide-on-mobile" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <MapPinIcon size={14} color="var(--gold)" />
               {t('खजुरीताल, मैहर (म.प्र.)', 'Khajuritaal, Maihar (M.P.)')}
             </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap' }}>
               <PhoneIcon size={13} color="var(--gold)" />
-              <a href={`tel:${phone1.replace(/\s+/g, '')}`} style={{ color: 'var(--gold-light)' }}>{phone1}</a>
+              <a href={`tel:${phone1.replace(/\s+/g, '')}`} style={{ color: 'var(--gold-light)', whiteSpace: 'nowrap' }}>{phone1}</a>
               <span className="hide-on-mobile" style={{ opacity: 0.5 }}>|</span>
               <a href={`tel:${phone2.replace(/\s+/g, '')}`} className="hide-on-mobile" style={{ color: 'var(--gold-light)' }}>{phone2}</a>
             </span>
@@ -100,22 +104,23 @@ export default function Header({ settings }) {
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <a href={fbUrl} target="_blank" rel="noopener noreferrer" title="Facebook" style={{ color: 'var(--gold-light)' }}>
-                <FacebookIcon size={14} color="var(--gold)" />
+          <div className="top-bar-right" style={{ display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 }}>
+            <div className="header-social-links" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <a href={fbUrl} target="_blank" rel="noopener noreferrer" title="Facebook" className="header-social-link" style={{ color: 'var(--gold-light)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '2px' }}>
+                <FacebookIcon size={19} color="var(--gold)" />
               </a>
-              <a href={instaUrl} target="_blank" rel="noopener noreferrer" title="Instagram" style={{ color: 'var(--gold-light)' }}>
-                <InstagramIcon size={14} color="var(--gold)" />
+              <a href={instaUrl} target="_blank" rel="noopener noreferrer" title="Instagram" className="header-social-link" style={{ color: 'var(--gold-light)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '2px' }}>
+                <InstagramIcon size={19} color="var(--gold)" />
               </a>
-              <a href={ytUrl} target="_blank" rel="noopener noreferrer" title="YouTube" style={{ color: 'var(--gold-light)' }}>
-                <YoutubeIcon size={15} color="#FF0000" />
+              <a href={ytUrl} target="_blank" rel="noopener noreferrer" title="YouTube" className="header-social-link" style={{ color: 'var(--gold-light)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '2px' }}>
+                <YoutubeIcon size={21} color="#FF0000" />
               </a>
             </div>
 
             {/* Language Switcher */}
             <button
               onClick={toggleLanguage}
+              className="lang-switch-btn"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -131,7 +136,8 @@ export default function Header({ settings }) {
                 fontSize: '0.78rem',
                 fontWeight: 600,
                 cursor: 'pointer',
-                boxSizing: 'border-box'
+                boxSizing: 'border-box',
+                whiteSpace: 'nowrap'
               }}
             >
               <GlobeIcon size={12} color="var(--gold)" />
@@ -449,8 +455,31 @@ export default function Header({ settings }) {
             display: none !important;
           }
           :global(.top-bar-container) {
-            padding: 3px 0 !important;
-            font-size: 0.73rem !important;
+            padding: 4px 0 !important;
+            font-size: 0.72rem !important;
+          }
+          :global(.top-bar-row) {
+            flex-wrap: nowrap !important;
+            gap: 6px !important;
+          }
+          :global(.top-bar-right) {
+            gap: 8px !important;
+          }
+          :global(.header-social-links) {
+            gap: 6px !important;
+          }
+          :global(.header-social-link) {
+            padding: 1px !important;
+          }
+          :global(.header-social-link svg) {
+            width: 16px !important;
+            height: 16px !important;
+          }
+          :global(.lang-switch-btn) {
+            height: 24px !important;
+            min-height: 24px !important;
+            padding: 0 8px !important;
+            font-size: 0.71rem !important;
           }
           :global(.main-nav-bar) {
             padding: 6px 0 !important;

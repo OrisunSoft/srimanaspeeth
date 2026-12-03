@@ -27,11 +27,11 @@ async function getEvents(req, res) {
     }
 
     if (status === 'upcoming') {
-      query += ` AND end_date >= CURDATE() ORDER BY start_date ASC`;
+      query += ` AND end_date >= CURDATE() ORDER BY is_featured DESC, start_date ASC`;
     } else if (status === 'past') {
       query += ` AND end_date < CURDATE() ORDER BY end_date DESC`;
     } else {
-      query += ` ORDER BY start_date DESC`;
+      query += ` ORDER BY is_featured DESC, start_date DESC`;
     }
 
     if (limit) {
@@ -135,8 +135,8 @@ async function createEvent(req, res) {
         eventSlug,
         description_hi || '',
         description_en || '',
-        katha_vachak_hi || 'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज',
-        katha_vachak_en || 'Pujya Jagadguru Ramalalacharya Ji Maharaj',
+        katha_vachak_hi || 'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज',
+        katha_vachak_en || 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj',
         start_date,
         end_date,
         daily_timing_hi || 'दोपहर 2:00 बजे से सायं 6:00 बजे तक',

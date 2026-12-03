@@ -33,12 +33,12 @@ export default function DonatePage() {
     setTimeout(() => setCopiedField(null), 3000);
   };
 
-  const accountName = donationData?.account_name || 'SHRI MANAS PEETH TRUST';
+  const accountName = donationData?.account_name || 'श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट';
   const bankName = donationData?.bank_name || 'State Bank of India (SBI)';
   const accountNumber = donationData?.account_number || '394857201948';
   const ifscCode = donationData?.ifsc_code || 'SBIN0001234';
-  const branchName = donationData?.branch_name || 'Khajuritaal, Maihar (M.P.) Branch';
-  const upiId = donationData?.upi_id || 'shrimanaspeeth@sbi';
+  const branchName = donationData?.branch_name || 'खजुरीताल, जिला मैहर (म.प्र.)';
+  const upiId = donationData?.upi_id || '9584303150';
 
   return (
     <div style={{ paddingBottom: '80px' }}>
@@ -193,28 +193,39 @@ export default function DonatePage() {
                 </div>
               </div>
 
-              {/* QR Image */}
+              {/* QR Image - Crisp Pure White Card for Reliable Mobile Scanning */}
               <div style={{
                 display: 'inline-block',
-                padding: '14px',
-                background: '#FFF8E9',
-                border: '2px dashed var(--gold)',
+                padding: '16px',
+                background: '#FFFFFF',
+                border: '2.5px solid var(--gold)',
                 borderRadius: '16px',
+                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.08)',
                 marginBottom: '20px'
               }}>
-                <div style={{ position: 'relative', width: 220, height: 220 }}>
+                <div style={{ position: 'relative', width: 'min(250px, 68vw)', height: 'min(250px, 68vw)', margin: '0 auto' }}>
                   <Image
-                    src={donationData?.qr_code_url || '/images/donation-qr.png'}
-                    alt="श्री मानस पीठ UPI QR कोड"
+                    src={donationData?.qr_code_url || '/uploads/images/donation-phonepe-qr.png'}
+                    alt="श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट PhonePe UPI QR कोड (9584303150)"
                     fill
-                    style={{ objectFit: 'contain' }}
+                    unoptimized
+                    style={{ objectFit: 'contain', imageRendering: 'crisp-edges' }}
                   />
+                </div>
+                <div style={{
+                  marginTop: '10px',
+                  fontSize: '1.1rem',
+                  fontWeight: 800,
+                  color: '#111111',
+                  letterSpacing: '1px'
+                }}>
+                  {upiId}
                 </div>
               </div>
 
               <div style={{ marginBottom: '16px' }}>
                 <span style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '4px' }}>
-                  {t('आधिकारिक UPI ID:', 'Official UPI ID:')}
+                  {t('आधिकारिक PhonePe / UPI नंबर:', 'Official PhonePe / UPI Number:')}
                 </span>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                   <span style={{

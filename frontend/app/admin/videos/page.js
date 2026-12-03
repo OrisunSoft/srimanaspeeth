@@ -3,6 +3,8 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import AdminLayout from '../../../components/AdminLayout';
 import { PlusIcon, EditIcon, TrashIcon, VideoIcon, CloseIcon, YoutubeIcon } from '../../../components/Icons';
+import BilingualInput from '../../../components/BilingualInput';
+import TranslatableInput from '../../../components/TranslatableInput';
 
 export default function AdminVideosPage() {
   const [videos, setVideos] = useState([]);
@@ -212,20 +214,24 @@ export default function AdminVideosPage() {
                 />
               </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>वीडियो शीर्षक (हिन्दी) *</label>
-                <input type="text" required value={form.title_hi} onChange={e => setForm({ ...form, title_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <BilingualInput
+                labelHi="वीडियो शीर्षक (हिन्दी)"
+                labelEn="Title (English)"
+                valueHi={form.title_hi || ''}
+                valueEn={form.title_en || ''}
+                onChangeHi={val => setForm(prev => ({ ...prev, title_hi: val }))}
+                onChangeEn={val => setForm(prev => ({ ...prev, title_en: val }))}
+                required
+              />
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>Title (English)</label>
-                <input type="text" value={form.title_en} onChange={e => setForm({ ...form, title_en: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
-
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>विवरण (Description)</label>
-                <textarea rows={3} value={form.description_hi} onChange={e => setForm({ ...form, description_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <TranslatableInput
+                label="विवरण (Description)"
+                type="textarea"
+                rows={3}
+                value={form.description_hi || ''}
+                onChange={val => setForm(prev => ({ ...prev, description_hi: val }))}
+                placeholder="वीडियो का विवरण लिखें..."
+              />
 
               <div style={{ display: 'flex', gap: '20px' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>

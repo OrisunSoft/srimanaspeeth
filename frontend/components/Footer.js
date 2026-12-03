@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from './LanguageContext';
 import { 
   PhoneIcon, 
@@ -17,14 +18,20 @@ import {
 } from './Icons';
 
 export default function Footer({ settings }) {
+  const pathname = usePathname();
   const { lang, t } = useLanguage();
+
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
 
   const phone1 = settings?.phone_1 || '+91 96912 90133';
   const phone2 = settings?.phone_2 || '+91 99813 96782';
-  const phone3 = '+91 88781 01990';
+  const phone3 = '+91 96175 37440';
+  const phone4 = '+91 88781 01990';
   const email = settings?.email_1 || 'jagadgurushriramanandacharya@gmail.com';
-  const addressHi = settings?.address_hi || 'श्री मानस पीठ, खजुरीताल, ग्राम एवं पोस्ट: खजुरीताल, तहसील: अमरपाटन, जिला: सतना, मध्य प्रदेश – 485775, भारत';
-  const addressEn = settings?.address_en || 'Shri Manas Peeth Khajurital, Village & Post: Khajurital, Tehsil: Amarpatan, District: Satna, Madhya Pradesh – 485775, India';
+  const addressHi = settings?.address_hi || 'श्री मानस पीठ, खजुरीताल, जिला मैहर (मध्य प्रदेश) – 485775, भारत';
+  const addressEn = settings?.address_en || 'Shri Manas Peeth Khajurital, District Maihar, Madhya Pradesh – 485775, India';
   const fbUrl = settings?.facebook_url || 'https://www.facebook.com/Khajuritaal?mibextid=ZbWKwL';
   const instaUrl = settings?.instagram_url || 'https://www.instagram.com/shri_manas_peeth';
   const ytUrl = settings?.youtube_url || 'https://www.youtube.com/@shrimanaspeeth';
@@ -68,8 +75,8 @@ export default function Footer({ settings }) {
             </div>
             <p style={{ fontSize: '0.92rem', lineHeight: '1.7', color: 'rgba(255, 248, 233, 0.85)', marginBottom: '18px' }}>
               {t(
-                'श्री मानस पीठ सनातन संस्कृति, अध्यात्म, वैदिक गुरुकुल, गौ सेवा एवं पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज के पावन सानिध्य में श्रीमद्भागवत कथा ज्ञान महायज्ञ का अलौकिक केंद्र है।',
-                'Shri Manas Peeth is a divine center for Sanatan culture, spirituality, Vedic Gurukul, cow protection, and divine Shrimad Bhagwat Katha discourses by Pujya Jagadguru Ramalalacharya Ji Maharaj.'
+                'श्री मानस पीठ सनातन संस्कृति, अध्यात्म, वैदिक गुरुकुल, गौ सेवा एवं परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के पावन सानिध्य में श्रीमद्भागवत कथा ज्ञान महायज्ञ का अलौकिक केंद्र है।',
+                'Shri Manas Peeth is a divine center for Sanatan culture, spirituality, Vedic Gurukul, cow protection, and divine Shrimad Bhagwat Katha discourses by Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj.'
               )}
             </p>
             <div style={{ display: 'flex', gap: '12px' }}>
@@ -153,6 +160,7 @@ export default function Footer({ settings }) {
                   <a href={`tel:${phone1.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone1}</a>
                   <a href={`tel:${phone2.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone2}</a>
                   <a href={`tel:${phone3.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone3}</a>
+                  <a href={`tel:${phone4.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone4}</a>
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>
@@ -183,7 +191,7 @@ export default function Footer({ settings }) {
               {t('वेबसाइट सेवा दान:', 'Donated By:')}
             </span>
             <a
-              href="https://www.researchgate.net/profile/Pradeep-Tiwari-3"
+              href="https://www.linkedin.com/in/prof-dr-pradeep-kumar-tiwari-smieee-phd-post-doc-8930b259/"
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -202,9 +210,9 @@ export default function Footer({ settings }) {
             </a>
           </div>
 
-          {/* Developed By OrisunSoft with Pure Transparent Logo (No Box/No Border) */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ color: 'rgba(255, 248, 233, 0.85)' }}>
+          {/* Developed By OrisunSoft with Pure Transparent Background */}
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{ color: 'rgba(255, 248, 233, 0.85)', fontSize: '0.86rem' }}>
               {t('तकनीकी विकास:', 'Developed By:')}
             </span>
             <a
@@ -215,23 +223,28 @@ export default function Footer({ settings }) {
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
+                background: 'transparent',
                 transition: 'transform 0.2s ease, opacity 0.2s ease'
               }}
               onMouseOver={(e) => {
-                e.currentTarget.style.transform = 'scale(1.05)';
-                e.currentTarget.style.opacity = '0.9';
+                e.currentTarget.style.transform = 'scale(1.04)';
+                e.currentTarget.style.opacity = '0.92';
               }}
               onMouseOut={(e) => {
                 e.currentTarget.style.transform = 'scale(1)';
                 e.currentTarget.style.opacity = '1';
               }}
             >
-              <div style={{ position: 'relative', width: '120px', height: '34px' }}>
+              <div style={{ position: 'relative', width: '84px', height: '22px' }}>
                 <Image
                   src="/images/orisunsoft-logo.png"
                   alt="OrisunSoft"
                   fill
-                  style={{ objectFit: 'contain' }}
+                  style={{
+                    objectFit: 'contain',
+                    filter: 'brightness(1.85) saturate(1.2) drop-shadow(0 0 3px rgba(255, 244, 214, 0.35)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55))'
+                  }}
                 />
               </div>
             </a>

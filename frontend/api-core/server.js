@@ -84,15 +84,19 @@ async function serveUploadFromDb(req, res, next) {
       [filename]
     );
     if (rows.length === 0) return next();
+    const buf = Buffer.isBuffer(rows[0].data) ? rows[0].data : Buffer.from(rows[0].data);
     res.setHeader('Content-Type', rows[0].mime_type || 'application/octet-stream');
+    res.setHeader('Content-Length', buf.length);
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    return res.send(rows[0].data);
+    return res.end(buf);
   } catch (_) {
     return next();
   }
 }
 app.get('/uploads/:folder/:filename', serveUploadFromDb);
+app.get('/uploads/:filename', serveUploadFromDb);
 app.get('/api/serve-upload/:folder/:filename', serveUploadFromDb);
+app.get('/api/serve-upload/:filename', serveUploadFromDb);
 
 // Also serve public images if requested
 const publicImagesDir = fs.existsSync(path.join(process.cwd(), 'public/images'))

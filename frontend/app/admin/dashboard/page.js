@@ -63,14 +63,21 @@ export default function AdminDashboardPage() {
   ];
 
   return (
-    <AdminLayout title="मुख्य डैशबोर्ड (Overview)" subtitle="श्री मानस पीठ वेबसाइट का समग्र प्रशासनिक विवरण">
-      {/* 8 Statistic Cards */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-        gap: '20px',
-        marginBottom: '35px'
-      }}>
+    <AdminLayout title="मुख्य डैशबोर्ड (Overview)" subtitle="श्री मानस पीठ वेबसाइट का सरल एवं सुव्यवस्थित प्रबंधन">
+      {/* Simple Admin Guide Banner */}
+      <div className="admin-guide-banner">
+        <div>
+          <strong style={{ color: 'var(--maroon)', fontSize: '0.98rem', display: 'block', marginBottom: '2px' }}>
+            सरल मार्गदर्शन (Quick Guide)
+          </strong>
+          <span style={{ fontSize: '0.86rem', color: 'var(--brown)' }}>
+            सभी फॉर्म में <b>En → हिं</b>, <b>हिं → En</b> और <b>Hinglish → हिं</b> बटन उपलब्ध हैं। कोई भी तस्वीर चुनने पर <b>फ्रेम/क्रॉप टूल</b> स्वतः खुलता है ताकि कार्ड सही अनुपात में दिखें।
+          </span>
+        </div>
+      </div>
+
+      {/* 7 Statistic Cards */}
+      <div className="admin-stats-grid">
         {statCards.map((card, idx) => {
           const Icon = card.icon;
           return (
@@ -129,7 +136,7 @@ export default function AdminDashboardPage() {
           <span>त्वरित प्रशासनिक क्रियाएं (Quick Actions)</span>
         </h3>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px' }}>
+        <div className="admin-quick-grid">
           {quickActions.map((qa, i) => {
             const Icon = qa.icon;
             return (
@@ -169,12 +176,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Two Columns: Recent Events & Recent Contact Messages */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-        gap: '30px',
-        marginBottom: '35px'
-      }}>
+      <div className="admin-two-col">
         {/* Recent Events Table */}
         <div style={{
           background: 'var(--white)',

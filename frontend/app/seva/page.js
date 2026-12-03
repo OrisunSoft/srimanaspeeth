@@ -161,12 +161,12 @@ export default function SevaPage() {
 
               return (
                 <div key={seva.id} className="peeth-card" style={{ display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ position: 'relative', width: '100%', height: '220px', backgroundColor: '#331010' }}>
+                  <div style={{ position: 'relative', width: '100%', height: '280px', backgroundColor: '#2B0808' }}>
                     <Image
                       src={seva.image_url || '/images/crowd-katha-1.png'}
                       alt={seva.title_hi}
                       fill
-                      style={{ objectFit: 'cover' }}
+                      style={{ objectFit: 'contain' }}
                     />
                     <div style={{
                       position: 'absolute',

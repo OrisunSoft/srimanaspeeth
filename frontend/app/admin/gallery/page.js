@@ -3,6 +3,9 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import AdminLayout from '../../../components/AdminLayout';
 import { PlusIcon, TrashIcon, EditIcon, ImagesIcon, CloseIcon } from '../../../components/Icons';
+import BilingualInput from '../../../components/BilingualInput';
+import TranslatableInput from '../../../components/TranslatableInput';
+import ImageCropperModal from '../../../components/ImageCropperModal';
 
 export default function AdminGalleryPage() {
   const [categories, setCategories] = useState([]);
@@ -16,6 +19,8 @@ export default function AdminGalleryPage() {
 
   // Upload Form
   const [uploadFiles, setUploadFiles] = useState([]);
+  const [croppedPreviews, setCroppedPreviews] = useState([]);
+  const [cropQueue, setCropQueue] = useState([]);
   const [uploadCategory, setUploadCategory] = useState('');
   const [uploadTitle, setUploadTitle] = useState('');
   const [uploadCaption, setUploadCaption] = useState('');
@@ -65,6 +70,8 @@ export default function AdminGalleryPage() {
         setMsg({ text: data.message, type: 'success' });
         setUploadModal(false);
         setUploadFiles([]);
+        setCroppedPreviews([]);
+        setCropQueue([]);
         loadData();
         setTimeout(() => setMsg({ text: '', type: '' }), 4000);
       } else {
@@ -254,14 +261,14 @@ export default function AdminGalleryPage() {
                 setMsg({ text: 'सर्वर त्रुटि।', type: 'error' });
               }
             }} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>हिंदी शीर्षक (Title Hindi)</label>
-                <input type="text" value={editPhoto.title_hi} onChange={e => setEditPhoto({ ...editPhoto, title_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>अंग्रेजी शीर्षक (Title English)</label>
-                <input type="text" value={editPhoto.title_en} onChange={e => setEditPhoto({ ...editPhoto, title_en: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <BilingualInput
+                labelHi="हिंदी शीर्षक (Title Hindi)"
+                labelEn="अंग्रेजी शीर्षक (Title English)"
+                valueHi={editPhoto.title_hi || ''}
+                valueEn={editPhoto.title_en || ''}
+                onChangeHi={val => setEditPhoto(prev => ({ ...prev, title_hi: val }))}
+                onChangeEn={val => setEditPhoto(prev => ({ ...prev, title_en: val }))}
+              />
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>श्रेणी (Category)</label>
                 <select value={editPhoto.category_id} onChange={e => setEditPhoto({ ...editPhoto, category_id: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE', background: '#FFF' }}>
@@ -277,11 +284,11 @@ export default function AdminGalleryPage() {
 
       {/* Upload Modal */}
       {uploadModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ background: 'var(--white)', borderRadius: 'var(--radius-lg)', width: '100%', maxWidth: '580px', padding: '30px', border: '2px solid var(--gold)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ECE6DE', paddingBottom: '12px', marginBottom: '20px' }}>
-              <h3 style={{ color: 'var(--maroon)', margin: 0 }}>फोटो अपलोड करें (Multiple Photos)</h3>
-              <button onClick={() => setUploadModal(false)} style={{ background: 'transparent' }}><CloseIcon size={20} color="var(--text-muted)" /></button>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <div style={{ background: 'var(--white)', borderRadius: 'var(--radius-lg)', width: '100%', maxWidth: '580px', maxHeight: '92vh', overflowY: 'auto', padding: '24px', border: '2px solid var(--gold)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ECE6DE', paddingBottom: '12px', marginBottom: '18px' }}>
+              <h3 style={{ color: 'var(--maroon)', margin: 0 }}>फोटो अपलोड करें (Crop & Upload)</h3>
+              <button onClick={() => { setUploadModal(false); setUploadFiles([]); setCroppedPreviews([]); setCropQueue([]); }} style={{ background: 'transparent' }}><CloseIcon size={20} color="var(--text-muted)" /></button>
             </div>
 
             <form onSubmit={handleUploadSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -299,26 +306,55 @@ export default function AdminGalleryPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>फोटो फाइलें चुनें (Select Multiple Files) *</label>
+                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '6px' }}>फोटो फाइलें चुनें (चुनने पर फ्रेम/क्रॉप टूल खुलेगा) *</label>
                 <input
                   type="file"
                   multiple
-                  required
                   accept="image/*"
-                  onChange={e => setUploadFiles(e.target.files)}
+                  onChange={e => {
+                    const files = Array.from(e.target.files || []);
+                    if (files.length > 0) {
+                      setCropQueue(prev => [...prev, ...files]);
+                      e.target.value = '';
+                    }
+                  }}
                   style={{ width: '100%' }}
                 />
+                {croppedPreviews.length > 0 && (
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '10px' }}>
+                    {croppedPreviews.map((url, idx) => (
+                      <div key={idx} style={{ position: 'relative', width: 76, height: 60, borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--gold)' }}>
+                        <Image src={url} alt={`Selected ${idx + 1}`} fill style={{ objectFit: 'cover' }} />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUploadFiles(prev => prev.filter((_, i) => i !== idx));
+                            setCroppedPreviews(prev => prev.filter((_, i) => i !== idx));
+                          }}
+                          style={{ position: 'absolute', top: 2, right: 2, background: 'rgba(139,30,30,0.88)', color: '#fff', border: 'none', borderRadius: '50%', width: 18, height: 18, fontSize: '11px', lineHeight: '18px', cursor: 'pointer', padding: 0 }}
+                          title="हटाएं"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>शीर्षक (Title)</label>
-                <input type="text" placeholder="उदा. व्यासपीठ दर्शन" value={uploadTitle} onChange={e => setUploadTitle(e.target.value)} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <TranslatableInput
+                label="शीर्षक (Title)"
+                placeholder="उदा. व्यासपीठ दर्शन"
+                value={uploadTitle}
+                onChange={setUploadTitle}
+              />
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>कैप्शन (Caption)</label>
-                <input type="text" placeholder="विवरण लिखें" value={uploadCaption} onChange={e => setUploadCaption(e.target.value)} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <TranslatableInput
+                label="कैप्शन (Caption)"
+                placeholder="विवरण लिखें"
+                value={uploadCaption}
+                onChange={setUploadCaption}
+              />
 
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
                 <input type="checkbox" checked={uploadFeatured} onChange={e => setUploadFeatured(e.target.checked)} />
@@ -326,8 +362,8 @@ export default function AdminGalleryPage() {
               </label>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '10px' }}>
-                <button type="button" onClick={() => setUploadModal(false)} style={{ padding: '8px 18px', borderRadius: '6px', border: '1px solid #D6CEBE', background: 'var(--white)' }}>रद्द करें</button>
-                <button type="submit" className="btn-primary" style={{ padding: '8px 24px' }}>अपलोड प्रारंभ करें</button>
+                <button type="button" onClick={() => { setUploadModal(false); setUploadFiles([]); setCroppedPreviews([]); setCropQueue([]); }} style={{ padding: '8px 18px', borderRadius: '6px', border: '1px solid #D6CEBE', background: 'var(--white)' }}>रद्द करें</button>
+                <button type="submit" className="btn-primary" style={{ padding: '8px 24px' }}>अपलोड प्रारंभ करें ({uploadFiles.length})</button>
               </div>
             </form>
           </div>
@@ -336,18 +372,19 @@ export default function AdminGalleryPage() {
 
       {/* New Category Modal */}
       {categoryModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ background: 'var(--white)', borderRadius: 'var(--radius-lg)', width: '100%', maxWidth: '440px', padding: '26px', border: '2px solid var(--gold)' }}>
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <div style={{ background: 'var(--white)', borderRadius: 'var(--radius-lg)', width: '100%', maxWidth: '520px', maxHeight: '90vh', overflowY: 'auto', padding: '24px', border: '2px solid var(--gold)' }}>
             <h3 style={{ color: 'var(--maroon)', marginBottom: '16px' }}>नई गैलरी श्रेणी बनाएं</h3>
             <form onSubmit={handleCreateCategory} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '4px' }}>श्रेणी का नाम (हिन्दी) *</label>
-                <input type="text" required value={newCatHi} onChange={e => setNewCatHi(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '4px' }}>Category Name (English)</label>
-                <input type="text" value={newCatEn} onChange={e => setNewCatEn(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <BilingualInput
+                labelHi="श्रेणी का नाम (हिन्दी)"
+                labelEn="Category Name (English)"
+                valueHi={newCatHi}
+                valueEn={newCatEn}
+                onChangeHi={setNewCatHi}
+                onChangeEn={setNewCatEn}
+                required
+              />
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px' }}>
                 <button type="button" onClick={() => setCategoryModal(false)} style={{ padding: '8px 16px', borderRadius: '6px', border: '1px solid #D6CEBE', background: '#FFF' }}>रद्द करें</button>
                 <button type="submit" className="btn-primary" style={{ padding: '8px 20px' }}>श्रेणी सहेजें</button>
@@ -355,6 +392,20 @@ export default function AdminGalleryPage() {
             </form>
           </div>
         </div>
+      )}
+
+      {cropQueue.length > 0 && (
+        <ImageCropperModal
+          file={cropQueue[0]}
+          defaultPreset="photo4_3"
+          title={`गैलरी फोटो फ्रेम (${cropQueue.length} शेष)`}
+          onCancel={() => setCropQueue(prev => prev.slice(1))}
+          onConfirm={(croppedFile, previewUrl) => {
+            setUploadFiles(prev => [...prev, croppedFile]);
+            setCroppedPreviews(prev => [...prev, previewUrl]);
+            setCropQueue(prev => prev.slice(1));
+          }}
+        />
       )}
     </AdminLayout>
   );

@@ -22,12 +22,14 @@ const nextConfig = {
   },
   async rewrites() {
     if (process.env.NODE_ENV === 'production') {
-      return [
-        {
-          source: '/uploads/:path*',
-          destination: '/api/serve-upload/:path*',
-        },
-      ];
+      return {
+        beforeFiles: [
+          {
+            source: '/uploads/:path*',
+            destination: '/api/serve-upload/:path*',
+          },
+        ],
+      };
     }
     return [
       {

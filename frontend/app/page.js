@@ -106,11 +106,11 @@ export default function HomePage() {
         {/* Full-Width Majestic Hero Banner - 100% full-bleed across all screens */}
         <div className="hero-banner-wrapper">
           <picture className="hero-banner-picture">
-            <source media="(max-width: 768px)" srcSet="/images/hero-maharaj-banner.jpg" />
+            <source media="(max-width: 768px)" srcSet="/images/hero-manas-peeth-banner.jpg" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/hero-maharaj-banner-desktop.jpg"
-              alt={staticHeroBanner.title_hi}
+              src="/images/hero-manas-peeth-banner.jpg"
+              alt="श्री मानस पीठ खजुरीताल"
               className="hero-banner-img"
             />
           </picture>
@@ -150,10 +150,10 @@ export default function HomePage() {
               </div>
               <div style={{ minWidth: 0, overflowWrap: 'break-word', wordBreak: 'normal' }}>
                 <div style={{ fontSize: 'clamp(0.98rem, 2.5vw, 1.15rem)', fontWeight: 700, color: 'var(--gold-light)', lineHeight: '1.3' }}>
-                  {t('श्रीमद्भागवत कथा एवं सनातन संस्कृति का पावन तीर्थ', 'Sacred Sanctuary for Shrimad Bhagwat Katha & Sanatan Dharma')}
+                  {t('सनातन धर्म, अध्यात्म एवं दिव्य कथाओं का पावन केंद्र', 'Sacred Center for Sanatan Dharma, Spirituality & Divine Discourses')}
                 </div>
                 <div style={{ fontSize: '0.84rem', color: 'rgba(255, 248, 233, 0.88)', marginTop: '2px' }}>
-                  {t('पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज — श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.)', 'Pujya Jagadguru Ramalalacharya Ji Maharaj — Shri Manas Peeth Maihar (M.P.)')}
+                  {t('परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज — श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.)', 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj — Shri Manas Peeth Maihar (M.P.)')}
                 </div>
               </div>
             </div>
@@ -185,7 +185,7 @@ export default function HomePage() {
               {t('धार्मिक आयोजन', 'Religious Gatherings')}
             </span>
             <h2 className="section-title">
-              {t('आगामी श्रीमद्भागवत कथा एवं कार्यक्रम', 'Upcoming Shrimad Bhagwat Katha & Events')}
+              {t('आगामी कथा एवं कार्यक्रम', 'Upcoming Katha & Events')}
             </h2>
             <SectionDivider />
           </div>
@@ -199,12 +199,12 @@ export default function HomePage() {
               upcomingEvents.map((evt) => (
                 <div key={evt.id} className="peeth-card" style={{ display: 'flex', flexDirection: 'column' }}>
                   {/* Event Poster */}
-                  <div style={{ position: 'relative', width: '100%', height: '160px', backgroundColor: '#331515' }}>
+                  <div style={{ position: 'relative', width: '100%', height: '260px', backgroundColor: '#2B0808' }}>
                     <Image
-                      src={evt.poster_image || '/images/hero-maharaj-banner.jpg'}
+                      src={evt.poster_image || '/images/hero-manas-peeth-banner.jpg'}
                       alt={evt.title_hi}
                       fill
-                      style={{ objectFit: 'cover' }}
+                      style={{ objectFit: 'contain' }}
                     />
                     <div style={{
                       position: 'absolute',
@@ -275,30 +275,6 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          2B. STATIC FULL-WIDTH BHAGWAT KATHA SAPTAH POSTER
-      ======================================================== */}
-      <section style={{
-        position: 'relative',
-        width: '100%',
-        backgroundColor: '#580E0E',
-        overflow: 'hidden',
-        borderTop: '3px solid var(--gold)',
-        borderBottom: '3px solid var(--gold)'
-      }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/katha-saptah-poster.jpg"
-          alt={t('श्रीमद् भागवत कथा सप्ताह ज्ञान यज्ञ', 'Shrimad Bhagwat Katha Saptah Gyan Yagya')}
-          style={{
-            width: '100%',
-            height: 'auto',
-            display: 'block',
-            objectFit: 'contain'
-          }}
-        />
-      </section>
-
-      {/* ========================================================
           3. ABOUT SHRI MANAS PEETH SECTION
       ======================================================== */}
       <section style={{ padding: '70px 0', background: 'var(--white)', borderTop: '1px solid var(--border-gold)', borderBottom: '1px solid var(--border-gold)' }}>
@@ -336,8 +312,8 @@ export default function HomePage() {
 
               <p style={{ fontSize: '1rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '18px' }}>
                 {t(
-                  'श्री मानस पीठ सनातन धर्म, वैदिक संस्कृति और श्रीमद्भागवत महापुराण के पावन संदेश को जन-जन तक पहुँचाने हेतु समर्पित एक प्रतिष्ठित आध्यात्मिक संस्थान है। पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज के पावन सानिध्य में यह पीठ मानव मात्र में धर्म, ज्ञान, वैराग्य और भक्ति का संचार कर रही है।',
-                  'Shri Manas Peeth is a revered spiritual institution dedicated to propagating Sanatan Dharma, Vedic culture, and the sacred nectar of Shrimad Bhagwat Mahapuran. Under the divine guidance of Pujya Jagadguru Ramalalacharya Ji Maharaj, it fosters devotion, righteousness, and spiritual wisdom.'
+                  'श्री मानस पीठ सनातन धर्म, वैदिक संस्कृति और श्रीमद्भागवत महापुराण के पावन संदेश को जन-जन तक पहुँचाने हेतु समर्पित एक प्रतिष्ठित आध्यात्मिक संस्थान है। परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के पावन सानिध्य में यह पीठ मानव मात्र में धर्म, ज्ञान, वैराग्य और भक्ति का संचार कर रही है।',
+                  'Shri Manas Peeth is a revered spiritual institution dedicated to propagating Sanatan Dharma, Vedic culture, and the sacred nectar of Shrimad Bhagwat Mahapuran. Under the divine guidance of Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj, it fosters devotion, righteousness, and spiritual wisdom.'
                 )}
               </p>
 
@@ -384,14 +360,14 @@ export default function HomePage() {
                 {t('पूज्य व्यासपीठ परिचय', 'Spiritual Luminary')}
               </span>
               <h2 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.1rem)', color: 'var(--maroon)', marginBottom: '16px', lineHeight: '1.3' }}>
-                {t('पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज', 'Pujya Jagadguru Ramalalacharya Ji Maharaj')}
+                {t('परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज', 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj')}
               </h2>
               <SectionDivider className="!m-0 !mb-6" />
 
               <p style={{ fontSize: '1rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '16px' }}>
                 {t(
-                  'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज सनातन परंपरा के परम तेजस्वी संत एवं श्रीमद्भागवत कथा के विख्यात प्रवक्ता हैं। महाराज श्री की अमृतवाणी में जब भागवत कथा का रस बहता है, तो श्रोता भगवद्-प्रेम के अलौकिक आनंद में सराबोर हो जाते हैं।',
-                  'Pujya Jagadguru Ramalalacharya Ji Maharaj is an eminent ascetic of the Vedic tradition and a widely cherished exponent of Shrimad Bhagwat Katha. His nectarine discourses convey profound spiritual truths in heartfelt, practical clarity.'
+                  'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज सनातन परंपरा के परम तेजस्वी संत एवं श्रीमद्भागवत कथा के विख्यात प्रवक्ता हैं। महाराज श्री की अमृतवाणी में जब भागवत कथा का रस बहता है, तो श्रोता भगवद्-प्रेम के अलौकिक आनंद में सराबोर हो जाते हैं।',
+                  'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj is an eminent ascetic of the Vedic tradition and a widely cherished exponent of Shrimad Bhagwat Katha. His nectarine discourses convey profound spiritual truths in heartfelt, practical clarity.'
                 )}
               </p>
 
@@ -424,7 +400,7 @@ export default function HomePage() {
                 <div className="golden-frame-inner" style={{ position: 'relative', width: '100%', height: '300px', backgroundColor: '#331010' }}>
                   <Image
                     src="/images/maharaj-vyaspeeth-new.png"
-                    alt="पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज व्यासपीठ पर"
+                    alt="परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज व्यासपीठ पर"
                     fill
                     style={{ objectFit: 'cover' }}
                   />
@@ -623,12 +599,12 @@ export default function HomePage() {
 
               return (
                 <div key={seva.id} className="peeth-card" style={{ display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ position: 'relative', width: '100%', height: '150px', backgroundColor: '#331010' }}>
+                  <div style={{ position: 'relative', width: '100%', height: '260px', backgroundColor: '#2B0808' }}>
                     <Image
                       src={seva.image_url || '/images/crowd-katha-1.png'}
                       alt={seva.title_hi}
                       fill
-                      style={{ objectFit: 'cover' }}
+                      style={{ objectFit: 'contain' }}
                     />
                     <div style={{
                       position: 'absolute',
@@ -749,7 +725,7 @@ export default function HomePage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.95rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #ECE6DE', paddingBottom: '6px' }}>
                   <span style={{ color: 'var(--text-muted)' }}>{t('खाता धारक का नाम:', 'Account Name:')}</span>
-                  <span style={{ fontWeight: 700, color: 'var(--maroon)' }}>{donationData?.account_name || 'SHRI MANAS PEETH TRUST'}</span>
+                  <span style={{ fontWeight: 700, color: 'var(--maroon)' }}>{donationData?.account_name || 'श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट'}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #ECE6DE', paddingBottom: '6px' }}>
                   <span style={{ color: 'var(--text-muted)' }}>{t('बैंक का नाम:', 'Bank Name:')}</span>
@@ -796,24 +772,29 @@ export default function HomePage() {
 
               <div style={{
                 display: 'inline-block',
-                padding: '12px',
-                background: '#FFF8E9',
-                border: '2px dashed var(--gold)',
-                borderRadius: '12px',
+                padding: '14px',
+                background: '#FFFFFF',
+                border: '2.5px solid var(--gold)',
+                borderRadius: '14px',
+                boxShadow: '0 4px 14px rgba(0,0,0,0.08)',
                 marginBottom: '16px'
               }}>
-                <div style={{ position: 'relative', width: 200, height: 200 }}>
+                <div style={{ position: 'relative', width: 'min(240px, 68vw)', height: 'min(240px, 68vw)', margin: '0 auto' }}>
                   <Image
-                    src={donationData?.qr_code_url || '/images/donation-qr.png'}
-                    alt="श्री मानस पीठ UPI QR कोड"
+                    src={donationData?.qr_code_url || '/uploads/images/donation-phonepe-qr.png'}
+                    alt="श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट PhonePe UPI QR कोड (9584303150)"
                     fill
-                    style={{ objectFit: 'contain' }}
+                    unoptimized
+                    style={{ objectFit: 'contain', imageRendering: 'crisp-edges' }}
                   />
+                </div>
+                <div style={{ marginTop: '8px', fontSize: '1.05rem', fontWeight: 800, color: '#111111', letterSpacing: '1px' }}>
+                  {donationData?.upi_id || '9584303150'}
                 </div>
               </div>
 
               <div style={{ marginBottom: '14px' }}>
-                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '4px' }}>{t('आधिकारिक UPI ID:', 'Official UPI ID:')}</div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '4px' }}>{t('आधिकारिक PhonePe / UPI नंबर:', 'Official PhonePe / UPI Number:')}</div>
                 <span style={{
                   background: 'var(--gold-light)',
                   color: 'var(--maroon)',
@@ -824,14 +805,14 @@ export default function HomePage() {
                   border: '1px solid var(--gold)',
                   display: 'inline-block'
                 }}>
-                  {donationData?.upi_id || 'shrimanaspeeth@sbi'}
+                  {donationData?.upi_id || '9584303150'}
                 </span>
               </div>
 
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', maxWidth: '340px', margin: '0 auto' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', maxWidth: '360px', margin: '0 auto' }}>
                 {t(
-                  'दान के उपरांत रसीद प्राप्त करने हेतु 9691290133 पर व्हाट्सएप संदेश भेजें।',
-                  'For donation receipt, kindly share transaction confirmation on WhatsApp: 9691290133.'
+                  'दान एवं गौ सेवा रसीद हेतु 9691290133, 9981396782, 9617537440 या 8878101990 पर संपर्क करें।',
+                  'For donation / Gaushala Seva receipt, contact: 9691290133, 9981396782, 9617537440 or 8878101990.'
                 )}
               </p>
             </div>
@@ -876,7 +857,7 @@ export default function HomePage() {
                   <MapPinIcon size={22} color="var(--saffron)" style={{ flexShrink: 0, marginTop: '3px' }} />
                   <div>
                     <b style={{ display: 'block', color: 'var(--maroon)', marginBottom: '4px' }}>{t('पावन आश्रम पता:', 'Ashram Address:')}</b>
-                    <span>{settings?.address_hi || 'श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.) भारत'}</span>
+                    <span>{settings?.address_hi || 'श्री मानस पीठ, खजुरीताल, जिला मैहर (मध्य प्रदेश) – 485775, भारत'}</span>
                   </div>
                 </div>
 
@@ -886,7 +867,9 @@ export default function HomePage() {
                     <b style={{ display: 'block', color: 'var(--maroon)', marginBottom: '4px' }}>{t('दूरभाष (Phone Numbers):', 'Phone Numbers:')}</b>
                     <a href="tel:9691290133" style={{ display: 'block', color: 'inherit' }}>+91 96912 90133</a>
                     <a href="tel:9981396782" style={{ display: 'block', color: 'inherit' }}>+91 99813 96782</a>
+                    <a href="tel:9617537440" style={{ display: 'block', color: 'inherit' }}>+91 96175 37440</a>
                     <a href="tel:8878101990" style={{ display: 'block', color: 'inherit' }}>+91 88781 01990</a>
+                    <a href="tel:8269185669" style={{ display: 'block', color: 'inherit' }}>+91 82691 85669 ({t('कथा पूछताछ', 'Katha Inquiry')})</a>
                   </div>
                 </div>
 

@@ -3,6 +3,9 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import AdminLayout from '../../../components/AdminLayout';
 import { PlusIcon, EditIcon, TrashIcon, CloseIcon } from '../../../components/Icons';
+import BilingualInput from '../../../components/BilingualInput';
+import TranslatableInput from '../../../components/TranslatableInput';
+import ImageCropperModal from '../../../components/ImageCropperModal';
 
 export default function AdminHeroBannersPage() {
   const [banners, setBanners] = useState([]);
@@ -26,6 +29,7 @@ export default function AdminHeroBannersPage() {
   const [form, setForm] = useState(initialForm);
   const [bannerFile, setBannerFile] = useState(null);
   const [bannerPreview, setBannerPreview] = useState(null);
+  const [rawCropFile, setRawCropFile] = useState(null);
 
   const fetchBanners = () => {
     setLoading(true);
@@ -191,25 +195,34 @@ export default function AdminHeroBannersPage() {
             </div>
 
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>शीर्षक (हिन्दी) *</label>
-                <input type="text" required value={form.title_hi} onChange={e => setForm({ ...form, title_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <BilingualInput
+                labelHi="शीर्षक (हिन्दी)"
+                labelEn="Title (English)"
+                valueHi={form.title_hi}
+                valueEn={form.title_en}
+                onChangeHi={val => setForm(prev => ({ ...prev, title_hi: val }))}
+                onChangeEn={val => setForm(prev => ({ ...prev, title_en: val }))}
+                required
+              />
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>Title (English)</label>
-                <input type="text" value={form.title_en} onChange={e => setForm({ ...form, title_en: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
+              <TranslatableInput
+                label="उपशीर्षक (Subtitle)"
+                type="textarea"
+                rows={2}
+                value={form.subtitle_hi}
+                onChange={val => setForm(prev => ({ ...prev, subtitle_hi: val }))}
+                placeholder="बैनर का संक्षिप्त विवरण लिखें..."
+              />
 
-              <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>उपशीर्षक (Subtitle)</label>
-                <textarea rows={2} value={form.subtitle_hi} onChange={e => setForm({ ...form, subtitle_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '14px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>बटन टेक्स्ट (Button Text)</label>
-                  <input type="text" value={form.button_text_hi} onChange={e => setForm({ ...form, button_text_hi: e.target.value })} style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #D6CEBE' }} />
+                  <TranslatableInput
+                    label="बटन टेक्स्ट (Button Text)"
+                    value={form.button_text_hi}
+                    onChange={val => setForm(prev => ({ ...prev, button_text_hi: val }))}
+                    placeholder="उदा. कथा विवरण देखें"
+                    compact
+                  />
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>बटन लिंक (URL)</label>
@@ -218,16 +231,16 @@ export default function AdminHeroBannersPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '4px' }}>बैनर तस्वीर (Image)</label>
+                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: 'var(--brown)', marginBottom: '6px' }}>बैनर तस्वीर (Image — चुनने पर फ्रेम/क्रॉप टूल खुलेगा)</label>
                 <input type="file" accept="image/*" onChange={e => {
-                  const file = e.target.files[0];
+                  const file = e.target.files?.[0];
                   if (file) {
-                    setBannerFile(file);
-                    setBannerPreview(URL.createObjectURL(file));
+                    setRawCropFile(file);
+                    e.target.value = '';
                   }
                 }} />
                 {bannerPreview && (
-                  <div style={{ position: 'relative', width: 140, height: 75, marginTop: '8px', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ position: 'relative', width: 220, height: 93, marginTop: '10px', borderRadius: '6px', overflow: 'hidden', border: '1px solid var(--gold)' }}>
                     <Image src={bannerPreview} alt="Preview" fill style={{ objectFit: 'cover' }} />
                   </div>
                 )}
@@ -245,6 +258,20 @@ export default function AdminHeroBannersPage() {
             </form>
           </div>
         </div>
+      )}
+
+      {rawCropFile && (
+        <ImageCropperModal
+          file={rawCropFile}
+          defaultPreset="hero"
+          title="हीरो बैनर फ्रेम एवं क्रॉप (Hero Banner Crop)"
+          onCancel={() => setRawCropFile(null)}
+          onConfirm={(croppedFile, previewUrl) => {
+            setBannerFile(croppedFile);
+            setBannerPreview(previewUrl);
+            setRawCropFile(null);
+          }}
+        />
       )}
     </AdminLayout>
   );

@@ -64,7 +64,7 @@ export default function EventsPage() {
           </h1>
           <p style={{ color: 'var(--gold-light)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto' }}>
             {t(
-              'पूज्य जगद्गुरु श्री रामललाचार्य जी महाराज के पावन सानिध्य में आयोजित श्रीमद्भागवत कथा एवं उत्सव',
+              'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के पावन सानिध्य में आयोजित श्रीमद्भागवत कथा एवं उत्सव',
               'Grand Shrimad Bhagwat Katha Mahotsavs under the holy guidance of Pujya Maharaj Shri'
             )}
           </p>
@@ -155,12 +155,12 @@ export default function EventsPage() {
               return (
                 <div key={evt.id} className="peeth-card" style={{ display: 'flex', flexDirection: 'column' }}>
                   {/* Poster */}
-                  <div style={{ position: 'relative', width: '100%', height: '220px', backgroundColor: '#331010' }}>
+                  <div style={{ position: 'relative', width: '100%', height: '300px', backgroundColor: '#2B0808' }}>
                     <Image
-                      src={evt.poster_image || '/images/hero-maharaj-banner.jpg'}
+                      src={evt.poster_image || '/images/hero-manas-peeth-banner.jpg'}
                       alt={displayTitle}
                       fill
-                      style={{ objectFit: 'cover' }}
+                      style={{ objectFit: 'contain' }}
                     />
                     <div style={{
                       position: 'absolute',

@@ -88,8 +88,8 @@ export default function ContactPage() {
                   </h3>
                   <p style={{ fontSize: '0.95rem', color: 'var(--brown)', lineHeight: '1.6' }}>
                     {t(
-                      'श्री मानस पीठ, खजुरीताल, ग्राम एवं पोस्ट: खजुरीताल, तहसील: अमरपाटन, जिला: सतना, मध्य प्रदेश – 485775, भारत',
-                      'Shri Manas Peeth Khajurital, Village & Post: Khajurital, Tehsil: Amarpatan, District: Satna, Madhya Pradesh – 485775, India'
+                      'श्री मानस पीठ, खजुरीताल, जिला मैहर (मध्य प्रदेश) – 485775, भारत',
+                      'Shri Manas Peeth, Khajurital, District Maihar, Madhya Pradesh – 485775, India'
                     )}
                   </p>
                 </div>
@@ -109,7 +109,11 @@ export default function ContactPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '1rem', fontWeight: 600, color: 'var(--brown)' }}>
                     <a href="tel:9691290133" style={{ color: 'inherit' }}>+91 96912 90133</a>
                     <a href="tel:9981396782" style={{ color: 'inherit' }}>+91 99813 96782</a>
+                    <a href="tel:9617537440" style={{ color: 'inherit' }}>+91 96175 37440</a>
                     <a href="tel:8878101990" style={{ color: 'inherit' }}>+91 88781 01990</a>
+                    <a href="tel:8269185669" style={{ color: 'inherit', fontSize: '0.92rem', color: 'var(--text-muted)' }}>
+                      +91 82691 85669 ({t('कथा पूछताछ', 'Katha Inquiry')})
+                    </a>
                   </div>
                 </div>
               </div>
