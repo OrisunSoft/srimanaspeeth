@@ -15,7 +15,7 @@ for (const envPath of [
 
 const express = require('express');
 const next = require('next');
-const PORT = parseInt(process.env.PORT || '3000', 10);
+const PORT = process.env.PORT || 3000;
 const dev = process.env.NODE_ENV === 'development';
 
 const app = next({
@@ -25,22 +25,42 @@ const app = next({
 const handle = app.getRequestHandler();
 
 let expressApp = null;
+let initError = null;
 const readyPromise = app.prepare().then(() => {
-  expressApp = require('./api-core/server');
-  expressApp.use('/audio', express.static(path.join(__dirname, 'public/audio')));
-  expressApp.use('/documents', express.static(path.join(__dirname, 'public/documents')));
-  expressApp.all('*', (req, res) => handle(req, res));
+  const mountedApp = require('./api-core/server');
+  mountedApp.use('/audio', express.static(path.join(__dirname, 'public/audio')));
+  mountedApp.use('/documents', express.static(path.join(__dirname, 'public/documents')));
+  mountedApp.all('*', (req, res) => handle(req, res));
+  expressApp = mountedApp;
 }).catch((err) => {
+  initError = err;
   console.error('Frontend Server Initialization Error:', err);
-  process.exit(1);
 });
 
 // Bind port synchronously for Hostinger Phusion Passenger compatibility
 const server = http.createServer(async (req, res) => {
-  await readyPromise;
-  return expressApp(req, res);
+  try {
+    await readyPromise;
+    if (initError || !expressApp) {
+      res.statusCode = 500;
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      return res.end('Server initialization failed.');
+    }
+    return expressApp(req, res);
+  } catch (err) {
+    console.error('Request handling error:', err);
+    if (!res.headersSent) {
+      res.statusCode = 500;
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.end('Internal Server Error');
+    }
+  }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, (err) => {
+  if (err) {
+    console.error('Frontend Server Listen Error:', err);
+    process.exit(1);
+  }
   console.log(`🌸 Shri Manas Peeth Frontend Server ready on port ${PORT}`);
 });

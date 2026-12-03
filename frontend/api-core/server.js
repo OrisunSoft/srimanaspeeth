@@ -130,7 +130,7 @@ if (require.main === module) {
     console.log(`🌸 श्री मानस पीठ (Shri Manas Peeth) Backend API`);
     console.log(`🚀 Server running on port ${PORT}`);
     console.log(`🌐 URL: http://localhost:${PORT}`);
-    console.log(`📁 Uploads served from: ${uploadsDir}`);
+    console.log(`📁 Uploads served from: ${uploadSearchDirs.join(', ')}`);
     console.log(`===============================================`);
   });
 }
