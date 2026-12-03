@@ -762,5 +762,55 @@ h1, h2, h3, h4, h5, h6, p, span, a, div {
   border-top: 1px solid rgba(217, 165, 46, 0.35);
 }
 
+/* About Us Posters: Single 3-card row on desktop view only, stacked cleanly on mobile */
+.about-posters-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 900px) {
+  .about-posters-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.about-poster-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1.5px solid rgba(217, 165, 46, 0.5);
+  box-shadow: 0 6px 18px rgba(73, 16, 16, 0.1);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.about-poster-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(122, 23, 23, 0.2);
+  border-color: var(--saffron);
+}
+
+.about-poster-img-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFDF8;
+  padding: 10px;
+}
+
+.about-poster-img-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
 
 

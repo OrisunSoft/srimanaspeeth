@@ -287,7 +287,7 @@ export default function AboutPage() {
             <h3 style={{ color: 'var(--maroon)', fontSize: '1.35rem', textAlign: 'center', marginBottom: '20px' }}>
               {t('श्री मानसपीठ के पावन स्तुति-आरती एवं कार्यालय सम्पर्क पत्रक', 'Sacred Devotional Chants & Official Ashram Posters')}
             </h3>
-            <div className="gallery-masonry">
+            <div className="about-posters-row">
               {[
                 {
                   src: '/uploads/images/shri-hari-mangal-gaan.jpg',
@@ -307,10 +307,12 @@ export default function AboutPage() {
               ].map((poster) => (
                 <div
                   key={poster.src}
-                  className="gallery-masonry-card"
+                  className="about-poster-card"
                   onClick={() => setZoomImg({ src: poster.src, title: poster.title })}
                 >
-                  <img src={poster.src} alt={poster.title} />
+                  <div className="about-poster-img-wrap">
+                    <img src={poster.src} alt={poster.title} />
+                  </div>
                   <div className="gallery-masonry-caption">
                     <div style={{ fontWeight: 700, color: 'var(--maroon)', fontSize: '0.96rem', marginBottom: '4px' }}>
                       {poster.title}
