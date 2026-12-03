@@ -106,13 +106,16 @@ export default function ContactPage() {
                   <h3 style={{ fontSize: '1.2rem', color: 'var(--maroon)', marginBottom: '8px' }}>
                     {t('दूरभाष एवं हेल्पलाइन', 'Phone Helpline')}
                   </h3>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '1rem', fontWeight: 600, color: 'var(--brown)' }}>
-                    <a href="tel:9691290133" style={{ color: 'inherit' }}>+91 96912 90133</a>
-                    <a href="tel:9981396782" style={{ color: 'inherit' }}>+91 99813 96782</a>
-                    <a href="tel:9617537440" style={{ color: 'inherit' }}>+91 96175 37440</a>
-                    <a href="tel:8878101990" style={{ color: 'inherit' }}>+91 88781 01990</a>
-                    <a href="tel:8269185669" style={{ color: 'inherit', fontSize: '0.92rem', color: 'var(--text-muted)' }}>
-                      +91 82691 85669 ({t('कथा पूछताछ', 'Katha Inquiry')})
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.96rem', fontWeight: 600, color: 'var(--brown)' }}>
+                    <a href="tel:9617537440" style={{ color: 'inherit' }}>+91 96175 37440 — {t('पुरुषोत्तम शर्मा', 'Purushottam Sharma')}</a>
+                    <a href="tel:8319957027" style={{ color: 'inherit' }}>+91 83199 57027 — {t('राजकुमार सोनी', 'Rajkumar Soni')}</a>
+                    <a href="tel:8269185669" style={{ color: 'inherit' }}>+91 82691 85669 — {t('दिव्य प्रकाश शर्मा', 'Divya Prakash Sharma')}</a>
+                    <a href="tel:8878101990" style={{ color: 'inherit' }}>+91 88781 01990 — {t('शिवम सिंह चौहान', 'Shivam Singh Chauhan')}</a>
+                    <a href="tel:9098973528" style={{ color: 'inherit' }}>+91 90989 73528 — {t('बृजेश शुक्ला', 'Brijesh Shukla')}</a>
+                    <a href="tel:9691290133" style={{ color: 'inherit' }}>+91 96912 90133 — {t('सूरज पाण्डेय', 'Suraj Pandey')}</a>
+                    <a href="tel:6263807603" style={{ color: 'inherit' }}>+91 62638 07603 — {t('बालकृष्ण तिवारी', 'Balkrishna Tiwari')}</a>
+                    <a href="https://wa.me/919981396782" target="_blank" rel="noopener noreferrer" style={{ color: '#1B5E20' }}>
+                      +91 99813 96782 — {t('आश्रम व्हाट्सएप नं.', 'Ashram WhatsApp')}
                     </a>
                   </div>
                 </div>
@@ -258,6 +261,87 @@ export default function ContactPage() {
                 <span>{status.loading ? t('भेजा जा रहा है...', 'Sending...') : t('संदेश प्रेषित करें', 'Submit Message')}</span>
               </button>
             </form>
+          </div>
+        </div>
+
+        {/* Official Office Contact Directory Poster + Special Notice */}
+        <div style={{
+          marginTop: '48px',
+          background: 'linear-gradient(135deg, #FFFDF7 0%, var(--cream) 100%)',
+          border: '2px solid var(--border-gold)',
+          borderRadius: 'var(--radius-lg)',
+          padding: 'clamp(20px, 4vw, 34px)',
+          boxShadow: 'var(--shadow-sm)',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+          gap: '30px',
+          alignItems: 'center'
+        }}>
+          <div>
+            <span className="peeth-badge badge-saffron" style={{ marginBottom: '10px' }}>
+              {t('विशेष सूचना • कार्यालय सम्पर्क सूत्र', 'Special Notice • Office Contact Directory')}
+            </span>
+            <h2 style={{ color: 'var(--maroon)', fontSize: '1.55rem', marginBottom: '12px' }}>
+              {t('श्री मानसपीठ कार्यालय के आवश्यक सम्पर्क सूत्र', 'Essential Office Contacts of Shri Manas Peeth')}
+            </h2>
+            <p style={{ fontSize: '0.96rem', color: 'var(--text-main)', lineHeight: '1.78', marginBottom: '16px', background: 'var(--white)', padding: '14px 16px', borderRadius: '8px', borderLeft: '4px solid var(--maroon)' }}>
+              {t(
+                'प्रिय श्री मानसपीठ परिवार, आप सभी को सादर “जय श्री राम”। कुछ समय पहले जानकारी हुई कि बहुत सारे शिष्य परिवार जो पूज्य महाराज श्री से सम्पर्क करने का प्रयास किये परन्तु किसी कारणवश सम्पर्क नहीं हो पाया, आपको हुई इस असुविधा के लिए हम क्षमा प्रार्थी हैं। भविष्य में किसी भी परिस्थिति में पूज्य महाराज श्री से या आश्रम में सम्पर्क करने के लिए आप नीचे दिये हुए किसी भी नम्बर पर सम्पर्क करके अपनी बात रख सकते हैं।',
+                'Dear Shri Manas Peeth family, Jai Shri Ram. We apologize to disciples who faced difficulty reaching Pujya Maharaj Shri earlier. Going forward, please feel free to contact any of the authorized Ashram office coordinators below.'
+              )}
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '10px', marginBottom: '14px' }}>
+              {[
+                { nameHi: 'पुरुषोत्तम शर्मा', nameEn: 'Purushottam Sharma', phone: '9617537440' },
+                { nameHi: 'राजकुमार सोनी', nameEn: 'Rajkumar Soni', phone: '8319957027' },
+                { nameHi: 'दिव्य प्रकाश शर्मा', nameEn: 'Divya Prakash Sharma', phone: '8269185669' },
+                { nameHi: 'शिवम सिंह चौहान', nameEn: 'Shivam Singh Chauhan', phone: '8878101990' },
+                { nameHi: 'बृजेश शुक्ला', nameEn: 'Brijesh Shukla', phone: '9098973528' },
+                { nameHi: 'सूरज पाण्डेय', nameEn: 'Suraj Pandey', phone: '9691290133' },
+                { nameHi: 'बालकृष्ण तिवारी', nameEn: 'Balkrishna Tiwari', phone: '6263807603' },
+                { nameHi: 'आश्रम व्हाट्सएप नं.', nameEn: 'Ashram WhatsApp', phone: '9981396782', wa: true }
+              ].map((c) => (
+                <a
+                  key={c.phone}
+                  href={c.wa ? `https://wa.me/91${c.phone}` : `tel:${c.phone}`}
+                  target={c.wa ? '_blank' : undefined}
+                  rel={c.wa ? 'noopener noreferrer' : undefined}
+                  style={{
+                    display: 'block',
+                    background: c.wa ? '#EDF7ED' : 'var(--white)',
+                    border: `1px solid ${c.wa ? '#4CAF50' : '#E2D4B7'}`,
+                    borderRadius: '8px',
+                    padding: '10px 12px',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <div style={{ fontSize: '0.88rem', fontWeight: 700, color: c.wa ? '#1B5E20' : 'var(--maroon)' }}>
+                    {t(c.nameHi, c.nameEn)}
+                  </div>
+                  <div style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--brown)' }}>
+                    +91 {c.phone}
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <div style={{ fontSize: '0.9rem', color: 'var(--maroon)', fontWeight: 600 }}>
+              {t(
+                'पता: श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट, खजुरीताल, जिला मैहर, मध्यप्रदेश',
+                'Address: Shri Manas Peeth Manav Seva Charitable Trust, Khajurital, District Maihar, Madhya Pradesh'
+              )}
+            </div>
+          </div>
+
+          <div className="golden-frame" style={{ maxWidth: '340px', width: '100%', margin: '0 auto' }}>
+            <div className="golden-frame-inner" style={{ position: 'relative', width: '100%', aspectRatio: '1 / 2', background: '#FFFDF7' }}>
+              <img
+                src="/uploads/images/manaspeeth-contact-directory.jpg"
+                alt="श्री मानसपीठ कार्यालय के आवश्यक सम्पर्क सूत्र — विशेष सूचना"
+                style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+              />
+            </div>
           </div>
         </div>
       </div>

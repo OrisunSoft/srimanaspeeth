@@ -117,6 +117,187 @@ export default function MaharajPage() {
             </div>
           </div>
         </div>
+
+        {/* ========================================================
+            STUTI & AARTI SECTION (SHRI HARI MANGAL GAAN + SADGURUDEV AARTI)
+        ======================================================== */}
+        <div style={{ marginTop: '60px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+            <span className="section-subtitle">
+              <LotusIcon size={16} color="var(--saffron)" />
+              {t('नित्य वंदना एवं आरती', 'Daily Stuti & Aarti')}
+            </span>
+            <h2 className="section-title" style={{ marginBottom: '8px' }}>
+              {t('श्री हरि मंगल गान एवं श्री सद्गुरुदेव भगवान की आरती', 'Shri Hari Mangal Gaan & Shri Sadgurudev Bhagwan Aarti')}
+            </h2>
+            <SectionDivider />
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+            gap: '28px',
+            alignItems: 'stretch'
+          }}>
+            {/* Shri Hari Mangal Gaan */}
+            <div style={{
+              background: 'var(--white)',
+              borderRadius: 'var(--radius-lg)',
+              border: '1.5px solid var(--border-gold)',
+              boxShadow: 'var(--shadow-sm)',
+              padding: '24px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px'
+            }}>
+              <h3 style={{ color: 'var(--maroon)', fontSize: '1.35rem', textAlign: 'center', margin: 0, borderBottom: '1px solid #ECE6DE', paddingBottom: '10px' }}>
+                {t('श्री हरि मंगल गान', 'Shri Hari Mangal Gaan')}
+              </h3>
+              <div style={{ position: 'relative', width: '100%', aspectRatio: '3 / 4', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FFF9ED' }}>
+                <Image
+                  src="/uploads/images/shri-hari-mangal-gaan.jpg"
+                  alt="श्री हरि मंगल गान — श्री मानस पीठ"
+                  fill
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+              <pre style={{
+                whiteSpace: 'pre-wrap',
+                fontFamily: 'inherit',
+                fontSize: '0.96rem',
+                lineHeight: '1.85',
+                color: 'var(--brown)',
+                background: 'var(--cream)',
+                padding: '16px',
+                borderRadius: '8px',
+                margin: 0,
+                textAlign: 'center',
+                fontWeight: 500
+              }}>{`ओम मंगलम् ओंकार मंगलम्,
+ओम मंगलम् ओंकार मंगलम्,
+राम मंगलम् सीता राम मंगलम्,
+सीता राम मंगलम् , राजाराम मंगलम्
+ओम मंगलम् ओंकार मंगलम्,
+श्याम मंगलम् राधेश्याम मंगलम्
+राधेश्याम मंगलम् श्यामा श्याम मंगलम्,
+ओम मंगलम् ओंकार मंगलम्
+गुरु मंगलम् गुरु भक्ति मंगलम्,
+गुरु भक्ति मंगलम् गरु पाद मंगलम्
+ओम मंगलम् ओंकार मंगलम्,
+शिव मंगलम् शिव शक्ति मंगलम्
+शिव शक्ति मंगलम् शिव आत्म मंगलम्,
+ओम मंगलम् ओंकार मंगलम्
+मानस मंगलम् मानसपीठ मंगलम्,
+मानस पीठ मंगलम् मानस पुंज मंगलम्
+ओम मंगलम् ओंकार मंगलम्,
+खजुरी मंगलम् खजुरी नाथ मंगलम्
+खजुरी नाथ मंगलम् खजुरी ताल मंगलम् ,
+ओम मंगलम् ओंकार मंगलम्`}</pre>
+            </div>
+
+            {/* Sadgurudev Bhagwan Ki Aarti */}
+            <div style={{
+              background: 'var(--white)',
+              borderRadius: 'var(--radius-lg)',
+              border: '1.5px solid var(--border-gold)',
+              boxShadow: 'var(--shadow-sm)',
+              padding: '24px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px'
+            }}>
+              <h3 style={{ color: 'var(--maroon)', fontSize: '1.35rem', textAlign: 'center', margin: 0, borderBottom: '1px solid #ECE6DE', paddingBottom: '10px' }}>
+                {t('श्री सद्गुरुदेव भगवान की आरती', 'Shri Sadgurudev Bhagwan Ki Aarti')}
+              </h3>
+              <div style={{ position: 'relative', width: '100%', aspectRatio: '3 / 4', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FFFFFF' }}>
+                <Image
+                  src="/uploads/images/sadgurudev-bhagwan-aarti.jpg"
+                  alt="श्री सद्गुरुदेव भगवान की आरती — रामानन्द जगद्गुरु स्वामी सुखकंदा"
+                  fill
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+              <pre style={{
+                whiteSpace: 'pre-wrap',
+                fontFamily: 'inherit',
+                fontSize: '0.96rem',
+                lineHeight: '1.85',
+                color: 'var(--brown)',
+                background: 'var(--cream)',
+                padding: '16px',
+                borderRadius: '8px',
+                margin: 0,
+                textAlign: 'center',
+                fontWeight: 500
+              }}>{`ओम जय सद्गुरु देवा, स्वामी जय गुरुवर देवा ।।
+शरणागत प्रतिपालक, जग नैया खेवा ।।
+सिंहासन अति सुन्दर, चामर छत्र धरे । स्वामी.....
+अरुणोदय सम पटुका, तिलक ललाट करे ।। ओम जय.....
+मानसपीठ अधीश्वर, भक्तन आनन्दा । स्वामी.....
+रामानन्द जगद्गुरु, स्वामी सुखकंदा ।। ओम जय.....
+बोलत मिलत झरत नित, करुणा रस धारा । स्वामी....
+वैष्णव वंश दिवाकर, भंजन भव कारा ।। ओम जय.....
+चित्रकूट तप कीन्हों, गहन गुफा भारी । स्वामी.....
+सिय रघुबर पुनि पठये, निज जन हित कारी ।। ओम जय....
+अरुण कमल शुभ तरवा, त्रिपुटी महँ ध्यावे । स्वामी....
+श्री गुरु कृपा प्रसादी, भक्ति बिमल पावै ।। ओम जय....
+राघव सुत आचारज, आरति नित कीजै । स्वामी.....
+जीवन सुफल सुरस करि, वांछित सुख लीजै ।। ओम जय.....`}</pre>
+            </div>
+          </div>
+
+          {/* Cultural Recognition Highlight (Ramleela + Lineage Poster) */}
+          <div style={{
+            marginTop: '36px',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: '24px',
+            background: 'var(--cream)',
+            padding: '24px',
+            borderRadius: 'var(--radius-lg)',
+            border: '1.5px solid var(--border-gold)'
+          }}>
+            <div>
+              <h4 style={{ color: 'var(--maroon)', fontSize: '1.15rem', marginBottom: '10px' }}>
+                {t('आदर्श रामलीला — 1970 राष्ट्रपति पुरस्कार सम्मान', 'Adarsh Ramleela — 1970 President’s Award')}
+              </h4>
+              <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 10', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#F4EFE4', marginBottom: '10px' }}>
+                <Image
+                  src="/uploads/images/adarsh-ramleela-rashtrapati-puraskar.jpg"
+                  alt="आदर्श रामलीला खजुरीताल राष्ट्रपति पुरस्कार"
+                  fill
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+              <p style={{ fontSize: '0.9rem', color: 'var(--brown)', margin: 0, lineHeight: '1.65' }}>
+                {t(
+                  'सन् 1953 में स्थापित खजुरीताल की 71 वर्ष पुरानी आदर्श रामलीला मंडली को 1970 में राष्ट्रपति पुरस्कार प्राप्त हुआ। महाराज श्री ने 8 वर्ष की आयु से प्रभु श्रीराम का मंचन प्रारंभ किया।',
+                  'Established in 1953, Khajurital’s historic Adarsh Ramleela Mandali received the President’s Award in 1970; Maharaj Shri began portraying Lord Shri Ram at age 8.'
+                )}
+              </p>
+            </div>
+
+            <div>
+              <h4 style={{ color: 'var(--maroon)', fontSize: '1.15rem', marginBottom: '10px' }}>
+                {t('श्री मानसपीठ, खजुरीताल — गुरु परम्परा परिचय', 'Shri Manas Peeth, Khajurital — Guru Lineage')}
+              </h4>
+              <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', maxHeight: '340px', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--gold)', background: '#FDF7EA', marginBottom: '10px' }}>
+                <Image
+                  src="/uploads/images/manaspeeth-khajurital-parichay.jpg"
+                  alt="श्री मानसपीठ खजुरीताल संक्षिप्त परिचय"
+                  fill
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+              <p style={{ fontSize: '0.9rem', color: 'var(--brown)', margin: 0, lineHeight: '1.65' }}>
+                {t(
+                  'सन् 1918 में स्वामी श्री पुरुषोत्तम दास जी महाराज एवं सन् 1935 में स्वामी श्री रामभूषण दास जी महाराज द्वारा पल्लवित श्री रामानन्दाचार्य मानसपीठ की पावन गुरु परम्परा।',
+                  'Sacred Ramanandacharya Manas Peeth tradition nurtured since 1918 by Swami Shri Purushottam Das Ji Maharaj and since 1935 by Swami Shri Rambhushan Das Ji Maharaj.'
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

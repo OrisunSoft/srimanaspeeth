@@ -123,6 +123,119 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+
+        {/* ========================================================
+            AUTHENTIC KHAJURITAL LINEAGE, MANASPEETH PARICHAY & 1970 AWARD
+        ======================================================== */}
+        <div style={{ marginTop: '60px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+            <span className="section-subtitle">
+              <LotusIcon size={16} color="var(--saffron)" />
+              {t('पावन इतिहास एवं गुरु परम्परा', 'Sacred Heritage & Lineage')}
+            </span>
+            <h2 className="section-title" style={{ marginBottom: '8px' }}>
+              {t('श्री मानसपीठ, खजुरीताल — संक्षिप्त परिचय एवं गौरवशाली इतिहास', 'Shri Manas Peeth, Khajurital — Sacred History & Lineage')}
+            </h2>
+            <SectionDivider />
+          </div>
+
+          {/* Card 1: Manaspeeth Khajurital Parichay */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+            gap: '32px',
+            alignItems: 'center',
+            background: 'var(--white)',
+            padding: 'clamp(20px, 4vw, 36px)',
+            borderRadius: 'var(--radius-lg)',
+            border: '1.5px solid var(--border-gold)',
+            boxShadow: 'var(--shadow-sm)',
+            marginBottom: '36px'
+          }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '0.98rem', lineHeight: '1.78', color: 'var(--text-main)' }}>
+              <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--saffron-dark)' }}>
+                || श्रीमते रामानन्दाचार्याय नमः ||
+              </div>
+              <h3 style={{ color: 'var(--maroon)', fontSize: '1.45rem', margin: 0 }}>
+                {t('श्री रामनन्दाचार्य मानसपीठ, खजुरीताल (स्थापना एवं परम्परा)', 'Shri Ramanandacharya Manas Peeth, Khajurital — Ancient Roots & Lineage')}
+              </h3>
+              <p style={{ margin: 0 }}>
+                {t(
+                  'श्रीमद् वाल्मीकीय रामायण के अनुसार महामुनि सुतीक्ष्ण के आश्रम से चार योजन (सोलह कोस) की दूरी पर यहाँ महामुनि सुदर्शन का आश्रम था, जहाँ भगवान श्रीराम ने एक रात्रि विश्राम किया। लगभग सौ वर्ष पूर्व (सन् 1918) श्री जानकी घाट अयोध्या के अधिकारी अनन्त श्री विभूषित परम् पूज्य स्वामी 1008 श्री पुरुषोत्तम दास जी महाराज (स्वामी 1008 श्री रामवल्लभा शरण जी महाराज के प्रधान शिष्य) श्री हनुमान जी की आज्ञा से खजुरीताल पधारे, जहाँ खजुरिया तालाब से उन्हें श्री हनुमान जी के प्रत्यक्ष दर्शन व यहीं निवास करने का दिव्य आदेश प्राप्त हुआ।',
+                  'According to Shri Valmiki Ramayana, sixteen kos from Mahamuni Sutikshna Ashram stood Mahamuni Sudarshan Ashram, where Lord Shri Ram rested for a night. In 1918 CE, Param Pujya Swami 1008 Shri Purushottam Das Ji Maharaj of Janki Ghat Ayodhya arrived in Khajurital upon Shri Hanuman Ji’s command and received divine darshan at Khajuriya Pond.'
+                )}
+              </p>
+              <p style={{ margin: 0 }}>
+                {t(
+                  'सन् 1935 में आधुनिक तुलसी मानस मर्मज्ञ परम् पूज्य स्वामी श्री रामभूषण दास जी महाराज का आगमन हुआ। उन्होंने गुरु के पदचिह्नों पर चलकर शिक्षण, औषधालय व डाकघर के माध्यम से समाज सेवा की, भव्य मंदिर का निर्माण कर भगवान श्री सीताराम जी, राधा-कृष्ण एवं श्री खजुरीनाथ हनुमान जी को स्थापित किया तथा रामचरितमानस कथा और रामलीला द्वारा देशभर में श्रीराम भक्ति का प्रचार किया। तत्पश्चात् उनके सुयोग्य शिष्य अनन्त श्री विभूषित स्वामी श्री रामप्रिय दास जी महाराज व अनेक संतों ने आश्रम को आध्यात्मिक ऊँचाई प्रदान की।',
+                  'In 1935 CE, Tulsi Manas scholar Swami Shri Rambhushan Das Ji Maharaj became his disciple, serving society through education, a dispensary, and a post office, building the grand temple of Shri Sitaram Ji, Radha-Krishna, and Shri Khajurinath Hanuman Ji, and spreading Ram Bhakti nationwide through Katha and Ramleela. Later, Swami Shri Rampriya Das Ji Maharaj and revered ascetics nurtured this sacred tradition.'
+                )}
+              </p>
+              <p style={{ margin: 0, background: 'var(--cream)', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid var(--gold)', color: 'var(--maroon)', fontWeight: 600 }}>
+                {t(
+                  'वर्तमान में श्री मानस पीठाधीश्वर परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज जगद्गुरु रामानन्दाचार्य भगवान के सिद्धान्त “सर्वे प्रपत्तेरधिकारिणोंमताः” एवं “जाति पाति पूंछे नहि कोई, हरि को भजे सो हरि का होई” के प्रचार-प्रसार हेतु निरंतर प्रयासरत हैं।',
+                  'Today, Peethadheeshwar Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj leads this Peeth, upholding Jagadguru Ramanandacharya Bhagwan’s inclusive Vedic message of universal devotion.'
+                )}
+              </p>
+            </div>
+
+            <div className="golden-frame" style={{ maxWidth: '460px', width: '100%', margin: '0 auto' }}>
+              <div className="golden-frame-inner" style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', background: '#FDF7EA' }}>
+                <Image
+                  src="/uploads/images/manaspeeth-khajurital-parichay.jpg"
+                  alt="श्री मानसपीठ खजुरीताल संक्षिप्त परिचय एवं संतों की गुरु परम्परा"
+                  fill
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: Adarsh Ramleela & 1970 Rashtrapati Puraskar */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+            gap: '32px',
+            alignItems: 'center',
+            background: 'linear-gradient(135deg, #FFFDF8 0%, var(--cream) 100%)',
+            padding: 'clamp(20px, 4vw, 36px)',
+            borderRadius: 'var(--radius-lg)',
+            border: '1.5px solid var(--border-gold)',
+            boxShadow: 'var(--shadow-sm)'
+          }}>
+            <div className="golden-frame" style={{ maxWidth: '500px', width: '100%', margin: '0 auto' }}>
+              <div className="golden-frame-inner" style={{ position: 'relative', width: '100%', aspectRatio: '16 / 10', background: '#F4EFE4' }}>
+                <Image
+                  src="/uploads/images/adarsh-ramleela-rashtrapati-puraskar.jpg"
+                  alt="पत्रिका रिपोर्ट — मैहर खजुरीताल की 71 साल पुरानी आदर्श रामलीला एवं 1970 राष्ट्रपति पुरस्कार"
+                  fill
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.98rem', lineHeight: '1.78', color: 'var(--text-main)' }}>
+              <span className="peeth-badge badge-saffron" style={{ alignSelf: 'flex-start' }}>
+                {t('ऐतिहासिक गौरव • सन् 1953 से निरंतर', 'Historic Legacy • Since 1953')}
+              </span>
+              <h3 style={{ color: 'var(--maroon)', fontSize: '1.4rem', margin: 0 }}>
+                {t('आदर्श रामलीला मंडली खजुरीताल — राष्ट्रपति पुरस्कार (1970) द्वारा राष्ट्रीय पहचान', 'Adarsh Ramleela Mandali Khajurital — Conferred President’s Award (1970)')}
+              </h3>
+              <p style={{ margin: 0 }}>
+                {t(
+                  'महंत श्री रामभूषण दास जी द्वारा खजुरीताल आश्रम में सन् 1953 में प्रथम रामलीला मंचन प्रारंभ किया गया। 71 वर्षों से यह चलित आदर्श रामलीला मंडली प्रतिवर्ष देशभर में 12 से 15 भव्य रामलीला मंचन करती आ रही है।',
+                  'Founded by Mahant Shri Rambhushan Das Ji in 1953 at Khajurital Ashram, the historic travelling Adarsh Ramleela Mandali performs 12 to 15 Ramleelas across India every year.'
+                )}
+              </p>
+              <p style={{ margin: 0 }}>
+                {t(
+                  'सन् 1970 में तत्कालीन प्रधानमंत्री श्रीमती इंदिरा गांधी ने उत्कृष्ट रामलीला मंचन हेतु मंडली को राष्ट्रपति पुरस्कार से सम्मानित कराया, तथा उत्तर प्रदेश, मध्य प्रदेश व छत्तीसगढ़ सरकारों द्वारा भी अनेक सम्मान प्राप्त हुए। स्वयं जगद्गुरु स्वामी श्री रामललाचार्य जी महाराज ने 8 वर्ष की आयु से प्रभु श्रीराम के स्वरूप का मंचन प्रारंभ किया।',
+                  'In 1970, then Prime Minister Indira Gandhi honored the Mandali with the President’s Award for exemplary Ramleela staging alongside multiple state honors from UP, MP, and Chhattisgarh. Jagadguru Swami Shri Ramlalacharya Ji Maharaj himself began portraying Lord Shri Ram from the age of 8.'
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -864,12 +864,15 @@ export default function HomePage() {
                 <div style={{ display: 'flex', gap: '14px' }}>
                   <PhoneIcon size={22} color="var(--saffron)" style={{ flexShrink: 0, marginTop: '3px' }} />
                   <div>
-                    <b style={{ display: 'block', color: 'var(--maroon)', marginBottom: '4px' }}>{t('दूरभाष (Phone Numbers):', 'Phone Numbers:')}</b>
-                    <a href="tel:9691290133" style={{ display: 'block', color: 'inherit' }}>+91 96912 90133</a>
-                    <a href="tel:9981396782" style={{ display: 'block', color: 'inherit' }}>+91 99813 96782</a>
-                    <a href="tel:9617537440" style={{ display: 'block', color: 'inherit' }}>+91 96175 37440</a>
-                    <a href="tel:8878101990" style={{ display: 'block', color: 'inherit' }}>+91 88781 01990</a>
-                    <a href="tel:8269185669" style={{ display: 'block', color: 'inherit' }}>+91 82691 85669 ({t('कथा पूछताछ', 'Katha Inquiry')})</a>
+                    <b style={{ display: 'block', color: 'var(--maroon)', marginBottom: '4px' }}>{t('दूरभाष एवं कार्यालय सम्पर्क सूत्र:', 'Phone & Office Contacts:')}</b>
+                    <a href="tel:9691290133" style={{ display: 'block', color: 'inherit' }}>+91 96912 90133 ({t('सूरज पाण्डेय', 'Suraj Pandey')})</a>
+                    <a href="https://wa.me/919981396782" target="_blank" rel="noopener noreferrer" style={{ display: 'block', color: '#1B5E20', fontWeight: 600 }}>+91 99813 96782 ({t('आश्रम व्हाट्सएप नं.', 'Ashram WhatsApp')})</a>
+                    <a href="tel:9617537440" style={{ display: 'block', color: 'inherit' }}>+91 96175 37440 ({t('पुरुषोत्तम शर्मा', 'Purushottam Sharma')})</a>
+                    <a href="tel:8319957027" style={{ display: 'block', color: 'inherit' }}>+91 83199 57027 ({t('राजकुमार सोनी', 'Rajkumar Soni')})</a>
+                    <a href="tel:8269185669" style={{ display: 'block', color: 'inherit' }}>+91 82691 85669 ({t('दिव्य प्रकाश शर्मा', 'Divya Prakash Sharma')})</a>
+                    <a href="tel:8878101990" style={{ display: 'block', color: 'inherit' }}>+91 88781 01990 ({t('शिवम सिंह चौहान', 'Shivam Singh Chauhan')})</a>
+                    <a href="tel:9098973528" style={{ display: 'block', color: 'inherit' }}>+91 90989 73528 ({t('बृजेश शुक्ला', 'Brijesh Shukla')})</a>
+                    <a href="tel:6263807603" style={{ display: 'block', color: 'inherit' }}>+91 62638 07603 ({t('बालकृष्ण तिवारी', 'Balkrishna Tiwari')})</a>
                   </div>
                 </div>
 

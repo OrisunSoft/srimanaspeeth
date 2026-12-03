@@ -161,6 +161,9 @@ export default function Footer({ settings }) {
                   <a href={`tel:${phone2.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone2}</a>
                   <a href={`tel:${phone3.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone3}</a>
                   <a href={`tel:${phone4.replace(/\s+/g, '')}`} style={{ display: 'block', color: 'inherit' }}>{phone4}</a>
+                  <Link href="/contact" style={{ display: 'inline-block', marginTop: '4px', color: 'var(--gold-light)', fontSize: '0.82rem', fontWeight: 600 }}>
+                    {t('सभी कार्यालय सम्पर्क सूत्र देखें →', 'View all office contacts →')}
+                  </Link>
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>

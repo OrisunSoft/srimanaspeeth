@@ -3,6 +3,7 @@ const path = require('path');
 
 const MIGRATION_KEY = '2026_12_03_naimisharanya_seva_qr_branding_sync';
 const NAME_FIX_MIGRATION_KEY = '2026_12_03_fix_maharaj_title_order';
+const HERITAGE_CONTENT_MIGRATION_KEY = '2026_12_03_khajurital_history_aarti_contacts_sync';
 
 const SEEDED_UPLOADS = [
   { filename: 'maharaj-prasad-darshan.jpg', mimeType: 'image/jpeg' },
@@ -10,7 +11,12 @@ const SEEDED_UPLOADS = [
   { filename: 'gauseva-gud-seva.jpg', mimeType: 'image/jpeg' },
   { filename: 'gauseva-daliya-seva.jpg', mimeType: 'image/jpeg' },
   { filename: 'donation-phonepe-qr.png', mimeType: 'image/png' },
-  { filename: 'gauseva-1796060575307-559673.jpeg', mimeType: 'image/jpeg' }
+  { filename: 'gauseva-1796060575307-559673.jpeg', mimeType: 'image/jpeg' },
+  { filename: 'shri-hari-mangal-gaan.jpg', mimeType: 'image/jpeg' },
+  { filename: 'manaspeeth-contact-directory.jpg', mimeType: 'image/jpeg' },
+  { filename: 'sadgurudev-bhagwan-aarti.jpg', mimeType: 'image/jpeg' },
+  { filename: 'adarsh-ramleela-rashtrapati-puraskar.jpg', mimeType: 'image/jpeg' },
+  { filename: 'manaspeeth-khajurital-parichay.jpg', mimeType: 'image/jpeg' }
 ];
 
 function resolveUploadImagesDir() {
@@ -338,6 +344,152 @@ async function runAutoMigrations(pool) {
       [NAME_FIX_MIGRATION_KEY]
     );
     console.log(`✅ Auto-migration applied: ${NAME_FIX_MIGRATION_KEY}`);
+  }
+
+  const [heritageApplied] = await pool.query(
+    'SELECT migration_key FROM schema_migrations WHERE migration_key = ? LIMIT 1',
+    [HERITAGE_CONTENT_MIGRATION_KEY]
+  );
+  if (heritageApplied.length === 0) {
+    const imagesDir = resolveUploadImagesDir();
+    const newUploads = [
+      { filename: 'shri-hari-mangal-gaan.jpg', mimeType: 'image/jpeg' },
+      { filename: 'manaspeeth-contact-directory.jpg', mimeType: 'image/jpeg' },
+      { filename: 'sadgurudev-bhagwan-aarti.jpg', mimeType: 'image/jpeg' },
+      { filename: 'adarsh-ramleela-rashtrapati-puraskar.jpg', mimeType: 'image/jpeg' },
+      { filename: 'manaspeeth-khajurital-parichay.jpg', mimeType: 'image/jpeg' }
+    ];
+    for (const item of newUploads) {
+      const filePath = path.join(imagesDir, item.filename);
+      if (fs.existsSync(filePath)) {
+        const buf = fs.readFileSync(filePath);
+        await pool.query(
+          `INSERT INTO uploaded_files (filename, mime_type, data)
+           VALUES (?, ?, ?)
+           ON DUPLICATE KEY UPDATE mime_type = VALUES(mime_type), data = VALUES(data)`,
+          [item.filename, item.mimeType, buf]
+        );
+      }
+    }
+
+    // Update About & Maharaj pages in DB with authentic Khajurital history & lineage
+    if (await tableExists(pool, 'pages')) {
+      await pool.query(
+        `UPDATE pages
+         SET content_hi = ?,
+             content_en = ?,
+             featured_image = '/uploads/images/manaspeeth-khajurital-parichay.jpg'
+         WHERE slug = 'about'`,
+        [
+          `<h2>श्री मानसपीठ, खजुरीताल का पावन इतिहास एवं परिचय</h2><p>सगुण एवं निर्गुण भक्ति का पावन केन्द्र <b>श्री रामानन्दाचार्य मानसपीठ, खजुरीताल</b> (जिला मैहर, म.प्र.) श्रीमद् वाल्मीकीय रामायण में वर्णित महामुनि सुदर्शन जी की तपोस्थली है, जहाँ वनवास काल में भगवान श्रीराम ने एक रात्रि विश्राम किया।</p><h3>पावन गुरु परम्परा (सन् 1918 से निरंतर)</h3><ul><li><b>सन् 1918 — स्वामी 1008 श्री पुरुषोत्तम दास जी महाराज:</b> श्री जानकी घाट अयोध्या के अधिकारी एवं स्वामी 1008 श्री रामवल्लभा शरण जी महाराज के प्रधान शिष्य श्री हनुमान जी की आज्ञा से खजुरीताल पधारे और खजुरिया तालाब में प्रत्यक्ष दर्शन पाकर यहीं आश्रम की स्थापना की।</li><li><b>सन् 1935 — स्वामी श्री रामभूषण दास जी महाराज:</b> आधुनिक तुलसी मानस मर्मज्ञ पूज्य गुरुदेव ने शिक्षण, औषधालय व डाकघर के माध्यम से समाज सेवा की, भगवान श्री सीताराम जी, राधा-कृष्ण एवं श्री खजुरीनाथ हनुमान जी के भव्य मंदिर की स्थापना की और देशभर में कथा व रामलीला का प्रचार किया।</li><li><b>सन् 1953 एवं 1970 राष्ट्रपति पुरस्कार:</b> खजुरीताल की 71 वर्ष पुरानी आदर्श रामलीला मंडली को सन् 1970 में पूर्व प्रधानमंत्री श्रीमती इंदिरा गांधी द्वारा राष्ट्रपति पुरस्कार से सम्मानित किया गया।</li><li><b>संत परम्परा:</b> स्वामी श्री रामप्रिय दास जी महाराज, स्वामी श्री रामरतन दास जी, स्वामी श्री जगन्नाथ दास जी, स्वामी श्री रामविलास वेदान्ती जी, स्वामी श्री रामलखन दास जी, स्वामी श्री मिथिला बिहारी दास जी एवं स्वामी श्री कौशल किशोर दास जी।</li></ul><p>वर्तमान में श्री मानस पीठाधीश्वर <b>परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज</b> "सर्वे प्रपत्तेरधिकारिणोंमताः" एवं रामभक्ति के दिव्य आदर्शों का प्रचार-प्रसार कर रहे हैं।</p>`,
+          `<h2>Sacred Heritage of Shri Manas Peeth, Khajurital</h2><p>Situated in Khajurital (District Maihar, M.P.), <b>Shri Ramanandacharya Manas Peeth</b> stands on the ancient hermitage of Mahamuni Sudarshan mentioned in Valmiki Ramayana, where Lord Shri Ram rested during His forest journey.</p><h3>Sacred Lineage & Milestones (Since 1918)</h3><ul><li><b>1918 CE — Swami 1008 Shri Purushottam Das Ji Maharaj:</b> From Janki Ghat Ayodhya, arrived upon Shri Hanuman Ji's command and established the Peeth after receiving darshan at Khajuriya Pond.</li><li><b>1935 CE — Swami Shri Rambhushan Das Ji Maharaj:</b> Established schools, a dispensary, a post office, the grand temple of Shri Sitaram Ji, Radha-Krishna & Shri Khajurinath Hanuman Ji, and spread Ramleela & Katha across India.</li><li><b>1953 & 1970 President's Award:</b> The historic Adarsh Ramleela Mandali founded in 1953 was honored with the President's Award in 1970 by former PM Indira Gandhi.</li><li><b>Present Peethadheeshwar:</b> Led by <b>Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj</b>, spreading universal Ram Bhakti and Sanatan values nationwide.</li></ul>`
+        ]
+      );
+
+      await pool.query(
+        `UPDATE pages
+         SET title_hi = 'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज',
+             title_en = 'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj',
+             content_hi = ?,
+             content_en = ?
+         WHERE slug = 'maharaj'`,
+        [
+          `<h2>परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज</h2><p>श्री मानसपीठ खजुरीताल (जिला मैहर, म.प्र.) के पीठाधीश्वर <b>परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज</b> सनातन वैदिक परम्परा, जगद्गुरु श्री रामानन्दाचार्य भगवान के दासतव सिद्धान्त (<i>"सर्वे प्रपत्तेरधिकारिणोंमताः"</i>) तथा श्रीमद्भागवत एवं श्रीरामचरितमानस के प्रकाण्ड विद्वान हैं।</p><p>महाराज श्री ने मात्र 8 वर्ष की आयु से खजुरीताल की 71 वर्ष पुरानी ऐतिहासिक <b>आदर्श रामलीला मंडली</b> में भगवान श्रीराम के पावन स्वरूप का मंचन प्रारंभ किया। सन् 1970 में पूर्व प्रधानमंत्री श्रीमती इंदिरा गांधी द्वारा मंडली को <b>राष्ट्रपति पुरस्कार</b> से सम्मानित किया गया।</p><h3>प्रमुख आध्यात्मिक संदेश</h3><ul><li><b>रामानन्द सिद्धान्त:</b> "जाति पाति पूंछे नहि कोई, हरि को भजे सो हरि का होई।"</li><li><b>गौ, संत एवं गुरुकुल सेवा:</b> श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट के माध्यम से गौशाला, अन्नक्षेत्र एवं वैदिक शिक्षा का संचालन।</li><li><b>नित्य वंदना एवं आरती:</b> श्री हरि मंगल गान एवं श्री सद्गुरुदेव भगवान की आरती द्वारा भक्तगण नित्य साधना लाभ प्राप्त करते हैं।</li></ul>`,
+          `<h2>Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj</h2><p>As the Peethadheeshwar of Shri Manas Peeth Khajurital (District Maihar, M.P.), <b>Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj</b> is a renowned scholar of Shrimad Bhagwat Mahapuran, Shri Ramcharitmanas, and the Ramananda Vaishnava lineage.</p><p>From the age of 8, Maharaj Shri performed the sacred role of Lord Shri Ram in Khajurital's historic <b>Adarsh Ramleela Mandali</b> (established 1953), which was honored with the <b>President's Award in 1970</b>.</p>`
+        ]
+      );
+    }
+
+    // Add 5 gallery items if absent
+    if (await tableExists(pool, 'gallery_images')) {
+      let maharajCatId = null;
+      let kathaCatId = null;
+      if (await tableExists(pool, 'gallery_categories')) {
+        const [mCat] = await pool.query("SELECT id FROM gallery_categories WHERE slug = 'maharaj-darshan' LIMIT 1");
+        const [kCat] = await pool.query("SELECT id FROM gallery_categories WHERE slug = 'bhagwat-katha' LIMIT 1");
+        if (mCat.length > 0) maharajCatId = mCat[0].id;
+        if (kCat.length > 0) kathaCatId = kCat[0].id;
+      }
+
+      const gallerySeeds = [
+        {
+          catId: maharajCatId,
+          titleHi: 'श्री मानसपीठ, खजुरीताल — संक्षिप्त परिचय एवं गुरु परम्परा',
+          titleEn: 'Shri Manas Peeth, Khajurital — Sacred Introduction & Lineage',
+          capHi: 'सन् 1918 व 1935 से स्थापित श्री रामानन्दाचार्य मानसपीठ खजुरीताल का पावन इतिहास एवं संतों की गुरु परम्परा',
+          capEn: 'Historic introduction and sacred lineage of Shri Ramanandacharya Manas Peeth Khajurital',
+          url: '/uploads/images/manaspeeth-khajurital-parichay.jpg'
+        },
+        {
+          catId: kathaCatId,
+          titleHi: 'आदर्श रामलीला खजुरीताल — राष्ट्रपति पुरस्कार (1970) पत्रिका सम्मान',
+          titleEn: 'Adarsh Ramleela Khajurital — 1970 President Award Feature',
+          capHi: 'मैहर की 71 साल पुरानी आदर्श रामलीला मंडली व 1970 राष्ट्रपति पुरस्कार पर प्रकाशित समाचार लेख',
+          capEn: 'Newspaper feature on Khajurital historic Adarsh Ramleela and 1970 President Award',
+          url: '/uploads/images/adarsh-ramleela-rashtrapati-puraskar.jpg'
+        },
+        {
+          catId: maharajCatId,
+          titleHi: 'श्री हरि मंगल गान — श्री मानसपीठ वंदना',
+          titleEn: 'Shri Hari Mangal Gaan — Sacred Chants',
+          capHi: 'ओम मंगलम् ओंकार मंगलम् — परम पूज्य महाराज श्री के पावन सानिध्य में श्री हरि मंगल गान',
+          capEn: 'Om Mangalam Onkar Mangalam — Sacred Shri Hari Mangal Gaan chant',
+          url: '/uploads/images/shri-hari-mangal-gaan.jpg'
+        },
+        {
+          catId: maharajCatId,
+          titleHi: 'श्री सद्गुरुदेव भगवान की आरती',
+          titleEn: 'Shri Sadgurudev Bhagwan Ki Aarti',
+          capHi: 'ओम जय सद्गुरु देवा, स्वामी जय गुरुवर देवा — मानसपीठ अधीश्वर आरती',
+          capEn: 'Daily devotional Aarti of Shri Sadgurudev Bhagwan at Shri Manas Peeth',
+          url: '/uploads/images/sadgurudev-bhagwan-aarti.jpg'
+        },
+        {
+          catId: kathaCatId,
+          titleHi: 'श्री मानसपीठ कार्यालय के आवश्यक सम्पर्क सूत्र — विशेष सूचना',
+          titleEn: 'Shri Manas Peeth Office Contact Directory — Special Notice',
+          capHi: 'श्री मानस पीठ मानव सेवा चैरिटेबल ट्रस्ट, खजुरीताल के सभी अधिकृत सम्पर्क सूत्र एवं व्हाट्सएप नम्बर',
+          capEn: 'Authorized Ashram coordinator contact numbers and WhatsApp helpline',
+          url: '/uploads/images/manaspeeth-contact-directory.jpg'
+        }
+      ];
+
+      for (const g of gallerySeeds) {
+        const [exists] = await pool.query('SELECT id FROM gallery_images WHERE image_url = ? LIMIT 1', [g.url]);
+        if (exists.length === 0) {
+          await pool.query(
+            `INSERT INTO gallery_images (category_id, title_hi, title_en, caption_hi, caption_en, image_url, is_featured, display_order)
+             VALUES (?, ?, ?, ?, ?, ?, 1, 0)`,
+            [g.catId, g.titleHi, g.titleEn, g.capHi, g.capEn, g.url]
+          );
+        }
+      }
+    }
+
+    // Add Special Notice for Official Office Contact Directory
+    if (await tableExists(pool, 'notifications')) {
+      const [existsNotif] = await pool.query(
+        "SELECT id FROM notifications WHERE title_hi LIKE '%कार्यालय के आवश्यक सम्पर्क सूत्र%' LIMIT 1"
+      );
+      if (existsNotif.length === 0) {
+        await pool.query(
+          `INSERT INTO notifications (title_hi, title_en, description_hi, description_en, external_link, is_important, priority, expiry_date, is_published)
+           VALUES (?, ?, ?, ?, '/contact', 1, 1, '2027-12-31', 1)`,
+          [
+            'विशेष सूचना: श्री मानसपीठ कार्यालय एवं महाराज श्री से सम्पर्क हेतु आवश्यक सम्पर्क सूत्र',
+            'Special Notice: Essential Office Contact Numbers for Shri Manas Peeth Ashram',
+            'पूज्य महाराज श्री अथवा आश्रम कार्यालय में सम्पर्क हेतु अधिकृत नम्बर: पुरुषोत्तम शर्मा (9617537440), राजकुमार सोनी (8319957027), दिव्य प्रकाश शर्मा (8269185669), शिवम सिंह चौहान (8878101990), बृजेश शुक्ला (9098973528), सूरज पाण्डेय (9691290133), बालकृष्ण तिवारी (6263807603), आश्रम व्हाट्सएप नं. (9981396782)।',
+            'Authorized coordinators for Maharaj Shri and Ashram office contact: Purushottam Sharma (9617537440), Rajkumar Soni (8319957027), Divya Prakash Sharma (8269185669), Shivam Singh Chauhan (8878101990), Brijesh Shukla (9098973528), Suraj Pandey (9691290133), Balkrishna Tiwari (6263807603), Ashram WhatsApp (9981396782).'
+          ]
+        );
+      }
+    }
+
+    await pool.query(
+      'INSERT IGNORE INTO schema_migrations (migration_key) VALUES (?)',
+      [HERITAGE_CONTENT_MIGRATION_KEY]
+    );
+    console.log(`✅ Auto-migration applied: ${HERITAGE_CONTENT_MIGRATION_KEY}`);
   }
 }
 
