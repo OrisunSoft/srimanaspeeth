@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const MIGRATION_KEY = '2026_12_03_naimisharanya_seva_qr_branding_sync';
+const NAME_FIX_MIGRATION_KEY = '2026_12_03_fix_maharaj_title_order';
 
 const SEEDED_UPLOADS = [
   { filename: 'maharaj-prasad-darshan.jpg', mimeType: 'image/jpeg' },
@@ -48,19 +49,17 @@ async function runAutoMigrations(pool) {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
-  const [applied] = await pool.query(
-    'SELECT migration_key FROM schema_migrations WHERE migration_key = ? LIMIT 1',
-    [MIGRATION_KEY]
-  );
-  if (applied.length > 0) {
-    return;
-  }
-
   // Ensure base tables exist before migrating records
   if (!(await tableExists(pool, 'site_settings'))) {
     console.warn('⚠️ Base tables not found; skipping data migration until schema.sql is imported.');
     return;
   }
+
+  const [applied] = await pool.query(
+    'SELECT migration_key FROM schema_migrations WHERE migration_key = ? LIMIT 1',
+    [MIGRATION_KEY]
+  );
+  if (applied.length === 0) {
 
   // 1. Sync image blobs from frontend/public/uploads/images into uploaded_files
   const imagesDir = resolveUploadImagesDir();
@@ -103,9 +102,9 @@ async function runAutoMigrations(pool) {
       'jagadgurushriramanandacharya@gmail.com',
       'श्री मानस पीठ, खजुरीताल, जिला मैहर (मध्य प्रदेश) – 485775, भारत',
       'Shri Manas Peeth Khajurital, District Maihar, Madhya Pradesh – 485775, India',
-      '|| जय श्री सीताराम || देवभूमि नैमिषारण्य में श्रीमद्भागवत कथा (17 से 23 दिसम्बर 2026) — परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज',
-      '|| Jai Shri Sitaram || Shrimad Bhagwat Katha at Devbhoomi Naimisharanya (17–23 Dec 2026) — Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj',
-      'श्री मानस पीठ | परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज'
+      '|| जय श्री सीताराम || देवभूमि नैमिषारण्य में श्रीमद्भागवत कथा (17 से 23 दिसम्बर 2026) — परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज',
+      '|| Jai Shri Sitaram || Shrimad Bhagwat Katha at Devbhoomi Naimisharanya (17–23 Dec 2026) — Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj',
+      'श्री मानस पीठ | परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज'
     ]
   );
 
@@ -138,8 +137,8 @@ async function runAutoMigrations(pool) {
        SET katha_vachak_hi = ?,
            katha_vachak_en = ?`,
       [
-        'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज',
-        'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj'
+        'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज',
+        'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj'
       ]
     );
 
@@ -160,18 +159,18 @@ async function runAutoMigrations(pool) {
           'Shrimad Bhagwat Katha — Devbhoomi Naimisharanya',
           'naimisharanya-bhagwat-katha-dec-2026',
           `<p><strong>|| जय श्री सीताराम || सस्नेह निमंत्रण</strong></p>
-    <p><strong>परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज</strong> (श्री मानसपीठ, खजुरीताल, जिला मैहर) के पावन श्रीमुख से <strong>तीर्थों में श्रीमद्भागवत कथा ज्ञान महायज्ञ</strong> का भव्य आयोजन पावन तीर्थ <strong>देवभूमि नैमिषारण्य</strong> में किया जा रहा है।</p>
+    <p><strong>परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज</strong> (श्री मानसपीठ, खजुरीताल, जिला मैहर) के पावन श्रीमुख से <strong>तीर्थों में श्रीमद्भागवत कथा ज्ञान महायज्ञ</strong> का भव्य आयोजन पावन तीर्थ <strong>देवभूमि नैमिषारण्य</strong> में किया जा रहा है।</p>
     <ul>
       <li><strong>कथा तिथि:</strong> 17 दिसम्बर से 23 दिसम्बर 2026 (सप्तदिवसीय ज्ञान यज्ञ)</li>
       <li><strong>कथा समय:</strong> प्रतिदिन दोपहर 02:00 बजे से</li>
       <li><strong>कथा स्थल:</strong> देवभूमि नैमिषारण्य (उत्तर प्रदेश)</li>
-      <li><strong>कथा व्यास:</strong> परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज (श्री मानसपीठ, खजुरीताल, जिला मैहर)</li>
+      <li><strong>कथा व्यास:</strong> परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज (श्री मानसपीठ, खजुरीताल, जिला मैहर)</li>
       <li><strong>आयोजक:</strong> तीर्थ सेवा समिति, खजुरीताल, जिला- मैहर (म.प्र.)</li>
       <li><strong>संपर्क सूत्र:</strong> 9617537440, 8269185669, 9691290133, 8878101990</li>
     </ul>
     <p>समस्त धर्मप्रेमी भक्तजन सपरिवार पधारकर श्रीमद्भागवत कथा अमृत पान कर जीवन को धन्य बनाएं।</p>`,
           `<p><strong>|| Jai Shri Sitaram || Cordial Invitation</strong></p>
-    <p>A sacred seven-day <strong>Shrimad Bhagwat Katha Gyan Mahayagya</strong> will be graced by the divine discourse of <strong>Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj</strong> (Shri Manas Peeth, Khajuritaal, Dist. Maihar) at the holy pilgrimage of <strong>Devbhoomi Naimisharanya</strong>.</p>
+    <p>A sacred seven-day <strong>Shrimad Bhagwat Katha Gyan Mahayagya</strong> will be graced by the divine discourse of <strong>Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj</strong> (Shri Manas Peeth, Khajuritaal, Dist. Maihar) at the holy pilgrimage of <strong>Devbhoomi Naimisharanya</strong>.</p>
     <ul>
       <li><strong>Dates:</strong> 17 December to 23 December 2026</li>
       <li><strong>Daily Timing:</strong> 02:00 PM Onwards</li>
@@ -179,8 +178,8 @@ async function runAutoMigrations(pool) {
       <li><strong>Organizer:</strong> Teerth Seva Samiti, Khajuritaal, District Maihar (M.P.)</li>
       <li><strong>Contact Numbers:</strong> +91 96175 37440, +91 82691 85669, +91 96912 90133, +91 88781 01990</li>
     </ul>`,
-          'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज',
-          'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj',
+          'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज',
+          'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj',
           '2026-12-17',
           '2026-12-23',
           'दोपहर 02:00 बजे से',
@@ -221,8 +220,8 @@ async function runAutoMigrations(pool) {
          VALUES (?, ?, ?, ?, ?, ?, 1, 0)`,
         [
           categoryId,
-          'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज — प्रसाद दर्शन',
-          'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj — Prasad Darshan',
+          'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज — प्रसाद दर्शन',
+          'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj — Prasad Darshan',
           'आश्रम दर्शन एवं प्रसाद ग्रहण करते हुए परम पूज्य महाराज श्री',
           'Param Pujya Maharaj Shri during Ashram Prasad Darshan',
           '/uploads/images/maharaj-prasad-darshan.jpg'
@@ -277,8 +276,8 @@ async function runAutoMigrations(pool) {
          (title_hi, title_en, description_hi, description_en, external_link, is_important, priority, expiry_date, is_published)
          VALUES (?, ?, ?, ?, ?, 1, 1, '2026-12-24', 1)`,
         [
-          'देवभूमि नैमिषारण्य में श्रीमद्भागवत कथा (17 से 23 दिसम्बर 2026) — परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज',
-          'Shrimad Bhagwat Katha at Devbhoomi Naimisharanya (17–23 Dec 2026) — Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj',
+          'देवभूमि नैमिषारण्य में श्रीमद्भागवत कथा (17 से 23 दिसम्बर 2026) — परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज',
+          'Shrimad Bhagwat Katha at Devbhoomi Naimisharanya (17–23 Dec 2026) — Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj',
           'दोपहर 02:00 बजे से प्रतिदिन देवभूमि नैमिषारण्य में श्रीमद्भागवत कथा ज्ञान महायज्ञ। आयोजक: तीर्थ सेवा समिति, खजुरीताल, जिला मैहर (म.प्र.)। संपर्क: 9617537440, 8269185669, 9691290133, 8878101990।',
           'Daily from 02:00 PM onwards at Devbhoomi Naimisharanya. Organizers: Teerth Seva Samiti, Khajurital, District Maihar (M.P.). Contact: 9617537440, 8269185669, 9691290133, 8878101990.',
           '/events/naimisharanya-bhagwat-katha-dec-2026'
@@ -287,11 +286,59 @@ async function runAutoMigrations(pool) {
     }
   }
 
-  await pool.query(
-    'INSERT IGNORE INTO schema_migrations (migration_key) VALUES (?)',
-    [MIGRATION_KEY]
+    await pool.query(
+      'INSERT IGNORE INTO schema_migrations (migration_key) VALUES (?)',
+      [MIGRATION_KEY]
+    );
+    console.log(`✅ Auto-migration applied: ${MIGRATION_KEY}`);
+  }
+
+  const [nameFixApplied] = await pool.query(
+    'SELECT migration_key FROM schema_migrations WHERE migration_key = ? LIMIT 1',
+    [NAME_FIX_MIGRATION_KEY]
   );
-  console.log(`✅ Auto-migration applied: ${MIGRATION_KEY}`);
+  if (nameFixApplied.length === 0) {
+    const oldHi = 'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज';
+    const newHi = 'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज';
+    const oldEn = 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj';
+    const newEn = 'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj';
+
+    const updates = [
+      { table: 'site_settings', cols: ['tagline_hi', 'header_notice_hi', 'meta_title_hi', 'meta_description_hi'], oldVal: oldHi, newVal: newHi },
+      { table: 'site_settings', cols: ['tagline_en', 'header_notice_en', 'meta_title_en', 'meta_description_en'], oldVal: oldEn, newVal: newEn },
+      { table: 'events', cols: ['title_hi', 'description_hi', 'katha_vachak_hi'], oldVal: oldHi, newVal: newHi },
+      { table: 'events', cols: ['title_en', 'description_en', 'katha_vachak_en'], oldVal: oldEn, newVal: newEn },
+      { table: 'gallery_images', cols: ['title_hi', 'caption_hi'], oldVal: oldHi, newVal: newHi },
+      { table: 'gallery_images', cols: ['title_en', 'caption_en'], oldVal: oldEn, newVal: newEn },
+      { table: 'notifications', cols: ['title_hi', 'description_hi'], oldVal: oldHi, newVal: newHi },
+      { table: 'notifications', cols: ['title_en', 'description_en'], oldVal: oldEn, newVal: newEn },
+      { table: 'seva_requirements', cols: ['title_hi', 'description_hi'], oldVal: oldHi, newVal: newHi },
+      { table: 'seva_requirements', cols: ['title_en', 'description_en'], oldVal: oldEn, newVal: newEn },
+      { table: 'hero_banners', cols: ['title_hi', 'subtitle_hi'], oldVal: oldHi, newVal: newHi },
+      { table: 'hero_banners', cols: ['title_en', 'subtitle_en'], oldVal: oldEn, newVal: newEn },
+      { table: 'pages', cols: ['title_hi', 'subtitle_hi', 'content_hi', 'meta_title', 'meta_description'], oldVal: oldHi, newVal: newHi },
+      { table: 'pages', cols: ['title_en', 'subtitle_en', 'content_en', 'meta_title', 'meta_description'], oldVal: oldEn, newVal: newEn },
+      { table: 'youtube_videos', cols: ['title_hi', 'description_hi'], oldVal: oldHi, newVal: newHi },
+      { table: 'youtube_videos', cols: ['title_en', 'description_en'], oldVal: oldEn, newVal: newEn }
+    ];
+
+    for (const u of updates) {
+      if (await tableExists(pool, u.table)) {
+        const setClause = u.cols.map((c) => `${c} = CASE WHEN ${c} IS NULL THEN NULL ELSE REPLACE(${c}, ?, ?) END`).join(', ');
+        const params = [];
+        for (let i = 0; i < u.cols.length; i++) {
+          params.push(u.oldVal, u.newVal);
+        }
+        await pool.query(`UPDATE ${u.table} SET ${setClause}`, params);
+      }
+    }
+
+    await pool.query(
+      'INSERT IGNORE INTO schema_migrations (migration_key) VALUES (?)',
+      [NAME_FIX_MIGRATION_KEY]
+    );
+    console.log(`✅ Auto-migration applied: ${NAME_FIX_MIGRATION_KEY}`);
+  }
 }
 
 module.exports = { runAutoMigrations };

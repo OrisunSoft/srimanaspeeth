@@ -31,8 +31,8 @@ export default function VideosPage() {
           </h1>
           <p style={{ color: 'var(--gold-light)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto' }}>
             {t(
-              'आधिकारिक यूट्यूब चैनल @shrimanaspeeth से परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के पावन अमृत प्रवचन',
-              'Official discourses from YouTube channel @shrimanaspeeth by Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj'
+              'आधिकारिक यूट्यूब चैनल @shrimanaspeeth से परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज के पावन अमृत प्रवचन',
+              'Official discourses from YouTube channel @shrimanaspeeth by Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj'
             )}
           </p>
         </div>

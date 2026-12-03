@@ -64,7 +64,7 @@ export default function EventsPage() {
           </h1>
           <p style={{ color: 'var(--gold-light)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto' }}>
             {t(
-              'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के पावन सानिध्य में आयोजित श्रीमद्भागवत कथा एवं उत्सव',
+              'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज के पावन सानिध्य में आयोजित श्रीमद्भागवत कथा एवं उत्सव',
               'Grand Shrimad Bhagwat Katha Mahotsavs under the holy guidance of Pujya Maharaj Shri'
             )}
           </p>

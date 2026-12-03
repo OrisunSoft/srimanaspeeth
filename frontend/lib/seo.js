@@ -1,7 +1,7 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://srimanaspeeth.org').replace(/\/+$/, '');
 
-export const MAHARAJ_NAME_HI = 'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज';
-export const MAHARAJ_NAME_EN = 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj';
+export const MAHARAJ_NAME_HI = 'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज';
+export const MAHARAJ_NAME_EN = 'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj';
 
 export const CORE_SEO_KEYWORDS = [
   // Brand & Spelling Combinations
@@ -21,7 +21,7 @@ export const CORE_SEO_KEYWORDS = [
   'Shree Manas Peeth Maihar',
   'Manas Peeth Khajuritaal Maihar',
   // Maharaj Ji & Jagatguru Spelling Combinations
-  'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज',
+  'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज',
   'जगद्गुरु श्री रामललाचार्य जी महाराज',
   'जगद्गुरु रामललाचार्य जी',
   'रामललाचार्य जी महाराज',
@@ -35,7 +35,7 @@ export const CORE_SEO_KEYWORDS = [
   'Jagadguru Ramlalacharya Ji Maharaj',
   'Jagatguru Ramlalacharya',
   'Ramanandacharya Ji Maharaj',
-  'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj',
+  'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj',
   // Shrimad Bhagwat Katha & Audiobook Combos
   'श्रीमद्भागवत कथा',
   'श्रीमद्भागवत कथा ज्ञान महायज्ञ',

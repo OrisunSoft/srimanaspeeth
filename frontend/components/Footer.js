@@ -75,8 +75,8 @@ export default function Footer({ settings }) {
             </div>
             <p style={{ fontSize: '0.92rem', lineHeight: '1.7', color: 'rgba(255, 248, 233, 0.85)', marginBottom: '18px' }}>
               {t(
-                'श्री मानस पीठ सनातन संस्कृति, अध्यात्म, वैदिक गुरुकुल, गौ सेवा एवं परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के पावन सानिध्य में श्रीमद्भागवत कथा ज्ञान महायज्ञ का अलौकिक केंद्र है।',
-                'Shri Manas Peeth is a divine center for Sanatan culture, spirituality, Vedic Gurukul, cow protection, and divine Shrimad Bhagwat Katha discourses by Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj.'
+                'श्री मानस पीठ सनातन संस्कृति, अध्यात्म, वैदिक गुरुकुल, गौ सेवा एवं परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज के पावन सानिध्य में श्रीमद्भागवत कथा ज्ञान महायज्ञ का अलौकिक केंद्र है।',
+                'Shri Manas Peeth is a divine center for Sanatan culture, spirituality, Vedic Gurukul, cow protection, and divine Shrimad Bhagwat Katha discourses by Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj.'
               )}
             </p>
             <div style={{ display: 'flex', gap: '12px' }}>

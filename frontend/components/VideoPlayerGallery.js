@@ -195,7 +195,7 @@ export default function VideoPlayerGallery({ videos = [], title, subtitle, showA
                     overflow: 'hidden',
                     lineHeight: '1.5'
                   }}>
-                    {video.description_hi || t('परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के अमृत प्रवचन', 'Discourse by Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj')}
+                    {video.description_hi || t('परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज के अमृत प्रवचन', 'Discourse by Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj')}
                   </p>
                 </div>
 

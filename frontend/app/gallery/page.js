@@ -60,7 +60,7 @@ export default function GalleryPage() {
           </h1>
           <p style={{ color: 'var(--gold-light)', fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto' }}>
             {t(
-              'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के सानिध्य में आयोजित कथाओं, उत्सवों एवं सेवा प्रकल्पों के वास्तविक छायाचित्र',
+              'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज के सानिध्य में आयोजित कथाओं, उत्सवों एवं सेवा प्रकल्पों के वास्तविक छायाचित्र',
               'Authentic photographs from discourses, spiritual gatherings, and humanitarian seva initiatives'
             )}
           </p>

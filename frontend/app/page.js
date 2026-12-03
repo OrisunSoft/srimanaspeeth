@@ -153,7 +153,7 @@ export default function HomePage() {
                   {t('सनातन धर्म, अध्यात्म एवं दिव्य कथाओं का पावन केंद्र', 'Sacred Center for Sanatan Dharma, Spirituality & Divine Discourses')}
                 </div>
                 <div style={{ fontSize: '0.84rem', color: 'rgba(255, 248, 233, 0.88)', marginTop: '2px' }}>
-                  {t('परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज — श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.)', 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj — Shri Manas Peeth Maihar (M.P.)')}
+                  {t('परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज — श्री रामानन्दाचार्य मानसपीठ खजुरीताल, मैहर (म.प्र.)', 'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj — Shri Manas Peeth Maihar (M.P.)')}
                 </div>
               </div>
             </div>
@@ -312,8 +312,8 @@ export default function HomePage() {
 
               <p style={{ fontSize: '1rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '18px' }}>
                 {t(
-                  'श्री मानस पीठ सनातन धर्म, वैदिक संस्कृति और श्रीमद्भागवत महापुराण के पावन संदेश को जन-जन तक पहुँचाने हेतु समर्पित एक प्रतिष्ठित आध्यात्मिक संस्थान है। परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज के पावन सानिध्य में यह पीठ मानव मात्र में धर्म, ज्ञान, वैराग्य और भक्ति का संचार कर रही है।',
-                  'Shri Manas Peeth is a revered spiritual institution dedicated to propagating Sanatan Dharma, Vedic culture, and the sacred nectar of Shrimad Bhagwat Mahapuran. Under the divine guidance of Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj, it fosters devotion, righteousness, and spiritual wisdom.'
+                  'श्री मानस पीठ सनातन धर्म, वैदिक संस्कृति और श्रीमद्भागवत महापुराण के पावन संदेश को जन-जन तक पहुँचाने हेतु समर्पित एक प्रतिष्ठित आध्यात्मिक संस्थान है। परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज के पावन सानिध्य में यह पीठ मानव मात्र में धर्म, ज्ञान, वैराग्य और भक्ति का संचार कर रही है।',
+                  'Shri Manas Peeth is a revered spiritual institution dedicated to propagating Sanatan Dharma, Vedic culture, and the sacred nectar of Shrimad Bhagwat Mahapuran. Under the divine guidance of Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj, it fosters devotion, righteousness, and spiritual wisdom.'
                 )}
               </p>
 
@@ -360,14 +360,14 @@ export default function HomePage() {
                 {t('पूज्य व्यासपीठ परिचय', 'Spiritual Luminary')}
               </span>
               <h2 style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.1rem)', color: 'var(--maroon)', marginBottom: '16px', lineHeight: '1.3' }}>
-                {t('परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज', 'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj')}
+                {t('परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज', 'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj')}
               </h2>
               <SectionDivider className="!m-0 !mb-6" />
 
               <p style={{ fontSize: '1rem', color: 'var(--text-main)', lineHeight: '1.8', marginBottom: '16px' }}>
                 {t(
-                  'परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज सनातन परंपरा के परम तेजस्वी संत एवं श्रीमद्भागवत कथा के विख्यात प्रवक्ता हैं। महाराज श्री की अमृतवाणी में जब भागवत कथा का रस बहता है, तो श्रोता भगवद्-प्रेम के अलौकिक आनंद में सराबोर हो जाते हैं।',
-                  'Param Pujya Jagadguru Shri Ramlalacharya Shri Ramanandacharya Ji Maharaj is an eminent ascetic of the Vedic tradition and a widely cherished exponent of Shrimad Bhagwat Katha. His nectarine discourses convey profound spiritual truths in heartfelt, practical clarity.'
+                  'परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज सनातन परंपरा के परम तेजस्वी संत एवं श्रीमद्भागवत कथा के विख्यात प्रवक्ता हैं। महाराज श्री की अमृतवाणी में जब भागवत कथा का रस बहता है, तो श्रोता भगवद्-प्रेम के अलौकिक आनंद में सराबोर हो जाते हैं।',
+                  'Param Pujya Jagadguru Shri Ramanandacharya Swami Shri Ramlalacharya Ji Maharaj is an eminent ascetic of the Vedic tradition and a widely cherished exponent of Shrimad Bhagwat Katha. His nectarine discourses convey profound spiritual truths in heartfelt, practical clarity.'
                 )}
               </p>
 
@@ -400,7 +400,7 @@ export default function HomePage() {
                 <div className="golden-frame-inner" style={{ position: 'relative', width: '100%', height: '300px', backgroundColor: '#331010' }}>
                   <Image
                     src="/images/maharaj-vyaspeeth-new.png"
-                    alt="परम पूज्य जगद्गुरु श्री रामललाचार्य श्री रामानंदाचार्य जी महाराज व्यासपीठ पर"
+                    alt="परम पूज्य जगद्गुरु श्री रामानंदाचार्य स्वामी श्री रामललाचार्य जी महाराज व्यासपीठ पर"
                     fill
                     style={{ objectFit: 'cover' }}
                   />
